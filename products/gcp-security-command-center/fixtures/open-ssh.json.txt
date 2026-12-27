@@ -1,0 +1,13 @@
+{
+  "name": "organizations/123456789/sources/123/locations/global/findings/11111111222243338444555555555555",
+  "resourceName": "//compute.googleapis.com/projects/siem-lab/global/firewalls/lab-ssh",
+  "state": "ACTIVE",
+  "category": "OPEN_SSH",
+  "findingClass": "MISCONFIGURATION",
+  "severity": "MEDIUM",
+  "eventTime": "2026-10-04T12:00:00Z",
+  "createTime": "2026-10-04T12:00:00Z",
+  "sourceProperties": {
+    "projectId": "siem-lab"
+  }
+}

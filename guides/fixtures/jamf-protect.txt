@@ -1,0 +1,42 @@
+{
+  "input": {
+    "eventType": "GPFSEvent",
+    "host": {
+      "hostname": "sim-device-01",
+      "ips": [
+        "192.0.2.10"
+      ],
+      "provisioningUDID": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+      "serial": "LAB0000001"
+    },
+    "match": {
+      "uuid": "11111111-2222-4333-8444-555555555555",
+      "name": "LoginHook",
+      "severity": 2,
+      "event": {
+        "timestamp": 1791115200,
+        "path": "/Library/Preferences/com.apple.loginwindow.plist"
+      },
+      "actions": [
+        {
+          "name": "Report",
+          "parameters": {}
+        }
+      ]
+    },
+    "related": {
+      "users": [
+        {
+          "uid": 501,
+          "name": "labuser"
+        }
+      ],
+      "files": [
+        {
+          "path": "/Library/Preferences/com.apple.loginwindow.plist",
+          "sha256hex": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+        }
+      ]
+    }
+  }
+}

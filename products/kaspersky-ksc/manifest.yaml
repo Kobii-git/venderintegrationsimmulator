@@ -1,0 +1,191 @@
+id: kaspersky-ksc
+display_name: Kaspersky Security Center
+version: 1.0.0
+description: Endpoint protection and EDR. Antivirus detection, Object quarantined,
+  Object deleted.
+supported_modes:
+- push_webhook
+supported_transports:
+- http_webhook
+- syslog
+- azure_logs_ingestion
+- azure_function_app
+supported_auth_methods:
+- none
+- basic
+- bearer
+- api_key_header
+formats:
+- json
+- cef
+field_references:
+- https://support.kaspersky.com/help/KSC/16.3/KSCAPI/a00519.html
+schema_version: KSC 16.3 event projection
+compatibility: Simulator JSON and CEF projections of KSC event fields. Verify your
+  export mapping.
+scenarios:
+- id: virus-found
+  display_name: Antivirus detection
+  description: Antivirus detection · KSC 16.3 event projection. Inspect event_type.
+  default_transport: http_webhook
+  template: scenarios/virus-found.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: object-quarantined
+  display_name: Object quarantined
+  description: Object quarantined · KSC 16.3 event projection. Inspect event_type.
+  default_transport: http_webhook
+  template: scenarios/object-quarantined.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: object-deleted
+  display_name: Object deleted
+  description: Object deleted · KSC 16.3 event projection. Inspect event_type.
+  default_transport: http_webhook
+  template: scenarios/object-deleted.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook

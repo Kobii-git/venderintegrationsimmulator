@@ -1,0 +1,23 @@
+{
+  "jsonrpc": "2.0",
+  "method": "addEvents",
+  "id": 1791115200000,
+  "params": {
+    "events": [
+      {
+        "module": "aph",
+        "companyId": "6043111aaf00000000000001",
+        "computer_id": "6043111aaf00000000000002",
+        "computer_name": "sim-device-01",
+        "computer_fqdn": "sim-device-01.example.test",
+        "computer_ip": "192.0.2.10",
+        "product_installed": "BEST",
+        "aph_type": "phishing",
+        "url": "https://signin.example.test/",
+        "status": "aph_blocked",
+        "last_blocked": "2026-10-04T12:00:00Z",
+        "count": 1
+      }
+    ]
+  }
+}

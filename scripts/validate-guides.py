@@ -34,7 +34,7 @@ def validate(root=ROOT):
     directory = root / "guides"
     guides = json.loads((directory / "index.json").read_text())
     keys = {(g["product_id"], g["method_id"]) for g in guides}
-    assert len(keys) == len(guides) == 90
+    assert len(keys) == len(guides) == 120
     products = {p.parent.name for p in (root / "products").glob("*/manifest.yaml")}
     assert products == {g["product_id"] for g in guides}
     total = 0

@@ -1,0 +1,33 @@
+{
+  "timestamp": 1791115200000,
+  "formatVersion": 1,
+  "webaclId": "arn:aws:wafv2:us-east-1:123456789012:regional/webacl/Lab/71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+  "action": "CHALLENGE",
+  "terminatingRuleId": "LabChallenge",
+  "terminatingRuleType": "REGULAR",
+  "terminatingRuleMatchDetails": [],
+  "httpSourceName": "ALB",
+  "httpSourceId": "123456789012-app/lab/0123456789abcdef",
+  "ruleGroupList": [],
+  "rateBasedRuleList": [],
+  "nonTerminatingMatchingRules": [],
+  "httpRequest": {
+    "clientIp": "198.51.100.20",
+    "country": "US",
+    "headers": [
+      {
+        "name": "Host",
+        "value": "sim-device-01.example.test"
+      }
+    ],
+    "uri": "/login",
+    "args": "",
+    "httpVersion": "HTTP/1.1",
+    "httpMethod": "GET",
+    "requestId": "11111111-2222-4333-8444-555555555555"
+  },
+  "challengeResponse": {
+    "responseCode": 202,
+    "failureReason": "TOKEN_MISSING"
+  }
+}

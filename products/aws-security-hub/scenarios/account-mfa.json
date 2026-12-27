@@ -1,0 +1,58 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Amazon",
+      "product": "Security Hub",
+      "version": "ASFF 2018-10-08",
+      "name": "Root MFA check passed",
+      "family": "account-mfa",
+      "signature": "account-mfa",
+      "action": "passed",
+      "severity": 2,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "SchemaVersion": "2018-10-08",
+      "Id": "arn:aws:securityhub:us-east-1:123456789012:security-control/IAM.9/finding/{{ correlation_id }}",
+      "ProductArn": "arn:aws:securityhub:us-east-1::product/aws/securityhub",
+      "GeneratorId": "security-control/IAM.9",
+      "AwsAccountId": "123456789012",
+      "CreatedAt": "{{ generated_at_iso[:19] }}Z",
+      "UpdatedAt": "{{ generated_at_iso[:19] }}Z",
+      "Region": "us-east-1",
+      "Severity": {
+        "Label": "INFORMATIONAL"
+      },
+      "Types": [
+        "Software and Configuration Checks/Industry and Regulatory Standards"
+      ],
+      "Title": "Root user MFA is enabled",
+      "Description": "Root user MFA is enabled for the lab account.",
+      "RecordState": "ACTIVE",
+      "Compliance": {
+        "Status": "PASSED",
+        "SecurityControlId": "IAM.9"
+      },
+      "Workflow": {
+        "Status": "RESOLVED"
+      },
+      "Resources": [
+        {
+          "Type": "AwsAccount",
+          "Id": "AWS::::Account:123456789012",
+          "Region": "us-east-1",
+          "Partition": "aws"
+        }
+      ]
+    }
+  }
+}

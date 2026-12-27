@@ -62,7 +62,8 @@ def windows_xml(record: dict[str, Any]) -> str:
     node(system, "Provider", Name=record.get("Provider", "Microsoft-Windows-Security-Auditing"))
     node(system, "EventID", record["EventID"])
     node(system, "Version", record.get("Version", 0))
-    node(system, "Level", 0 if record.get("Channel", "Security") == "Security" else 4)
+    default_level = 0 if record.get("Channel", "Security") == "Security" else 4
+    node(system, "Level", record.get("Level", default_level))
     node(system, "TimeCreated", SystemTime=record["TimeGenerated"])
     node(system, "EventRecordID", record.get("EventRecordId", 1))
     node(system, "Channel", record.get("Channel", "Security"))

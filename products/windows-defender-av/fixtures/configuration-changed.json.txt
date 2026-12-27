@@ -1,0 +1,16 @@
+{
+  "TimeGenerated": "2026-10-04T12:00:00Z",
+  "Computer": "sim-device-01",
+  "EventID": 5007,
+  "Version": 0,
+  "Level": 4,
+  "EventRecordId": "93810",
+  "Channel": "Microsoft-Windows-Windows Defender/Operational",
+  "Provider": "Microsoft-Windows-Windows Defender",
+  "EventData": {
+    "Product Name": "Microsoft Defender Antivirus",
+    "Product Version": "4.18.0.0",
+    "Old Value": "Lab policy revision 1",
+    "New Value": "Lab policy revision 2"
+  }
+}

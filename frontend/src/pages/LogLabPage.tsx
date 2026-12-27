@@ -10,6 +10,8 @@ import {
 import { AzureDestinationEditor } from "../components/AzureDestinationEditor";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { SourceNotes } from "../components/SourceNotes";
+import { filterProducts } from "../utils/productSearch";
+import { ProductOptions } from "../components/ProductOptions";
 import { Icon } from "../components/Icon";
 import { ErrorAlert } from "../components/ErrorAlert";
 import { StructuredValueEditor } from "../components/StructuredValueEditor";
@@ -81,6 +83,17 @@ function editable(t: TargetResponse): TargetInput {
       oauth_client_id: t.auth_config.oauth_client_id,
     },
   };
+}
+
+function formatsFor(product: ProductSummary | null, transport?: TransportId) {
+  const formats = new Set(["default", "json", ...(product?.formats ?? [])]);
+  if (product?.id === "windows-dc") formats.add("SecurityEvent");
+  if (formats.has("xml")) formats.add("WindowsEvent");
+  if (formats.has("cef")) formats.add("CommonSecurityLog");
+  if (transport === "azure_logs_ingestion" || transport === "azure_function_app") {
+    return [...formats].filter((f) => ["default", "json", "SecurityEvent", "WindowsEvent", "CommonSecurityLog"].includes(f));
+  }
+  return [...formats];
 }
 
 export function LogLabPage() {
@@ -171,19 +184,7 @@ export function LogLabPage() {
     changeTarget(index, {
       destination: { ...targets[index].destination, ...update },
     });
-  const formats = [
-    ...new Set([
-      "default",
-      "json",
-      ...(product?.formats ?? []),
-      ...(productId === "windows-dc"
-        ? ["SecurityEvent", "WindowsEvent"]
-        : productId === "windows-sysmon"
-          ? ["WindowsEvent"]
-          : []),
-      ...(product?.formats?.includes("cef") ? ["CommonSecurityLog"] : []),
-    ]),
-  ];
+  const matches = filterProducts(products, search);
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
     if (busy || locked || loading || product?.id !== productId) return;
@@ -309,7 +310,8 @@ export function LogLabPage() {
                   id="source-search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Windows, firewall, identity…"
+                  disabled={!!id}
+                  placeholder="Windows, EDR, identity…"
                 />
               </div>
             </div>
@@ -321,26 +323,30 @@ export function LogLabPage() {
                 disabled={!!id}
                 value={productId}
                 onChange={(e) => {
+                  const next = products.find((p) => p.id === e.target.value) ?? null;
+                  setTargets((current) => current.map((target) => {
+                    const transport = target.destination.transport_id;
+                    const keepFormat = formatsFor(next, transport).includes(target.payload_format);
+                    const resetLogpush = transport === "cloudflare_logpush" && next?.id !== "cloudflare";
+                    return {
+                      ...target,
+                      scenario_ids: [],
+                      payload_format: keepFormat ? target.payload_format : "default",
+                      ...(resetLogpush ? { destination: newTarget().destination, auth_config: { auth_method_id: "none" as const } } : {}),
+                    };
+                  }));
+                  setSearch("");
                   setProductId(e.target.value);
                   setScenarios([]);
                   setOverrides({});
                 }}
               >
                 <option value="">Select source…</option>
-                {products
-                  .filter(
-                    (p) =>
-                      p.id === productId ||
-                      `${p.display_name} ${p.description}`
-                        .toLowerCase()
-                        .includes(search.toLowerCase()),
-                  )
-                  .map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.display_name}
-                    </option>
-                  ))}
+                {product && !matches.some((p) => p.id === productId) &&
+                  <option value={productId}>{product.display_name} (current)</option>}
+                <ProductOptions products={matches} />
               </select>
+              {!matches.length && search.trim() && <span className="form-hint" role="status">No matching sources. Clear the filter to see all.</span>}
             </div>
             {product && (
               <>
@@ -466,11 +472,13 @@ export function LogLabPage() {
                   <label>Transport<select
                     aria-label={`Collector ${i + 1} transport`}
                     value={t.destination.transport_id}
-                    onChange={(e) =>
-                      destination(i, {
-                        transport_id: e.target.value as TransportId,
-                      })
-                    }
+                    onChange={(e) => {
+                      const transport = e.target.value as TransportId;
+                      changeTarget(i, {
+                        destination: { ...t.destination, transport_id: transport },
+                        payload_format: formatsFor(product, transport).includes(t.payload_format) ? t.payload_format : "default",
+                      });
+                    }}
                   >
                     <option value="syslog">Syslog UDP / TCP / TLS</option>
                     <option value="http_webhook">HTTP webhook</option>
@@ -502,7 +510,7 @@ export function LogLabPage() {
                     changeTarget(i, { payload_format: e.target.value })
                   }
                 >
-                  {formats.map((f) => (
+                  {formatsFor(product, t.destination.transport_id).map((f) => (
                     <option key={f}>{f}</option>
                   ))}
                 </select></label>

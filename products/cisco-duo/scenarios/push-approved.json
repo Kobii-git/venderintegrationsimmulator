@@ -1,0 +1,50 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Cisco",
+      "product": "Duo",
+      "version": "Admin API authentication logs v2",
+      "name": "Push approved",
+      "family": "push-approved",
+      "signature": "push-approved",
+      "action": "success",
+      "severity": 2,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "txid": "{{ correlation_id }}",
+      "timestamp": "{{ generated_at_epoch_s }}",
+      "isotimestamp": "{{ generated_at_iso[:19] }}Z",
+      "event_type": "authentication",
+      "factor": "duo_push",
+      "application": {
+        "key": "DI000000000000000000",
+        "name": "Lab SSO"
+      },
+      "user": {
+        "key": "DU000000000000000000",
+        "name": "{{ user }}"
+      },
+      "access_device": {
+        "ip": "{{ src }}",
+        "hostname": "{{ hostname }}",
+        "os": "Windows"
+      },
+      "auth_device": {
+        "ip": "{{ device_ip }}",
+        "name": "Lab phone"
+      },
+      "reason": "user_approved",
+      "result": "success"
+    }
+  }
+}

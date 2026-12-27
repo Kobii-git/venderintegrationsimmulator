@@ -1,0 +1,193 @@
+id: github-audit
+display_name: GitHub Enterprise Audit Log
+version: 1.0.0
+description: Identity, email and business apps. Organization member added, Repository
+  created, Repository deleted.
+supported_modes:
+- push_webhook
+supported_transports:
+- http_webhook
+- syslog
+- azure_logs_ingestion
+- azure_function_app
+supported_auth_methods:
+- none
+- basic
+- bearer
+- api_key_header
+formats:
+- json
+field_references:
+- https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization
+schema_version: Organization audit event
+compatibility: Synthetic event for collector testing. The simulator sends the sample
+  directly without a live service connection.
+scenarios:
+- id: member-added
+  display_name: Organization member added
+  description: Organization member added · Organization audit event. Inspect action.
+  default_transport: http_webhook
+  template: scenarios/member-added.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: repo-created
+  display_name: Repository created
+  description: Repository created · Organization audit event. Inspect action.
+  default_transport: http_webhook
+  template: scenarios/repo-created.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: repo-deleted
+  display_name: Repository deleted
+  description: Repository deleted · Organization audit event. Inspect action.
+  default_transport: http_webhook
+  template: scenarios/repo-deleted.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook

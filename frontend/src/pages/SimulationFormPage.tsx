@@ -9,6 +9,8 @@ import {
 import { testHttpConnection, testSyslogConnection } from "../api/transport";
 import { ErrorAlert } from "../components/ErrorAlert";
 import { InfoAlert } from "../components/ErrorAlert";
+import { filterProducts } from "../utils/productSearch";
+import { ProductOptions } from "../components/ProductOptions";
 import { Icon } from "../components/Icon";
 import { endpointLabel } from "../utils/endpoint";
 import { LoadingState } from "../components/LoadingState";
@@ -429,6 +431,8 @@ export function SimulationFormPage() {
 
   const [form, setForm] = useState<FormState>(DEFAULT_FORM);
   const { products, productDetail: loadedProductDetail, catalogError } = useProductCatalog(form.product_id);
+  const [productSearch, setProductSearch] = useState("");
+  const matches = filterProducts(products, productSearch);
   const productDetail = loadedProductDetail?.id === form.product_id ? loadedProductDetail : null;
   const [step, setStep] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
@@ -830,38 +834,43 @@ export function SimulationFormPage() {
               />
             </div>
 
-            <div>
-              <div className="form-row">
-                <label htmlFor="product">Product</label>
-                <select
-                  id="product"
-                  required
-                  disabled={isEdit}
-                  value={form.product_id}
-                  onChange={(e) =>
-                    setForm((prev) => ({
-                      ...prev,
-                      product_id: e.target.value,
-                      scenario_ids: [],
-                      vendor_options: {},
-                      scenario_overrides: {},
-                      simulation_mode: products.find((p) => p.id === e.target.value)?.supported_modes[0] ?? "push_webhook",
-                      destination: { ...prev.destination, transport_id: (products.find((p) => p.id === e.target.value)?.supported_transports[0] ?? "http_webhook") as TransportId },
-                      auth_method_id: products.find((p) => p.id === e.target.value)?.supported_auth_methods[0] ?? "none",
-                      inbound_auth_method_id: products.find((p) => p.id === e.target.value)?.supported_inbound_auth_methods[0] ?? "none",
-                    }))
-                  }
-                >
-                  <option value="">Select product…</option>
-                  {products.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.display_name}
-                    </option>
-                  ))}
-                </select>
-                {isEdit && <span className="form-hint">The product is fixed for a saved simulation. Create a new simulation to use a different product.</span>}
-              </div>
-            </div>
+            {!isEdit && <div className="form-row">
+              <label htmlFor="simulation-search">Find a source</label>
+              <input id="simulation-search" type="search" value={productSearch}
+                placeholder="Search vendors, EDR, AWS…"
+                onChange={(e) => setProductSearch(e.target.value)} />
+            </div>}
+          </div>
+          <div className="form-row">
+            <label htmlFor="product">Product</label>
+            <select
+              id="product"
+              required
+              disabled={isEdit}
+              value={form.product_id}
+              onChange={(e) => {
+                const product = products.find((p) => p.id === e.target.value);
+                setProductSearch("");
+                setForm((prev) => ({
+                  ...prev,
+                  product_id: product?.id ?? "",
+                  scenario_ids: [],
+                  vendor_options: {},
+                  scenario_overrides: {},
+                  simulation_mode: product?.supported_modes[0] ?? "push_webhook",
+                  destination: { ...prev.destination, transport_id: (product?.supported_transports[0] ?? "http_webhook") as TransportId },
+                  auth_method_id: product?.supported_auth_methods[0] ?? "none",
+                  inbound_auth_method_id: product?.supported_inbound_auth_methods[0] ?? "none",
+                }));
+              }}
+            >
+              <option value="">Select product…</option>
+              {productDetail && !matches.some((p) => p.id === form.product_id) &&
+                <option value={form.product_id}>{productDetail.display_name} (current)</option>}
+              <ProductOptions products={matches} />
+            </select>
+            {!matches.length && productSearch.trim() && <span className="form-hint" role="status">No matching sources. Clear the filter to see all.</span>}
+            {isEdit && <span className="form-hint">The product is fixed for a saved simulation. Create a new simulation to use a different product.</span>}
           </div>
           {supportedModes.length > 1 ? (
             <div className="form-row">

@@ -1,0 +1,202 @@
+id: aws-inspector
+display_name: Amazon Inspector
+version: 1.0.0
+description: AWS. EC2 package finding opened, Lambda dependency finding suppressed,
+  EC2 package finding closed.
+supported_modes:
+- push_webhook
+supported_transports:
+- http_webhook
+- syslog
+- azure_logs_ingestion
+- azure_function_app
+supported_auth_methods:
+- none
+- basic
+- bearer
+- api_key_header
+formats:
+- json
+field_references:
+- https://docs.aws.amazon.com/inspector/latest/user/eventbridge-integration.html
+schema_version: Inspector2 EventBridge projection
+compatibility: Fictional package findings with ISO UTC timestamps. Check EventBridge
+  time format before parsing.
+scenarios:
+- id: ec2-package
+  display_name: EC2 package finding opened
+  description: EC2 package finding opened · Inspector2 EventBridge projection. Inspect
+    detail.status.
+  default_transport: http_webhook
+  template: scenarios/ec2-package.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: lambda-package
+  display_name: Lambda dependency finding suppressed
+  description: Lambda dependency finding suppressed · Inspector2 EventBridge projection.
+    Inspect detail.status.
+  default_transport: http_webhook
+  template: scenarios/lambda-package.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: package-fixed
+  display_name: EC2 package finding closed
+  description: EC2 package finding closed · Inspector2 EventBridge projection. Inspect
+    detail.status.
+  default_transport: http_webhook
+  template: scenarios/package-fixed.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook

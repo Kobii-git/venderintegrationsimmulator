@@ -55,3 +55,22 @@ cd backend && pytest tests/test_products.py tests/test_upguard.py -v
 ```
 
 Restart the application (or Docker container) to load new products.
+
+## Generated SIEM profiles
+
+For the 0.9.0 group, maintain source definitions in `scripts/siem_sources.py`.
+The source order sets the default scenario. The first format sets the wire
+default. From the repository root with the backend environment active, run
+these commands in order after a reviewed change.
+
+```sh
+python scripts/generate-source-profiles.py
+python scripts/update-source-fixtures.py
+python scripts/generate-siem-guides.py
+python scripts/validate-guides.py
+```
+
+Inspect the wire fixtures against the field references. Update the independent
+discriminators in `backend/tests/test_siem_sources.py`, the relevant search group
+in `frontend/src/utils/productSearch.ts` and the release counts when adding
+a new product. Existing independent plugins are preserved by the catalog generator.

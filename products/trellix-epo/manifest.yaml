@@ -1,0 +1,195 @@
+id: trellix-epo
+display_name: Trellix ePO (McAfee Endpoint Security)
+version: 1.0.0
+description: Endpoint protection and EDR. Infected file detected, Infected file cleaned,
+  Infected file deleted.
+supported_modes:
+- push_webhook
+supported_transports:
+- http_webhook
+- syslog
+- azure_logs_ingestion
+- azure_function_app
+supported_auth_methods:
+- none
+- basic
+- bearer
+- api_key_header
+formats:
+- json
+- cef
+field_references:
+- https://support.trellix.com/s/article/KB54677?language=en_US
+- https://www.elastic.co/docs/reference/integrations/trellix_epo_on_prem
+schema_version: ePO threat event projection
+compatibility: Synthetic event. CEF is a simulator mapping. Compare the selected fields
+  with a tenant sample.
+scenarios:
+- id: infected-file-found
+  display_name: Infected file detected
+  description: Infected file detected · ePO threat event projection. Inspect EPOEvents.ThreatEventID.
+  default_transport: http_webhook
+  template: scenarios/infected-file-found.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: infected-file-cleaned
+  display_name: Infected file cleaned
+  description: Infected file cleaned · ePO threat event projection. Inspect EPOEvents.ThreatEventID.
+  default_transport: http_webhook
+  template: scenarios/infected-file-cleaned.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: infected-file-deleted
+  display_name: Infected file deleted
+  description: Infected file deleted · ePO threat event projection. Inspect EPOEvents.ThreatEventID.
+  default_transport: http_webhook
+  template: scenarios/infected-file-deleted.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook

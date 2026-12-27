@@ -1,0 +1,48 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "ESET",
+      "product": "PROTECT",
+      "version": "PROTECT JSON export",
+      "name": "Firewall rule denied traffic",
+      "family": "firewall-deny",
+      "signature": "firewall-deny",
+      "action": "blocked",
+      "severity": 5,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}",
+      "cef_extensions": {
+        "externalId": "{{ correlation_id }}",
+        "rt": "{{ generated_at_epoch_ms }}"
+      }
+    },
+    "record": {
+      "event_type": "FirewallAggregated_Event",
+      "source_uuid": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+      "hostname": "{{ hostname }}",
+      "ipv4": "{{ device_ip }}",
+      "occured": "{{ generated_at_eset }}",
+      "detection_uuid": "{{ correlation_id }}",
+      "severity": "Warning",
+      "event": "Communication denied by rule",
+      "source_address": "{{ src }}",
+      "target_address": "{{ device_ip }}",
+      "source_port": "{{ spt }}",
+      "target_port": "{{ dpt }}",
+      "protocol": "TCP",
+      "rule_name": "Lab restricted access",
+      "aggregate_count": "1",
+      "action": "Blocked",
+      "inbound": "true",
+      "handled": "true"
+    }
+  }
+}

@@ -1,3 +1,16 @@
+# 0.9.0 release gates
+
+- [x] [Source selection, field references and compatibility notes](SIEM_SOURCES.md).
+- [x] All 90 new event families and their Azure custom-table envelopes.
+- [x] Backend, relay, frontend, dependency and deployment guide checks.
+- [x] All 26 browser workflows, 250 default deliveries and 60 alternate CEF deliveries.
+- [x] Isolated upgrade, restart, rollback and standalone volume checks.
+
+Confirm the [main build](https://github.com/Kobii-git/venderintegrationsimmulator/actions/workflows/verify.yml),
+native AMD64 and ARM64 tests, registry digests and local pulled-image startup
+before tagging v0.9.0. [Upgrade and rollback](UPGRADE_0.9.0.md). External
+parser and live tenant acceptance are separate operator checks.
+
 # 0.8.0 release gates
 
 - [x] Desktop and mobile setup, log generation, labs, uploads and inspection.

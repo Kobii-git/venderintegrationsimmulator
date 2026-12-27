@@ -1,0 +1,44 @@
+{
+  "version": "0",
+  "id": "11111111-2222-4333-8444-555555555555",
+  "source": "aws.inspector2",
+  "detail-type": "Inspector2 Finding",
+  "account": "123456789012",
+  "region": "us-east-1",
+  "time": "2026-10-04T12:00:00Z",
+  "resources": [
+    "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+  ],
+  "detail": {
+    "awsAccountId": "123456789012",
+    "findingArn": "arn:aws:inspector2:us-east-1:123456789012:finding/11111111222243338444555555555555",
+    "firstObservedAt": "2026-10-04T12:00:00Z",
+    "lastObservedAt": "2026-10-04T12:00:00Z",
+    "updatedAt": "2026-10-04T12:00:00Z",
+    "title": "Lab package update for lab-agent",
+    "description": "Lab package update for lab-agent",
+    "type": "PACKAGE_VULNERABILITY",
+    "severity": "HIGH",
+    "status": "ACTIVE",
+    "fixAvailable": "YES",
+    "resources": [
+      {
+        "type": "AWS_EC2_INSTANCE",
+        "id": "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0",
+        "region": "us-east-1",
+        "partition": "aws"
+      }
+    ],
+    "packageVulnerabilityDetails": {
+      "vulnerabilityId": "CVE-2099-0001",
+      "source": "NVD",
+      "vulnerablePackages": [
+        {
+          "name": "lab-agent",
+          "version": "1.0.0",
+          "fixedInVersion": "1.0.1"
+        }
+      ]
+    }
+  }
+}

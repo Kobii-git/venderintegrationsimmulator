@@ -1,0 +1,53 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Symantec",
+      "product": "Endpoint Protection",
+      "version": "SEPM risk log excerpt",
+      "name": "Risk left unresolved",
+      "family": "risk-unresolved",
+      "signature": "risk-unresolved",
+      "action": "failed",
+      "severity": 9,
+      "default_format": "csv",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}",
+      "cef_extensions": {
+        "externalId": "{{ correlation_id }}",
+        "rt": "{{ generated_at_epoch_ms }}"
+      }
+    },
+    "record": {
+      "time": "{{ generated_at_iso }}",
+      "host": "{{ hostname }}",
+      "ip": "{{ device_ip }}",
+      "user": "{{ user }}",
+      "risk": "Lab.Unresolved",
+      "action": "failed",
+      "file": "C:\\Users\\{{ user }}\\Downloads\\lab-sample.txt"
+    },
+    "csv": [
+      "Security risk found",
+      "IP Address: {{ device_ip }}",
+      "Computer name: {{ hostname }}",
+      "Source: Auto-Protect scan",
+      "Risk name: Lab.Unresolved",
+      "Occurrences: 1",
+      "C:\\Users\\{{ user }}\\Downloads\\lab-sample.txt",
+      "",
+      "Actual action: All actions failed",
+      "Requested action: All actions failed",
+      "Secondary action: Left alone",
+      "Event time: {{ generated_at_sysmon[:19] }}",
+      "User: {{ user }}",
+      "Domain: LAB"
+    ]
+  }
+}

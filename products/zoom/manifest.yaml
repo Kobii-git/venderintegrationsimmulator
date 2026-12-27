@@ -1,0 +1,198 @@
+id: zoom
+display_name: Zoom Meetings
+version: 1.0.0
+description: Identity, email and business apps. Meeting started, Participant joined,
+  Meeting ended.
+supported_modes:
+- push_webhook
+supported_transports:
+- http_webhook
+- syslog
+- azure_logs_ingestion
+- azure_function_app
+supported_auth_methods:
+- none
+- basic
+- bearer
+- api_key_header
+formats:
+- json
+field_references:
+- https://developers.zoom.us/docs/api/meetings/events/
+schema_version: Meeting webhooks
+compatibility: Synthetic event for collector testing. The simulator sends the sample
+  directly without a live service connection.
+scenarios:
+- id: meeting-started
+  display_name: Meeting started
+  description: Meeting started · Meeting webhooks. Inspect event.
+  default_transport: http_webhook
+  template: scenarios/meeting-started.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: participant-joined
+  display_name: Participant joined
+  description: Participant joined · Meeting webhooks. Inspect event.
+  default_transport: http_webhook
+  template: scenarios/participant-joined.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook
+- id: meeting-ended
+  display_name: Meeting ended
+  description: Meeting ended · Meeting webhooks. Inspect event.
+  default_transport: http_webhook
+  template: scenarios/meeting-ended.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook

@@ -1,0 +1,19 @@
+{
+  "id": "11111111-2222-4333-8444-555555555555",
+  "type": "CB_ANALYTICS",
+  "org_key": "ABCD1234",
+  "severity": 5,
+  "detection_timestamp": "2026-10-04T12:00:00Z",
+  "create_time": "2026-10-04T12:00:00Z",
+  "last_update_time": "2026-10-04T12:00:00Z",
+  "device_name": "sim-device-01",
+  "device_id": 10701,
+  "device_os": "WINDOWS",
+  "device_internal_ip": "192.0.2.10",
+  "device_username": "labuser",
+  "threat_id": "11111111222243338444555555555555",
+  "reason": "Unusual process observed",
+  "policy_applied": "NOT_APPLIED",
+  "process_name": "C:\\Users\\labuser\\Downloads\\lab-sample.txt",
+  "process_sha256": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+}

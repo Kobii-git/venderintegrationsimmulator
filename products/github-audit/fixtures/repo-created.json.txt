@@ -1,0 +1,15 @@
+{
+  "@timestamp": 1791115200000,
+  "created_at": 1791115200000,
+  "_document_id": "11111111-2222-4333-8444-555555555555",
+  "action": "repo.create",
+  "operation_type": "create",
+  "actor": "labuser",
+  "actor_id": 10101,
+  "actor_ip": "198.51.100.20",
+  "org": "lab-example",
+  "org_id": 1001,
+  "repo": "lab-example/demo",
+  "repo_id": 1002,
+  "public": false
+}

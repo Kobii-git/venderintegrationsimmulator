@@ -1,0 +1,44 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Microsoft",
+      "product": "Defender Antivirus",
+      "version": "Windows Defender Operational",
+      "name": "Configuration changed",
+      "family": "configuration-changed",
+      "signature": "5007",
+      "action": "changed",
+      "severity": 3,
+      "default_format": "xml",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}",
+      "cef_extensions": {
+        "externalId": "{{ correlation_id }}",
+        "rt": "{{ generated_at_epoch_ms }}"
+      }
+    },
+    "record": {
+      "TimeGenerated": "{{ generated_at_iso[:19] }}Z",
+      "Computer": "{{ hostname }}",
+      "EventID": 5007,
+      "Version": 0,
+      "Level": 4,
+      "EventRecordId": "{{ random_int(10000, 99999) }}",
+      "Channel": "Microsoft-Windows-Windows Defender/Operational",
+      "Provider": "Microsoft-Windows-Windows Defender",
+      "EventData": {
+        "Product Name": "Microsoft Defender Antivirus",
+        "Product Version": "4.18.0.0",
+        "Old Value": "Lab policy revision 1",
+        "New Value": "Lab policy revision 2"
+      }
+    }
+  }
+}

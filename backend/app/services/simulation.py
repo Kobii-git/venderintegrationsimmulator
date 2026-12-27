@@ -300,7 +300,7 @@ class SimulationService:
         available = set(manifest.formats) | {"default", "json"}
         if "native" in available or "csv" in available:
             available.add("native")
-        if product_id in ("windows-dc", "windows-sysmon"):
+        if product_id in ("windows-dc", "windows-sysmon", "windows-defender-av"):
             available.add("WindowsEvent")
         if product_id == "windows-dc":
             available.add("SecurityEvent")

@@ -1,0 +1,39 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Atlassian",
+      "product": "Jira Cloud",
+      "version": "REST API v3 audit records",
+      "name": "User created",
+      "family": "user-created",
+      "signature": "user-created",
+      "action": "created",
+      "severity": 4,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "id": "{{ generated_at_epoch_ms }}",
+      "authorAccountId": "5ab000000000000000000001",
+      "category": "user management",
+      "created": "{{ generated_at_iso[:19] }}.000+0000",
+      "remoteAddress": "{{ src }}",
+      "summary": "User created",
+      "objectItem": {
+        "id": "10001",
+        "name": "{{ user }}",
+        "typeName": "USER"
+      },
+      "associatedItems": [],
+      "changedValues": []
+    }
+  }
+}

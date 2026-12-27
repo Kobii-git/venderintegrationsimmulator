@@ -4,6 +4,7 @@ import base64
 import csv
 import gzip
 import json
+import time
 import urllib.request
 from collections import Counter
 from xml.etree import ElementTree
@@ -18,12 +19,69 @@ def captures():
         return json.load(response)
 
 
+def check_cef_collectors(cases, offset):
+    """Exercise the saved Log Lab path when CEF is an alternative to the raw sample."""
+    for product, scenario, _ in cases:
+        status, saved = request(
+            "POST",
+            "/simulations",
+            {
+                "name": f"CEF check {product} {scenario}",
+                "product_id": product,
+                "scenario_ids": [scenario],
+                "fidelity_mode": "vendor_accurate",
+                "schedule": {"type": "manual"},
+                "targets": [
+                    {
+                        "id": "cef",
+                        "name": "CEF receiver",
+                        "payload_format": "cef",
+                        "destination": {
+                            "transport_id": "syslog",
+                            "host": "receiver",
+                            "port": 9515,
+                            "protocol": "tcp",
+                            "format": "raw",
+                            "tcp_framing": "newline",
+                        },
+                    }
+                ],
+            },
+        )
+        assert status == 201, (product, scenario, status, saved)
+        path = "/simulations/" + saved["id"]
+        try:
+            status, result = request("POST", path + "/send", {})
+            assert status == 200 and result["delivery_success"], (
+                product,
+                scenario,
+                result,
+            )
+        finally:
+            assert request("DELETE", path)[0] == 204
+    deadline = time.monotonic() + 5
+    while True:
+        records = captures()["tcp"][offset:]
+        if len(records) >= len(cases) or time.monotonic() >= deadline:
+            break
+        time.sleep(0.1)
+    for (product, scenario, event), received in zip(cases, records, strict=True):
+        line = base64.b64decode(received["bytes_base64"]).decode().strip()
+        assert line.startswith(
+            "CEF:0|" + event["vendor"] + "|" + event["product"] + "|"
+        )
+        assert f'|{event["signature"]}|' in line, (product, scenario)
+        assert f' act={event["action"]} ' in line, (product, scenario)
+    print("Additional CEF deliveries verified:", len(cases))
+
+
 def main():
     wait_for_health()
     status, products = request("GET", "/products")
     assert status == 200 and products
     start = captures()
     expected = {"tcp": [], "http": []}
+    alternate_cef = []
     counts = Counter()
     for product in products:
         pid = product["id"]
@@ -77,6 +135,13 @@ def main():
                 (path, transport, preview["content_type"], sent["event"]["payload"])
             )
             counts[transport] += 1
+            event = sent["event"]["payload"].get("_source_event")
+            if (
+                event
+                and "cef" in product["formats"]
+                and event["default_format"] != "cef"
+            ):
+                alternate_cef.append((pid, scenario["id"], event))
 
     received = captures()
     for stream, events in expected.items():
@@ -116,6 +181,7 @@ def main():
         "scenarios,",
         dict(counts),
     )
+    check_cef_collectors(alternate_cef, len(received["tcp"]))
 
 
 if __name__ == "__main__":

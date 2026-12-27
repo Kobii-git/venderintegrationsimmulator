@@ -1,0 +1,68 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Amazon",
+      "product": "Inspector",
+      "version": "Inspector2 EventBridge projection",
+      "name": "Lambda dependency finding suppressed",
+      "family": "lambda-package",
+      "signature": "lambda-package",
+      "action": "suppressed",
+      "severity": 4,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "version": "0",
+      "id": "{{ correlation_id }}",
+      "source": "aws.inspector2",
+      "detail-type": "Inspector2 Finding",
+      "account": "123456789012",
+      "region": "us-east-1",
+      "time": "{{ generated_at_iso[:19] }}Z",
+      "resources": [
+        "arn:aws:lambda:us-east-1:123456789012:function:lab"
+      ],
+      "detail": {
+        "awsAccountId": "123456789012",
+        "findingArn": "arn:aws:inspector2:us-east-1:123456789012:finding/{{ correlation_id | replace('-', '') }}",
+        "firstObservedAt": "{{ generated_at_iso[:19] }}Z",
+        "lastObservedAt": "{{ generated_at_iso[:19] }}Z",
+        "updatedAt": "{{ generated_at_iso[:19] }}Z",
+        "title": "Lab package update for lab-runtime",
+        "description": "Lab package update for lab-runtime",
+        "type": "PACKAGE_VULNERABILITY",
+        "severity": "MEDIUM",
+        "status": "SUPPRESSED",
+        "fixAvailable": "YES",
+        "resources": [
+          {
+            "type": "AWS_LAMBDA_FUNCTION",
+            "id": "arn:aws:lambda:us-east-1:123456789012:function:lab",
+            "region": "us-east-1",
+            "partition": "aws"
+          }
+        ],
+        "packageVulnerabilityDetails": {
+          "vulnerabilityId": "CVE-2099-0001",
+          "source": "NVD",
+          "vulnerablePackages": [
+            {
+              "name": "lab-runtime",
+              "version": "1.0.0",
+              "fixedInVersion": "1.0.1"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

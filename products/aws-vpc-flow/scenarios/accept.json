@@ -1,0 +1,41 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Amazon",
+      "product": "VPC",
+      "version": "VPC Flow Logs v2",
+      "name": "Accepted TCP flow",
+      "family": "accept",
+      "signature": "accept",
+      "action": "accepted",
+      "severity": 2,
+      "default_format": "native",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "version": "2",
+      "account-id": "123456789012",
+      "interface-id": "eni-0123456789abcdef0",
+      "srcaddr": "{{ src }}",
+      "dstaddr": "{{ dst }}",
+      "srcport": "{{ spt }}",
+      "dstport": "{{ dpt }}",
+      "protocol": "6",
+      "packets": "8",
+      "bytes": "4096",
+      "start": "{{ generated_at_epoch_s - 30 }}",
+      "end": "{{ generated_at_epoch_s }}",
+      "action": "ACCEPT",
+      "log-status": "OK"
+    },
+    "native": "2 123456789012 eni-0123456789abcdef0 {{ src }} {{ dst }} {{ spt }} {{ dpt }} 6 8 4096 {{ generated_at_epoch_s - 30 }} {{ generated_at_epoch_s }} ACCEPT OK"
+  }
+}

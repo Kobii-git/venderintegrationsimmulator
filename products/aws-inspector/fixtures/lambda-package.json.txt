@@ -1,0 +1,44 @@
+{
+  "version": "0",
+  "id": "11111111-2222-4333-8444-555555555555",
+  "source": "aws.inspector2",
+  "detail-type": "Inspector2 Finding",
+  "account": "123456789012",
+  "region": "us-east-1",
+  "time": "2026-10-04T12:00:00Z",
+  "resources": [
+    "arn:aws:lambda:us-east-1:123456789012:function:lab"
+  ],
+  "detail": {
+    "awsAccountId": "123456789012",
+    "findingArn": "arn:aws:inspector2:us-east-1:123456789012:finding/11111111222243338444555555555555",
+    "firstObservedAt": "2026-10-04T12:00:00Z",
+    "lastObservedAt": "2026-10-04T12:00:00Z",
+    "updatedAt": "2026-10-04T12:00:00Z",
+    "title": "Lab package update for lab-runtime",
+    "description": "Lab package update for lab-runtime",
+    "type": "PACKAGE_VULNERABILITY",
+    "severity": "MEDIUM",
+    "status": "SUPPRESSED",
+    "fixAvailable": "YES",
+    "resources": [
+      {
+        "type": "AWS_LAMBDA_FUNCTION",
+        "id": "arn:aws:lambda:us-east-1:123456789012:function:lab",
+        "region": "us-east-1",
+        "partition": "aws"
+      }
+    ],
+    "packageVulnerabilityDetails": {
+      "vulnerabilityId": "CVE-2099-0001",
+      "source": "NVD",
+      "vulnerablePackages": [
+        {
+          "name": "lab-runtime",
+          "version": "1.0.0",
+          "fixedInVersion": "1.0.1"
+        }
+      ]
+    }
+  }
+}

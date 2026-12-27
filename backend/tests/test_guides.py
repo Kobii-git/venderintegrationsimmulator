@@ -90,4 +90,4 @@ def test_method_documentation_gate():
     import runpy
 
     gate = runpy.run_path(str(ROOT / "scripts" / "validate-guides.py"))
-    assert gate["validate"](ROOT) == (90, 220)
+    assert gate["validate"](ROOT) == (120, 280)

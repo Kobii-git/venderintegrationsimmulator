@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "id": "WB-1-20261004-11111111",
+  "alertProvider": "SAE",
+  "model": "Suspicious user sign-in",
+  "score": 61,
+  "severity": "medium",
+  "investigationStatus": "New",
+  "createdDateTime": "2026-10-04T12:00:00Z",
+  "updatedDateTime": "2026-10-04T12:00:00Z",
+  "impactScope": {
+    "accountCount": 0,
+    "endpointCount": 1,
+    "entities": [
+      {
+        "entityType": "host",
+        "entityId": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+        "entityValue": {
+          "guid": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+          "name": "sim-device-01",
+          "ips": [
+            "192.0.2.10"
+          ]
+        }
+      }
+    ]
+  },
+  "indicators": [
+    {
+      "id": 1,
+      "type": "user_account",
+      "value": "labuser",
+      "relatedEntities": [
+        "71b496cf-6e84-48f4-af24-bc3c62b4e72e"
+      ]
+    }
+  ]
+}

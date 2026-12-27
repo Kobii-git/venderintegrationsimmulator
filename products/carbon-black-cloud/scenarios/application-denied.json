@@ -1,0 +1,47 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Carbon Black",
+      "product": "Cloud",
+      "version": "Alerts API v7",
+      "name": "Application denied by policy",
+      "family": "application-denied",
+      "signature": "application-denied",
+      "action": "denied",
+      "severity": 6,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}",
+      "cef_extensions": {
+        "externalId": "{{ correlation_id }}",
+        "rt": "{{ generated_at_epoch_ms }}"
+      }
+    },
+    "record": {
+      "id": "{{ correlation_id }}",
+      "type": "CB_ANALYTICS",
+      "org_key": "ABCD1234",
+      "severity": 6,
+      "detection_timestamp": "{{ generated_at_iso[:19] }}Z",
+      "create_time": "{{ generated_at_iso[:19] }}Z",
+      "last_update_time": "{{ generated_at_iso[:19] }}Z",
+      "device_name": "{{ hostname }}",
+      "device_id": 10701,
+      "device_os": "WINDOWS",
+      "device_internal_ip": "{{ device_ip }}",
+      "device_username": "{{ user }}",
+      "threat_id": "{{ correlation_id | replace('-', '') }}",
+      "reason": "Application launch denied by policy",
+      "policy_applied": "APPLIED",
+      "process_name": "C:\\Users\\{{ user }}\\Downloads\\lab-sample.txt",
+      "process_sha256": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+    }
+  }
+}

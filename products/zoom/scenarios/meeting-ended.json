@@ -1,0 +1,42 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Zoom",
+      "product": "Meetings",
+      "version": "Meeting webhooks",
+      "name": "Meeting ended",
+      "family": "meeting-ended",
+      "signature": "meeting-ended",
+      "action": "ended",
+      "severity": 2,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "event": "meeting.ended",
+      "event_ts": "{{ generated_at_epoch_ms }}",
+      "payload": {
+        "account_id": "LabAccount001",
+        "object": {
+          "id": "91234567890",
+          "uuid": "{{ correlation_id }}",
+          "host_id": "LabHost00001",
+          "type": 2,
+          "topic": "Lab review",
+          "start_time": "{{ generated_at_iso[:19] }}Z",
+          "timezone": "UTC",
+          "end_time": "{{ generated_at_iso[:19] }}Z",
+          "duration": 0
+        }
+      }
+    }
+  }
+}

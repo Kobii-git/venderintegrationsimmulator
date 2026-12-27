@@ -6210,7 +6210,7 @@
         "documentation_status": "complete",
         "production_section": "native-connector-production-deployment",
         "simulator_section": "native-connector-simulator-testing",
-        "configuration": "Content Hub > Cloudflare CCF > Cloudflare Using Blob Container: tenant-consented service principal, Blob Container URL, Storage Account Resource Group, Location and Subscription ID. Register Event Grid; Connect creates/associates the topic/queue/DCR and assigns Blob Data Reader and Queue Data Contributor. Query CloudflareV2_CL; initial ingestion can take 20\u201330 minutes.",
+        "configuration": "Content Hub > Cloudflare CCF > Cloudflare Using Blob Container: tenant-consented service principal, Blob Container URL, Storage Account Resource Group, Location and Subscription ID. Register Event Grid; Connect creates/associates the topic/queue/DCR and assigns Blob Data Reader and Queue Data Contributor. Query CloudflareV2_CL; initial ingestion can take 20–30 minutes.",
         "sample_file": "fixtures/cloudflare.txt",
         "sample_sha256": "3d9374d249a2ad2102aef4522b7a21631e7745ec287436151633bd0b0d3e07d4",
         "references": [
@@ -7350,6 +7350,2064 @@
         "simulator_verification": {
           "status": "local_contract_tests",
           "notes": "Synthetic generation, local transport/mock contracts and fixture format are tested; live destination ingestion remains external."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "bitdefender-gravityzone",
+    "product_name": "Bitdefender GravityZone",
+    "method_id": "native",
+    "title": "Bitdefender GravityZone collection and testing",
+    "summary": "Endpoint protection and EDR · Event Push JSON-RPC 2.0. Malware quarantined, Phishing page blocked, Suspicious behavior blocked.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "bitdefender-gravityzone/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Configure the GravityZone Event Push service for JSON-RPC. Subscribe to antimalware, antiphishing and Advanced Threat Control notifications. Retain the events array when accepting a batch.",
+        "sample_file": "fixtures/bitdefender-gravityzone.txt",
+        "sample_sha256": "4ba127bbcbc2858beb2c04ad1675c7cfe83961aabb33f4f09a26b54af502dc57",
+        "references": [
+          "https://www.bitdefender.com/business/support/en/77209-135325-push-event-json-rpc-messages.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/bitdefender-gravityzone.txt",
+        "sample_sha256": "4ba127bbcbc2858beb2c04ad1675c7cfe83961aabb33f4f09a26b54af502dc57",
+        "references": [
+          "https://www.bitdefender.com/business/support/en/77209-135325-push-event-json-rpc-messages.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "trend-vision-one",
+    "product_name": "Trend Micro Vision One (TrendAI)",
+    "method_id": "native",
+    "title": "Trend Micro Vision One (TrendAI) collection and testing",
+    "summary": "Endpoint protection and EDR · Workbench alerts v3.0. Ransomware behavior, Suspicious account use, Suspicious outbound connection.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "trend-vision-one/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Enable read access to Workbench alerts for the Vision One collector. Read the alerts collection and track the update time and alert ID. Compare the model, affected entities and indicators separately from Deep Security syslog.",
+        "sample_file": "fixtures/trend-vision-one.txt",
+        "sample_sha256": "3585fa3854783c8fff58cf72565e8ff5087a707a6b8a814ba319e888124426c1",
+        "references": [
+          "https://docs.trendmicro.com/en-us/documentation/article/trend-vision-one-workbench-alerts",
+          "https://www.elastic.co/docs/reference/integrations/trend_micro_vision_one",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/trend-vision-one.txt",
+        "sample_sha256": "3585fa3854783c8fff58cf72565e8ff5087a707a6b8a814ba319e888124426c1",
+        "references": [
+          "https://docs.trendmicro.com/en-us/documentation/article/trend-vision-one-workbench-alerts",
+          "https://www.elastic.co/docs/reference/integrations/trend_micro_vision_one",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "eset-protect",
+    "product_name": "ESET PROTECT",
+    "method_id": "native",
+    "title": "ESET PROTECT collection and testing",
+    "summary": "Endpoint protection and EDR · PROTECT JSON export. Antivirus detection cleaned, Firewall rule denied traffic, HIPS application blocked.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "eset-protect/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Select JSON for Syslog export in ESET PROTECT. Enable antivirus, firewall and HIPS detections. Preserve the exported spelling of occured and use the console time zone for that field.",
+        "sample_file": "fixtures/eset-protect.txt",
+        "sample_sha256": "e83058de1befa80ea0385d8c796d8f1bc4cbfbdefecc717d163746b40d28bee8",
+        "references": [
+          "https://help.eset.com/protect_cloud/en-US/events-exported-to-json-format.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/eset-protect.txt",
+        "sample_sha256": "e83058de1befa80ea0385d8c796d8f1bc4cbfbdefecc717d163746b40d28bee8",
+        "references": [
+          "https://help.eset.com/protect_cloud/en-US/events-exported-to-json-format.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "kaspersky-ksc",
+    "product_name": "Kaspersky Security Center",
+    "method_id": "native",
+    "title": "Kaspersky Security Center collection and testing",
+    "summary": "Endpoint protection and EDR · KSC 16.3 event projection. Antivirus detection, Object quarantined, Object deleted.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "kaspersky-ksc/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Select endpoint threat events in Security Center. Map the event identifier and c_er_par fields from the KSC event export. Correlate processing results by the source UID. This JSON projection omits the proprietary management envelope.",
+        "sample_file": "fixtures/kaspersky-ksc.txt",
+        "sample_sha256": "95dce3c7e6caf0c2d84034ab39b5b4a27dcb4920f87dca98e4016d50c069b29e",
+        "references": [
+          "https://support.kaspersky.com/help/KSC/16.3/KSCAPI/a00519.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/kaspersky-ksc.txt",
+        "sample_sha256": "95dce3c7e6caf0c2d84034ab39b5b4a27dcb4920f87dca98e4016d50c069b29e",
+        "references": [
+          "https://support.kaspersky.com/help/KSC/16.3/KSCAPI/a00519.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "trellix-epo",
+    "product_name": "Trellix ePO (McAfee Endpoint Security)",
+    "method_id": "native",
+    "title": "Trellix ePO (McAfee Endpoint Security) collection and testing",
+    "summary": "Endpoint protection and EDR · ePO threat event projection. Infected file detected, Infected file cleaned, Infected file deleted.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "trellix-epo/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Use an ePO threat events query for endpoint detections. Keep the dotted EPOEvents column names, numeric event ID and UTC detection time. Match the event ID list to the installed endpoint extension.",
+        "sample_file": "fixtures/trellix-epo.txt",
+        "sample_sha256": "a1428c10c3f60a1bc866a29204fc30c8b5f182c5812cf7a6006376937fec9420",
+        "references": [
+          "https://support.trellix.com/s/article/KB54677?language=en_US",
+          "https://www.elastic.co/docs/reference/integrations/trellix_epo_on_prem",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/trellix-epo.txt",
+        "sample_sha256": "a1428c10c3f60a1bc866a29204fc30c8b5f182c5812cf7a6006376937fec9420",
+        "references": [
+          "https://support.trellix.com/s/article/KB54677?language=en_US",
+          "https://www.elastic.co/docs/reference/integrations/trellix_epo_on_prem",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "symantec-endpoint",
+    "product_name": "Symantec Endpoint Protection",
+    "method_id": "native",
+    "title": "Symantec Endpoint Protection collection and testing",
+    "summary": "Endpoint protection and EDR · SEPM risk log excerpt. Test file quarantined, Reputation risk deleted, Risk left unresolved.",
+    "connection_methods": [
+      "TCP",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "symantec-endpoint/native.md",
+    "method_inventory": [
+      {
+        "method": "TCP",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Enable external logging for risk events in Endpoint Protection Manager. Select a test group and compare the comma-separated Agent Risk Log values. This sample ends at the domain and omits optional trailing fields and the Syslog header.",
+        "sample_file": "fixtures/symantec-endpoint.txt",
+        "sample_sha256": "027da8e817936d50343ad796dd86ff7c3774ea4e2570bd282cfffe9981526e9e",
+        "references": [
+          "https://knowledge.broadcom.com/external/article/155775/exporting-a-log-report-in-sepm-in-csv-fo.html",
+          "https://www.elastic.co/docs/reference/integrations/symantec_endpoint",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/symantec-endpoint.txt",
+        "sample_sha256": "027da8e817936d50343ad796dd86ff7c3774ea4e2570bd282cfffe9981526e9e",
+        "references": [
+          "https://knowledge.broadcom.com/external/article/155775/exporting-a-log-report-in-sepm-in-csv-fo.html",
+          "https://www.elastic.co/docs/reference/integrations/symantec_endpoint",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "cisco-secure-endpoint",
+    "product_name": "Cisco Secure Endpoint (AMP)",
+    "method_id": "native",
+    "title": "Cisco Secure Endpoint (AMP) collection and testing",
+    "summary": "Endpoint protection and EDR · Secure Endpoint Events API v1. Threat Detected, Threat Quarantined, Malicious Activity Detection.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "cisco-secure-endpoint/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Select the Secure Endpoint events feed for the test group. Unpack each data item before mapping the event type ID. Keep the connector GUID distinct from the event and detection identifiers.",
+        "sample_file": "fixtures/cisco-secure-endpoint.txt",
+        "sample_sha256": "19acd0c915cea0e07d45ec952bc071cbdcefe79a53fe9827ae64f364164c66e1",
+        "references": [
+          "https://developer.cisco.com/docs/secure-endpoint/?api_host=api.amp.cisco.com&api_version=v1",
+          "https://ciscosecurity-amp-00-integration-workflows.readthedocs-hosted.com/en/latest/amp/ingest_events.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/cisco-secure-endpoint.txt",
+        "sample_sha256": "19acd0c915cea0e07d45ec952bc071cbdcefe79a53fe9827ae64f364164c66e1",
+        "references": [
+          "https://developer.cisco.com/docs/secure-endpoint/?api_host=api.amp.cisco.com&api_version=v1",
+          "https://ciscosecurity-amp-00-integration-workflows.readthedocs-hosted.com/en/latest/amp/ingest_events.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "cortex-xdr",
+    "product_name": "Palo Alto Cortex XDR",
+    "method_id": "native",
+    "title": "Palo Alto Cortex XDR collection and testing",
+    "summary": "Endpoint protection and EDR · XDR alerts projection. Malware prevented, Unusual account activity, Suspicious script detected.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "cortex-xdr/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Configure an alerts reader for the tenant region. Extract the alerts array from the XDR API response. Retain detection time in milliseconds and the host IP array. Reconcile the action separately from alert severity.",
+        "sample_file": "fixtures/cortex-xdr.txt",
+        "sample_sha256": "b529acf26fc89fc1420c3af06d9602cf05143c54a2e4191ccbe73d71f3db294e",
+        "references": [
+          "https://www.elastic.co/docs/reference/integrations/panw_cortex_xdr",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/cortex-xdr.txt",
+        "sample_sha256": "b529acf26fc89fc1420c3af06d9602cf05143c54a2e4191ccbe73d71f3db294e",
+        "references": [
+          "https://www.elastic.co/docs/reference/integrations/panw_cortex_xdr",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "carbon-black-cloud",
+    "product_name": "Carbon Black Cloud",
+    "method_id": "native",
+    "title": "Carbon Black Cloud collection and testing",
+    "summary": "Endpoint protection and EDR · Alerts API v7. Untrusted file blocked, Unusual process observed, Application denied by policy.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "carbon-black-cloud/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Read the Carbon Black Cloud Alerts v7 search results for the organization key. Filter to CB_ANALYTICS and retain the alert ID, device ID and detection timestamp. Policy application describes a separate outcome from the numeric severity.",
+        "sample_file": "fixtures/carbon-black-cloud.txt",
+        "sample_sha256": "f5b9c1322ac603a9892581f2b5bbc570b1fbcda7415eb6f7b17b638229d8e865",
+        "references": [
+          "https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/alerts-api/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/carbon-black-cloud.txt",
+        "sample_sha256": "f5b9c1322ac603a9892581f2b5bbc570b1fbcda7415eb6f7b17b638229d8e865",
+        "references": [
+          "https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/alerts-api/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "windows-defender-av",
+    "product_name": "Microsoft Defender Antivirus",
+    "method_id": "native",
+    "title": "Microsoft Defender Antivirus collection and testing",
+    "summary": "Endpoint protection and EDR · Windows Defender Operational. Threat detected, Threat quarantined, Configuration changed.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "windows-defender-av/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Collect the Microsoft-Windows-Windows Defender/Operational channel with Windows Event Forwarding or an Azure Monitor Agent data collection rule. Filter on event IDs 1116, 1117 and 5007. Keep provider and channel in each event.",
+        "sample_file": "fixtures/windows-defender-av.txt",
+        "sample_sha256": "5d16e43627195bc56aaa2f1ca6f7c98f9abb35e3ed5ff0bdf0db6a3abc1c3017",
+        "references": [
+          "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/windows-defender-av.txt",
+        "sample_sha256": "5d16e43627195bc56aaa2f1ca6f7c98f9abb35e3ed5ff0bdf0db6a3abc1c3017",
+        "references": [
+          "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "jamf-protect",
+    "product_name": "Jamf Protect",
+    "method_id": "native",
+    "title": "Jamf Protect collection and testing",
+    "summary": "Endpoint protection and EDR · macOS Protect alert projection. Login hook changed, Launch agent changed, Untrusted download observed.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "jamf-protect/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Enable Protect analytic reporting for a test Mac plan. Select alerts in the data forwarding configuration. Check the alert version, nested match, host and related arrays before mapping custom analytic names.",
+        "sample_file": "fixtures/jamf-protect.txt",
+        "sample_sha256": "c01b41b9c0448cb1f1577582d243151989d5ea5788fc1b4e1823283949472a64",
+        "references": [
+          "https://learn.jamf.com/r/en-US/jamf-protect-documentation/Analytics",
+          "https://docs.cloud.google.com/chronicle/docs/ingestion/default-parsers/jamf-protect",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/jamf-protect.txt",
+        "sample_sha256": "c01b41b9c0448cb1f1577582d243151989d5ea5788fc1b4e1823283949472a64",
+        "references": [
+          "https://learn.jamf.com/r/en-US/jamf-protect-documentation/Analytics",
+          "https://docs.cloud.google.com/chronicle/docs/ingestion/default-parsers/jamf-protect",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "aws-guardduty",
+    "product_name": "Amazon GuardDuty",
+    "method_id": "native",
+    "title": "Amazon GuardDuty collection and testing",
+    "summary": "AWS · EventBridge finding 2.0. Repeated SSH attempts against EC2, Exposed EC2 port probed, Cryptocurrency domain lookup.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "aws-guardduty/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Route aws.guardduty events with detail type GuardDuty Finding from the detector region through EventBridge. Keep the outer event ID separate from detail.id. Group repeat occurrences by finding ID and account.",
+        "sample_file": "fixtures/aws-guardduty.txt",
+        "sample_sha256": "c203f15a2fbf7f3135fcaf2cd59532366d0abae4ce75c3e59bcdfdb2dcd19d2f",
+        "references": [
+          "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html",
+          "https://docs.aws.amazon.com/guardduty/latest/APIReference/API_Finding.html",
+          "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-ec2.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/aws-guardduty.txt",
+        "sample_sha256": "c203f15a2fbf7f3135fcaf2cd59532366d0abae4ce75c3e59bcdfdb2dcd19d2f",
+        "references": [
+          "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html",
+          "https://docs.aws.amazon.com/guardduty/latest/APIReference/API_Finding.html",
+          "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-ec2.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "aws-security-hub",
+    "product_name": "AWS Security Hub CSPM",
+    "method_id": "native",
+    "title": "AWS Security Hub CSPM collection and testing",
+    "summary": "AWS · ASFF 2018-10-08. S3 public access check failed, EC2 public IP check failed, Root MFA check passed.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "aws-security-hub/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Enable the required Security Hub CSPM standards and collect ASFF findings in the aggregation region. Unwrap the findings array before delivery. Select ASFF for this comparison because OCSF uses a different schema.",
+        "sample_file": "fixtures/aws-security-hub.txt",
+        "sample_sha256": "e5f7e1e26bf7819e10cc288efac43a82dc5a432be0dda621d35775e78b0ad314",
+        "references": [
+          "https://docs.aws.amazon.com/securityhub/latest/userguide/asff-required-attributes.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/aws-security-hub.txt",
+        "sample_sha256": "e5f7e1e26bf7819e10cc288efac43a82dc5a432be0dda621d35775e78b0ad314",
+        "references": [
+          "https://docs.aws.amazon.com/securityhub/latest/userguide/asff-required-attributes.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "aws-vpc-flow",
+    "product_name": "AWS VPC Flow Logs",
+    "method_id": "native",
+    "title": "AWS VPC Flow Logs collection and testing",
+    "summary": "AWS · VPC Flow Logs v2. Accepted TCP flow, Rejected TCP flow, No traffic in interval.",
+    "connection_methods": [
+      "TCP",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "aws-vpc-flow/native.md",
+    "method_inventory": [
+      {
+        "method": "TCP",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Create a flow log on the VPC or interface with the default version 2 field order and ALL traffic. Forward records from CloudWatch Logs or S3. Strip any transport header before splitting the fourteen space-separated fields.",
+        "sample_file": "fixtures/aws-vpc-flow.txt",
+        "sample_sha256": "f591eb68338cd1c00dddd894b3ab6bcb4ac4a3ae69c995b3fb285e554dfb5c10",
+        "references": [
+          "https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/aws-vpc-flow.txt",
+        "sample_sha256": "f591eb68338cd1c00dddd894b3ab6bcb4ac4a3ae69c995b3fb285e554dfb5c10",
+        "references": [
+          "https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "aws-waf",
+    "product_name": "AWS WAF",
+    "method_id": "native",
+    "title": "AWS WAF collection and testing",
+    "summary": "AWS · WAF v2 log format 1. Default action allowed request, Rule blocked request, Browser challenge required.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "aws-waf/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Enable logging for a regional web ACL to CloudWatch Logs, S3 or Firehose. Preserve the terminating rule ID and action. Inspect redaction settings before comparing any request headers.",
+        "sample_file": "fixtures/aws-waf.txt",
+        "sample_sha256": "4d8c317b7a11181e46a45bcb1c807aeb9e835fc6eb979a5ebf34c3697c770a07",
+        "references": [
+          "https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/aws-waf.txt",
+        "sample_sha256": "4d8c317b7a11181e46a45bcb1c807aeb9e835fc6eb979a5ebf34c3697c770a07",
+        "references": [
+          "https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "aws-inspector",
+    "product_name": "Amazon Inspector",
+    "method_id": "native",
+    "title": "Amazon Inspector collection and testing",
+    "summary": "AWS · Inspector2 EventBridge projection. EC2 package finding opened, Lambda dependency finding suppressed, EC2 package finding closed.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "aws-inspector/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Route aws.inspector2 events of type Inspector2 Finding in EventBridge. Keep finding status transitions and the resources array. The package and future-dated CVE identifiers here are fictional and timestamps are normalized to ISO UTC.",
+        "sample_file": "fixtures/aws-inspector.txt",
+        "sample_sha256": "6d3f08ca8df03425a125c43c8f097ccca91e544bdb4cd53b59390cee22931e26",
+        "references": [
+          "https://docs.aws.amazon.com/inspector/latest/user/eventbridge-integration.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/aws-inspector.txt",
+        "sample_sha256": "6d3f08ca8df03425a125c43c8f097ccca91e544bdb4cd53b59390cee22931e26",
+        "references": [
+          "https://docs.aws.amazon.com/inspector/latest/user/eventbridge-integration.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "aws-route53-resolver",
+    "product_name": "Amazon Route 53 Resolver",
+    "method_id": "native",
+    "title": "Amazon Route 53 Resolver collection and testing",
+    "summary": "AWS · Resolver query logs 1.100000. DNS query answered, Domain not found, DNS Firewall block.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "aws-route53-resolver/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Associate a Resolver query logging configuration with the lab VPC. Collect query records in the same region and keep DNS Firewall fields when populated. Repeated lookups can be served from cache without another record.",
+        "sample_file": "fixtures/aws-route53-resolver.txt",
+        "sample_sha256": "55eec57098a167f09f73165f62d70e6173e3883e2ae356d1abca6e8dd3d8c175",
+        "references": [
+          "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs-example-json.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/aws-route53-resolver.txt",
+        "sample_sha256": "55eec57098a167f09f73165f62d70e6173e3883e2ae356d1abca6e8dd3d8c175",
+        "references": [
+          "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs-example-json.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "gcp-audit",
+    "product_name": "Google Cloud Audit Logs",
+    "method_id": "native",
+    "title": "Google Cloud Audit Logs collection and testing",
+    "summary": "Cloud and Kubernetes · Cloud Logging LogEntry. Project IAM policy updated, Service account created, Storage object access denied.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "gcp-audit/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Route Admin Activity and required Data Access logs through a Cloud Logging sink. Decode Pub/Sub data before extracting the LogEntry. Verify the principal, caller IP, service and permission result in protoPayload.",
+        "sample_file": "fixtures/gcp-audit.txt",
+        "sample_sha256": "bff9900e68008526289cc06865859583d5e9c14065d2ed450d038a6bb1dd87d5",
+        "references": [
+          "https://docs.cloud.google.com/iam/docs/audit-logging/examples-service-accounts?hl=en",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/gcp-audit.txt",
+        "sample_sha256": "bff9900e68008526289cc06865859583d5e9c14065d2ed450d038a6bb1dd87d5",
+        "references": [
+          "https://docs.cloud.google.com/iam/docs/audit-logging/examples-service-accounts?hl=en",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "gcp-security-command-center",
+    "product_name": "Google Security Command Center",
+    "method_id": "native",
+    "title": "Google Security Command Center collection and testing",
+    "summary": "Cloud and Kubernetes · SCC v2 finding. Public storage bucket, Open firewall rule, Unrestricted SSH rule.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "gcp-security-command-center/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Select active Security Command Center findings for the correct organization and location. Read the finding object in a continuous export or list response. Treat the full finding name as the identifier across sources.",
+        "sample_file": "fixtures/gcp-security-command-center.txt",
+        "sample_sha256": "ddf4fd064dd8b4eb60fb912fb6baf83657b44a742c400fdf7a5c857b24938de5",
+        "references": [
+          "https://docs.cloud.google.com/security-command-center/docs/reference/rest/v2/folders.sources.locations.findings",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/gcp-security-command-center.txt",
+        "sample_sha256": "ddf4fd064dd8b4eb60fb912fb6baf83657b44a742c400fdf7a5c857b24938de5",
+        "references": [
+          "https://docs.cloud.google.com/security-command-center/docs/reference/rest/v2/folders.sources.locations.findings",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "defender-cloud",
+    "product_name": "Microsoft Defender for Cloud",
+    "method_id": "native",
+    "title": "Microsoft Defender for Cloud collection and testing",
+    "summary": "Cloud and Kubernetes · Security alerts API 2022-01-01. Antivirus test alert, Suspicious screensaver process, Test alert dismissed.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "defender-cloud/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Use the Defender for Cloud alerts list for the subscription. Process each resource from value and track the system alert ID and status across updates. Keep the Azure resource identifier for entity resolution.",
+        "sample_file": "fixtures/defender-cloud.txt",
+        "sample_sha256": "1b274015765837be61f8d08a6ed53820b4da46d921a1983e8cc6df60b8f043c2",
+        "references": [
+          "https://learn.microsoft.com/en-us/rest/api/defenderforcloud/alerts/list?view=rest-defenderforcloud-2022-01-01",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/defender-cloud.txt",
+        "sample_sha256": "1b274015765837be61f8d08a6ed53820b4da46d921a1983e8cc6df60b8f043c2",
+        "references": [
+          "https://learn.microsoft.com/en-us/rest/api/defenderforcloud/alerts/list?view=rest-defenderforcloud-2022-01-01",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "kubernetes-audit",
+    "product_name": "Kubernetes Audit",
+    "method_id": "native",
+    "title": "Kubernetes Audit collection and testing",
+    "summary": "Cloud and Kubernetes · audit.k8s.io/v1. Pod created, Secret read denied, Role binding created.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "kubernetes-audit/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Use an API server audit policy or the managed cluster audit category. Capture Metadata at ResponseComplete and retain the audit ID. Extract individual events from any EventList wrapper. Request and response bodies are deliberately omitted.",
+        "sample_file": "fixtures/kubernetes-audit.txt",
+        "sample_sha256": "3b4e936af38076c6f95bb26ec952cccbc133ebde1dca7349e2f40bc580b370cb",
+        "references": [
+          "https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/kubernetes-audit.txt",
+        "sample_sha256": "3b4e936af38076c6f95bb26ec952cccbc133ebde1dca7349e2f40bc580b370cb",
+        "references": [
+          "https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "google-workspace",
+    "product_name": "Google Workspace",
+    "method_id": "native",
+    "title": "Google Workspace collection and testing",
+    "summary": "Identity, email and business apps · Reports API login activity v1. Successful sign-in, Failed sign-in, Suspicious sign-in.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "google-workspace/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Use the Admin SDK Reports API with audit read access. Select the login application for the domain, follow page tokens and expand the events array. Match the actor email and uniqueQualifier to the event time.",
+        "sample_file": "fixtures/google-workspace.txt",
+        "sample_sha256": "deb8476b70114a0687455703f578235d3fbbd7d5e4af7ec217772b1dde0d4018",
+        "references": [
+          "https://developers.google.com/workspace/admin/reports/v1/appendix/activity/login",
+          "https://developers.google.com/workspace/admin/reports/reference/rest/v1/activities",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/google-workspace.txt",
+        "sample_sha256": "deb8476b70114a0687455703f578235d3fbbd7d5e4af7ec217772b1dde0d4018",
+        "references": [
+          "https://developers.google.com/workspace/admin/reports/v1/appendix/activity/login",
+          "https://developers.google.com/workspace/admin/reports/reference/rest/v1/activities",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "cisco-duo",
+    "product_name": "Cisco Duo MFA",
+    "method_id": "native",
+    "title": "Cisco Duo MFA collection and testing",
+    "summary": "Identity, email and business apps · Admin API authentication logs v2. Push approved, Push denied, Fraud reported.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "cisco-duo/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Use a Duo Admin API integration permitted to read logs. Read the authentication log collection for a bounded interval. Track the transaction ID and distinguish the access device from the device receiving the push.",
+        "sample_file": "fixtures/cisco-duo.txt",
+        "sample_sha256": "ce8fe425233366e31be03b2b62386db76e5b98f867999b2a1c509cc436ac6eb9",
+        "references": [
+          "https://duo.com/docs/adminapi",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/cisco-duo.txt",
+        "sample_sha256": "ce8fe425233366e31be03b2b62386db76e5b98f867999b2a1c509cc436ac6eb9",
+        "references": [
+          "https://duo.com/docs/adminapi",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "github-audit",
+    "product_name": "GitHub Enterprise Audit Log",
+    "method_id": "native",
+    "title": "GitHub Enterprise Audit Log collection and testing",
+    "summary": "Identity, email and business apps · Organization audit event. Organization member added, Repository created, Repository deleted.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "github-audit/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Use an organization audit log reader or an enterprise audit stream. Select organization and repository actions. Retain the document ID and epoch milliseconds. Actor IP availability depends on the organization policy.",
+        "sample_file": "fixtures/github-audit.txt",
+        "sample_sha256": "ace4e4641a39755455b06992edc8cfae2e1e27d86f0d89aa17bdad20bc485520",
+        "references": [
+          "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/github-audit.txt",
+        "sample_sha256": "ace4e4641a39755455b06992edc8cfae2e1e27d86f0d89aa17bdad20bc485520",
+        "references": [
+          "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "slack-audit",
+    "product_name": "Slack Audit Logs",
+    "method_id": "native",
+    "title": "Slack Audit Logs collection and testing",
+    "summary": "Identity, email and business apps · Audit Logs API v1. User signed in, File downloaded, Public file link created.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "slack-audit/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Use an enterprise app authorized to read audit logs. Process each entries item and follow the cursor. Map the actor independently of the entity. File actions and user actions have different entity shapes.",
+        "sample_file": "fixtures/slack-audit.txt",
+        "sample_sha256": "ab563b65946dbab5b31645398836340d95400de49bd07700b9161be44905053a",
+        "references": [
+          "https://docs.slack.dev/admins/audit-logs-api/",
+          "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/slack-audit.txt",
+        "sample_sha256": "ab563b65946dbab5b31645398836340d95400de49bd07700b9161be44905053a",
+        "references": [
+          "https://docs.slack.dev/admins/audit-logs-api/",
+          "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "salesforce",
+    "product_name": "Salesforce Login History",
+    "method_id": "native",
+    "title": "Salesforce Login History collection and testing",
+    "summary": "Identity, email and business apps · LoginHistory object. Browser sign-in succeeded, Invalid password, Login IP restricted.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "salesforce/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Read the LoginHistory object with an authorized Salesforce integration. Select LoginTime, SourceIp, Application, LoginType, UserId and Status. Page by time and record ID. Check status strings for the selected login method.",
+        "sample_file": "fixtures/salesforce.txt",
+        "sample_sha256": "5c2a4231b9ac33f5b84c1f0d0bea8c8a045feb1c5fa50dde2e22ed8465bdeda1",
+        "references": [
+          "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-loginhistory.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/salesforce.txt",
+        "sample_sha256": "5c2a4231b9ac33f5b84c1f0d0bea8c8a045feb1c5fa50dde2e22ed8465bdeda1",
+        "references": [
+          "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-loginhistory.html",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "jira-cloud",
+    "product_name": "Atlassian Jira Cloud",
+    "method_id": "native",
+    "title": "Atlassian Jira Cloud collection and testing",
+    "summary": "Identity, email and business apps · REST API v3 audit records. User created, Group membership changed, Project deleted.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "jira-cloud/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Read the Jira Cloud auditing record endpoint with the required site administration permission. Iterate the records array using offset and limit. Identify the author separately from the object that changed.",
+        "sample_file": "fixtures/jira-cloud.txt",
+        "sample_sha256": "5ae3e485478f7b7e48d506b2d5e1148d9a580e806e62a3fcf18409da10b7f96d",
+        "references": [
+          "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-audit-records/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/jira-cloud.txt",
+        "sample_sha256": "5ae3e485478f7b7e48d506b2d5e1148d9a580e806e62a3fcf18409da10b7f96d",
+        "references": [
+          "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-audit-records/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "box-events",
+    "product_name": "Box Enterprise Events",
+    "method_id": "native",
+    "title": "Box Enterprise Events collection and testing",
+    "summary": "Identity, email and business apps · Enterprise events API v2. Login successful, Login failed, File downloaded.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "box-events/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Select the Box enterprise events stream for an authorized administrator. Retain the next stream position and de-duplicate by event ID. Map the source as a user for a login and as a file for a download.",
+        "sample_file": "fixtures/box-events.txt",
+        "sample_sha256": "f100c5ed3e856193ab9368f38a6489d6d3e979047c71ee9f1fb45c7ba73fbf82",
+        "references": [
+          "https://developer.box.com/reference/events-resources",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/box-events.txt",
+        "sample_sha256": "f100c5ed3e856193ab9368f38a6489d6d3e979047c71ee9f1fb45c7ba73fbf82",
+        "references": [
+          "https://developer.box.com/reference/events-resources",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "proofpoint-tap",
+    "product_name": "Proofpoint TAP",
+    "method_id": "native",
+    "title": "Proofpoint TAP collection and testing",
+    "summary": "Identity, email and business apps · SIEM API v2. Phishing message blocked, Phishing message delivered, Link click blocked.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "proofpoint-tap/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Collect the TAP SIEM all-events response for bounded intervals. Expand the four arrays separately and retain the array name to distinguish blocked from permitted activity. Match messages and clicks by GUID.",
+        "sample_file": "fixtures/proofpoint-tap.txt",
+        "sample_sha256": "4a135e783de9efc8ec7feb4c5650d5dc46d2d73686cdcd5f225dbb8210a0dc7d",
+        "references": [
+          "https://help.proofpoint.com/Threat_Insight_Dashboard/API_Documentation/SIEM_API",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/proofpoint-tap.txt",
+        "sample_sha256": "4a135e783de9efc8ec7feb4c5650d5dc46d2d73686cdcd5f225dbb8210a0dc7d",
+        "references": [
+          "https://help.proofpoint.com/Threat_Insight_Dashboard/API_Documentation/SIEM_API",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      }
+    ],
+    "documentation_status": "complete"
+  },
+  {
+    "product_id": "zoom",
+    "product_name": "Zoom Meetings",
+    "method_id": "native",
+    "title": "Zoom Meetings collection and testing",
+    "summary": "Identity, email and business apps · Meeting webhooks. Meeting started, Participant joined, Meeting ended.",
+    "connection_methods": [
+      "HTTP webhook",
+      "Logs Ingestion API"
+    ],
+    "destinations": [
+      "Microsoft Sentinel",
+      "Generic receiver",
+      "Splunk",
+      "Elastic"
+    ],
+    "support": "generic synthetic delivery",
+    "reviewed_at": "2026-12-27",
+    "guide_version": "1.1.0",
+    "file": "zoom/native.md",
+    "method_inventory": [
+      {
+        "method": "HTTP webhook",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "production-deployment",
+        "simulator_section": "simulator-testing",
+        "configuration": "Subscribe the Zoom app to meeting start, end and participant join notifications. Validate notification signatures at the production receiver. Use the meeting UUID to group records. A recurring meeting may reuse a numeric ID.",
+        "sample_file": "fixtures/zoom.txt",
+        "sample_sha256": "92fc10bb994254e913509b12437eea244b997a03b3a92cd86c87395faa50c906",
+        "references": [
+          "https://developers.zoom.us/docs/api/meetings/events/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
+        }
+      },
+      {
+        "method": "Logs Ingestion API",
+        "support": "generic synthetic delivery",
+        "documentation_status": "complete",
+        "production_section": "azure-production-deployment",
+        "simulator_section": "azure-simulator-testing",
+        "configuration": "Route records through the Custom-SimulatorEvents stream to SimulatorEvents_CL using the default envelope.",
+        "sample_file": "fixtures/zoom.txt",
+        "sample_sha256": "92fc10bb994254e913509b12437eea244b997a03b3a92cd86c87395faa50c906",
+        "references": [
+          "https://developers.zoom.us/docs/api/meetings/events/",
+          "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal"
+        ],
+        "production_verification": {
+          "status": "not_run",
+          "notes": "Licensed vendor and live SIEM parser acceptance require an operator test."
+        },
+        "simulator_verification": {
+          "status": "local_contract_tests",
+          "notes": "Wire fixtures and local delivery checked. Live ingestion requires a separate workspace."
         }
       }
     ],

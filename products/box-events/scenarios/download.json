@@ -1,0 +1,44 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Box",
+      "product": "Enterprise",
+      "version": "Enterprise events API v2",
+      "name": "File downloaded",
+      "family": "download",
+      "signature": "download",
+      "action": "downloaded",
+      "severity": 4,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "type": "event",
+      "event_id": "{{ correlation_id }}",
+      "event_type": "DOWNLOAD",
+      "created_at": "{{ generated_at_iso[:19] }}Z",
+      "recorded_at": "{{ generated_at_iso[:19] }}Z",
+      "created_by": {
+        "type": "user",
+        "id": "11111111",
+        "name": "{{ user }}",
+        "login": "{{ user }}@example.test"
+      },
+      "ip_address": "{{ src }}",
+      "source": {
+        "type": "file",
+        "id": "572000001",
+        "name": "lab-report.pdf"
+      },
+      "additional_details": {}
+    }
+  }
+}

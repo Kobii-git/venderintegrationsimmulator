@@ -6,6 +6,7 @@ Run from the repository root with backend/.venv/bin/python.
 import json
 from pathlib import Path
 import yaml
+from siem_catalog import write_profiles
 
 P = Path("products")
 # Source, display name, vendor, product, schema version, formats, event families, field reference.
@@ -1471,6 +1472,7 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
     (root / "SOURCE.md").write_text(
         f'# {name}\n\nSchema: {version}. These scenarios represent documented event families with synthetic lab identities.\n\nFormats: {", ".join(formats)}. {manifest["compatibility"]}.\n\nField reference: [{version}]({reference}).\n\nCatalog coverage: {families}. Existing scenarios and polling mocks are retained. CSV rows omit file headers. Optional/trailing vendor fields are omitted; fixtures are structural examples, not a guarantee for every firmware/parser version. CEF uses standard src/dst/spt/dpt/act/suser/dvc/dvchost fields. XML uses the Windows Event namespace.\n'
     )
+catalog.extend(write_profiles(P, fields))
 # Keep independently maintained Cloudflare, Mimecast and future plugin profiles.
 catalog_path = P / "catalog.json"
 if catalog_path.exists():

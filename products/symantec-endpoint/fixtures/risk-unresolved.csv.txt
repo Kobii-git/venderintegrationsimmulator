@@ -1,0 +1,1 @@
+Security risk found,IP Address: 192.0.2.10,Computer name: sim-device-01,Source: Auto-Protect scan,Risk name: Lab.Unresolved,Occurrences: 1,C:\Users\labuser\Downloads\lab-sample.txt,,Actual action: All actions failed,Requested action: All actions failed,Secondary action: Left alone,Event time: 2026-10-04 12:00:00,User: labuser,Domain: LAB

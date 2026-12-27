@@ -1,0 +1,22 @@
+{
+  "TimeGenerated": "2026-10-04T12:00:00Z",
+  "Computer": "sim-device-01",
+  "EventID": 1116,
+  "Version": 0,
+  "Level": 3,
+  "EventRecordId": "93810",
+  "Channel": "Microsoft-Windows-Windows Defender/Operational",
+  "Provider": "Microsoft-Windows-Windows Defender",
+  "EventData": {
+    "Product Name": "Microsoft Defender Antivirus",
+    "Product Version": "4.18.0.0",
+    "Detection ID": "11111111-2222-4333-8444-555555555555",
+    "Detection Time": "2026-10-04T12:00:00Z",
+    "Threat ID": "2147519003",
+    "Threat Name": "Virus:DOS/EICAR_Test_File",
+    "Severity Name": "Severe",
+    "Path": "file:_C:\\Users\\labuser\\Downloads\\lab-sample.txt",
+    "Detection User": "LAB\\labuser",
+    "Source Name": "Real-Time Protection"
+  }
+}

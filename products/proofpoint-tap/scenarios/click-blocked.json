@@ -1,0 +1,46 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Proofpoint",
+      "product": "Targeted Attack Protection",
+      "version": "SIEM API v2",
+      "name": "Link click blocked",
+      "family": "click-blocked",
+      "signature": "click-blocked",
+      "action": "blocked",
+      "severity": 7,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "messagesBlocked": [],
+      "messagesDelivered": [],
+      "clicksBlocked": [
+        {
+          "GUID": "{{ correlation_id }}",
+          "messageID": "{{ correlation_id | replace('-', '') }}@example.test",
+          "sender": "sender@example.test",
+          "senderIP": "{{ src }}",
+          "classification": "PHISH",
+          "threatID": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+          "threatStatus": "active",
+          "threatTime": "{{ generated_at_iso[:19] }}Z",
+          "id": "{{ correlation_id }}",
+          "clickIP": "{{ device_ip }}",
+          "clickTime": "{{ generated_at_iso[:19] }}Z",
+          "recipient": "{{ user }}@example.test",
+          "url": "https://mail.example.test/lab"
+        }
+      ],
+      "clicksPermitted": []
+    }
+  }
+}

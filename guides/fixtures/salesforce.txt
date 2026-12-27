@@ -1,0 +1,12 @@
+{
+  "Id": "0Ya000011111111",
+  "UserId": "005000000000001",
+  "LoginTime": "2026-10-04T12:00:00Z",
+  "LoginType": "Application",
+  "SourceIp": "198.51.100.20",
+  "Status": "Success",
+  "Application": "Browser",
+  "LoginUrl": "lab.example.test",
+  "Browser": "Chrome",
+  "Platform": "Windows 11"
+}

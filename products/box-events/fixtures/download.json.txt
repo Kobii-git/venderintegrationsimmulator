@@ -1,0 +1,20 @@
+{
+  "type": "event",
+  "event_id": "11111111-2222-4333-8444-555555555555",
+  "event_type": "DOWNLOAD",
+  "created_at": "2026-10-04T12:00:00Z",
+  "recorded_at": "2026-10-04T12:00:00Z",
+  "created_by": {
+    "type": "user",
+    "id": "11111111",
+    "name": "labuser",
+    "login": "labuser@example.test"
+  },
+  "ip_address": "198.51.100.20",
+  "source": {
+    "type": "file",
+    "id": "572000001",
+    "name": "lab-report.pdf"
+  },
+  "additional_details": {}
+}

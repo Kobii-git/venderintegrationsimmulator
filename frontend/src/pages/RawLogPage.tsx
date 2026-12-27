@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { generateRawLog, getProduct, listProducts } from "../api/products";
 import { SourceNotes } from "../components/SourceNotes";
+import { filterProducts } from "../utils/productSearch";
+import { ProductOptions } from "../components/ProductOptions";
 import { Icon } from "../components/Icon";
 import { ErrorAlert, InfoAlert } from "../components/ErrorAlert";
 import { ScenarioOverridesSection } from "../components/ScenarioOverridesSection";
@@ -139,9 +141,7 @@ export function RawLogPage() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  const matches = products.filter((item) =>
-    `${item.display_name} ${item.id}`.toLowerCase().includes(productSearch.trim().toLowerCase()),
-  );
+  const matches = filterProducts(products, productSearch);
   const ready = product?.id === productId && !!scenarioId;
   const selected = product?.scenarios.find(
     (scenario) => scenario.id === scenarioId,
@@ -171,7 +171,7 @@ export function RawLogPage() {
         <div className="search-field">
           <Icon name="search" />
           <input id="raw-search" aria-label="Find a product" type="search" value={productSearch}
-            placeholder="Filter products…" onChange={(event) => setProductSearch(event.target.value)} />
+            placeholder="Search vendors, EDR, AWS…" onChange={(event) => setProductSearch(event.target.value)} />
         </div>
         {productSearch.trim() && <span className="form-hint" role="status">
           {matches.length === 0 ? "No matching products. Clear the filter to see all." : `${matches.length} matching products. Choose one below.`}
@@ -194,11 +194,7 @@ export function RawLogPage() {
             >
               {!products.length && <option value="">Loading products…</option>}
               {!matches.some((item) => item.id === productId) && product && <option value={productId}>{product.display_name} (current)</option>}
-              {matches.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.display_name}
-                </option>
-              ))}
+              <ProductOptions products={matches} />
             </select>
           </div>
           <div className="form-row">

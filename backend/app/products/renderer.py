@@ -49,6 +49,8 @@ class SafeTemplateRenderer:
             "correlation_id": correlation_id,
             "event_sequence": event_sequence,
             "generated_at_iso": effective_time.isoformat(),
+            "generated_at_epoch_s": int(effective_time.timestamp()),
+            "generated_at_eset": effective_time.strftime("%d-%b-%Y %H:%M:%S"),
             "generated_at_epoch_ms": int(effective_time.timestamp() * 1000),
             "generated_at_epoch_ns": int(effective_time.timestamp()) * 10**9
             + effective_time.microsecond * 1000,
@@ -67,8 +69,8 @@ class SafeTemplateRenderer:
     def render_structure(self, value: Any, context: dict[str, Any]) -> Any:
         if isinstance(value, str):
             # A standalone epoch is numeric on the JSON wire. Embedded values stay text.
-            if value == "{{ generated_at_epoch_ms }}":
-                return context["generated_at_epoch_ms"]
+            if value in ("{{ generated_at_epoch_ms }}", "{{ generated_at_epoch_s }}"):
+                return context[value[3:-3]]
             return self._render_string(value, context)
         if isinstance(value, dict):
             return {key: self.render_structure(item, context) for key, item in value.items()}

@@ -1,0 +1,27 @@
+{
+  "id": 1791115200000,
+  "timestamp": 1791115200,
+  "date": "2026-10-04T12:00:00Z",
+  "event_type_id": 1090519105,
+  "event_type": "Malicious Activity Detection",
+  "connector_guid": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+  "detection_id": "11111111222243338444555555555555",
+  "computer": {
+    "connector_guid": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+    "hostname": "sim-device-01",
+    "external_ip": "198.51.100.20",
+    "network_addresses": [
+      {
+        "ip": "192.0.2.10"
+      }
+    ]
+  },
+  "file": {
+    "identity": {
+      "sha256": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+    },
+    "file_name": "lab-sample.txt",
+    "file_path": "C:\\Users\\labuser\\Downloads\\lab-sample.txt"
+  },
+  "threat_name": "Lab.Test.File"
+}

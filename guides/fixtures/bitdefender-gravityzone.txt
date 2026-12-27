@@ -1,0 +1,29 @@
+{
+  "jsonrpc": "2.0",
+  "method": "addEvents",
+  "id": 1791115200000,
+  "params": {
+    "events": [
+      {
+        "module": "av",
+        "companyId": "6043111aaf00000000000001",
+        "computer_id": "6043111aaf00000000000002",
+        "computer_name": "sim-device-01",
+        "computer_fqdn": "sim-device-01.example.test",
+        "computer_ip": "192.0.2.10",
+        "product_installed": "BEST",
+        "timestamp": "2026-10-04T12:00:00Z",
+        "user": {
+          "name": "labuser",
+          "id": "S-1-5-21-100-200-300-1001"
+        },
+        "malware_type": "file",
+        "malware_name": "Lab.Test.File",
+        "hash": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+        "final_status": "quarantined",
+        "file_path": "C:\\Users\\labuser\\Downloads\\lab-sample.txt",
+        "scanEngineType": 3
+      }
+    ]
+  }
+}

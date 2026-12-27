@@ -1,0 +1,72 @@
+{
+  "version": "0",
+  "id": "11111111-2222-4333-8444-555555555555",
+  "source": "aws.guardduty",
+  "detail-type": "GuardDuty Finding",
+  "account": "123456789012",
+  "region": "us-east-1",
+  "time": "2026-10-04T12:00:00Z",
+  "resources": [
+    "arn:aws:guardduty:us-east-1:123456789012:detector/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/finding/11111111222243338444555555555555"
+  ],
+  "detail": {
+    "schemaVersion": "2.0",
+    "accountId": "123456789012",
+    "region": "us-east-1",
+    "partition": "aws",
+    "id": "11111111222243338444555555555555",
+    "arn": "arn:aws:guardduty:us-east-1:123456789012:detector/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/finding/11111111222243338444555555555555",
+    "type": "UnauthorizedAccess:EC2/SSHBruteForce",
+    "title": "Repeated SSH attempts against a lab instance",
+    "description": "Repeated SSH attempts against a lab instance on sim-device-01",
+    "severity": 5.0,
+    "createdAt": "2026-10-04T12:00:00Z",
+    "updatedAt": "2026-10-04T12:00:00Z",
+    "resource": {
+      "resourceType": "Instance",
+      "instanceDetails": {
+        "instanceId": "i-0123456789abcdef0",
+        "instanceType": "t3.small",
+        "instanceState": "running",
+        "availabilityZone": "us-east-1a",
+        "tags": [
+          {
+            "key": "Name",
+            "value": "sim-device-01"
+          }
+        ],
+        "networkInterfaces": [
+          {
+            "privateIpAddress": "192.0.2.10",
+            "networkInterfaceId": "eni-0123456789abcdef0",
+            "vpcId": "vpc-0123456789abcdef0"
+          }
+        ]
+      }
+    },
+    "service": {
+      "serviceName": "guardduty",
+      "detectorId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "resourceRole": "TARGET",
+      "action": {
+        "actionType": "NETWORK_CONNECTION",
+        "networkConnectionAction": {
+          "connectionDirection": "INBOUND",
+          "remoteIpDetails": {
+            "ipAddressV4": "198.51.100.20"
+          },
+          "localPortDetails": {
+            "port": 22,
+            "portName": "SSH"
+          },
+          "protocol": "TCP",
+          "blocked": false
+        }
+      },
+      "count": 1,
+      "archived": false,
+      "eventFirstSeen": "2026-10-04T12:00:00Z",
+      "eventLastSeen": "2026-10-04T12:00:00Z"
+    }
+  }
+}

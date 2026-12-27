@@ -1,0 +1,33 @@
+{
+  "id": "/subscriptions/00000000-0000-4000-8000-000000000001/providers/Microsoft.Security/locations/eastus/alerts/11111111-2222-4333-8444-555555555555",
+  "type": "Microsoft.Security/Locations/alerts",
+  "name": "11111111-2222-4333-8444-555555555555",
+  "properties": {
+    "alertType": "VM_EICAR",
+    "alertDisplayName": "Antivirus test alert",
+    "severity": "Low",
+    "status": "Active",
+    "systemAlertId": "11111111-2222-4333-8444-555555555555",
+    "intent": "Execution",
+    "compromisedEntity": "sim-device-01",
+    "timeGeneratedUtc": "2026-10-04T12:00:00Z",
+    "startTimeUtc": "2026-10-04T12:00:00Z",
+    "endTimeUtc": "2026-10-04T12:00:00Z",
+    "resourceIdentifiers": [
+      {
+        "type": "AzureResource",
+        "azureResourceId": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/lab/providers/Microsoft.Compute/virtualMachines/sim-device-01"
+      }
+    ],
+    "entities": [
+      {
+        "type": "host",
+        "hostName": "sim-device-01"
+      },
+      {
+        "type": "ip",
+        "address": "192.0.2.10"
+      }
+    ]
+  }
+}

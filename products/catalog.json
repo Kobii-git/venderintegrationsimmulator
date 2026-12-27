@@ -557,6 +557,537 @@
     "compatibility": "Synthetic ingestion; native service connector not reproduced"
   },
   {
+    "id": "bitdefender-gravityzone",
+    "name": "Bitdefender GravityZone",
+    "formats": [
+      "json",
+      "cef"
+    ],
+    "schema_version": "Event Push JSON-RPC 2.0",
+    "families": [
+      "malware-quarantined",
+      "phishing-blocked",
+      "behavior-blocked"
+    ],
+    "references": [
+      "https://www.bitdefender.com/business/support/en/77209-135325-push-event-json-rpc-messages.html"
+    ],
+    "compatibility": "Synthetic event. CEF is a simulator mapping. Compare the selected fields with a tenant sample."
+  },
+  {
+    "id": "trend-vision-one",
+    "name": "Trend Micro Vision One (TrendAI)",
+    "formats": [
+      "json",
+      "cef"
+    ],
+    "schema_version": "Workbench alerts v3.0",
+    "families": [
+      "ransomware",
+      "suspicious-login",
+      "network-connection"
+    ],
+    "references": [
+      "https://docs.trendmicro.com/en-us/documentation/article/trend-vision-one-workbench-alerts",
+      "https://www.elastic.co/docs/reference/integrations/trend_micro_vision_one"
+    ],
+    "compatibility": "Synthetic event. CEF is a simulator mapping. Compare the selected fields with a tenant sample."
+  },
+  {
+    "id": "eset-protect",
+    "name": "ESET PROTECT",
+    "formats": [
+      "json",
+      "cef"
+    ],
+    "schema_version": "PROTECT JSON export",
+    "families": [
+      "threat-cleaned",
+      "firewall-deny",
+      "hips-block"
+    ],
+    "references": [
+      "https://help.eset.com/protect_cloud/en-US/events-exported-to-json-format.html"
+    ],
+    "compatibility": "Synthetic event. CEF is a simulator mapping. Compare the selected fields with a tenant sample."
+  },
+  {
+    "id": "kaspersky-ksc",
+    "name": "Kaspersky Security Center",
+    "formats": [
+      "json",
+      "cef"
+    ],
+    "schema_version": "KSC 16.3 event projection",
+    "families": [
+      "virus-found",
+      "object-quarantined",
+      "object-deleted"
+    ],
+    "references": [
+      "https://support.kaspersky.com/help/KSC/16.3/KSCAPI/a00519.html"
+    ],
+    "compatibility": "Simulator JSON and CEF projections of KSC event fields. Verify your export mapping."
+  },
+  {
+    "id": "trellix-epo",
+    "name": "Trellix ePO (McAfee Endpoint Security)",
+    "formats": [
+      "json",
+      "cef"
+    ],
+    "schema_version": "ePO threat event projection",
+    "families": [
+      "infected-file-found",
+      "infected-file-cleaned",
+      "infected-file-deleted"
+    ],
+    "references": [
+      "https://support.trellix.com/s/article/KB54677?language=en_US",
+      "https://www.elastic.co/docs/reference/integrations/trellix_epo_on_prem"
+    ],
+    "compatibility": "Synthetic event. CEF is a simulator mapping. Compare the selected fields with a tenant sample."
+  },
+  {
+    "id": "symantec-endpoint",
+    "name": "Symantec Endpoint Protection",
+    "formats": [
+      "csv",
+      "cef"
+    ],
+    "schema_version": "SEPM risk log excerpt",
+    "families": [
+      "risk-quarantined",
+      "risk-deleted",
+      "risk-unresolved"
+    ],
+    "references": [
+      "https://knowledge.broadcom.com/external/article/155775/exporting-a-log-report-in-sepm-in-csv-fo.html",
+      "https://www.elastic.co/docs/reference/integrations/symantec_endpoint"
+    ],
+    "compatibility": "Abbreviated CSV. JSON and CEF are simulator mappings. Compare the column order with your export."
+  },
+  {
+    "id": "cisco-secure-endpoint",
+    "name": "Cisco Secure Endpoint (AMP)",
+    "formats": [
+      "json",
+      "cef"
+    ],
+    "schema_version": "Secure Endpoint Events API v1",
+    "families": [
+      "threat-detected",
+      "threat-quarantined",
+      "activity-detected"
+    ],
+    "references": [
+      "https://developer.cisco.com/docs/secure-endpoint/?api_host=api.amp.cisco.com&api_version=v1",
+      "https://ciscosecurity-amp-00-integration-workflows.readthedocs-hosted.com/en/latest/amp/ingest_events.html"
+    ],
+    "compatibility": "Synthetic event. CEF is a simulator mapping. Compare the selected fields with a tenant sample."
+  },
+  {
+    "id": "cortex-xdr",
+    "name": "Palo Alto Cortex XDR",
+    "formats": [
+      "json",
+      "cef"
+    ],
+    "schema_version": "XDR alerts projection",
+    "families": [
+      "malware-prevented",
+      "account-activity",
+      "script-activity"
+    ],
+    "references": [
+      "https://www.elastic.co/docs/reference/integrations/panw_cortex_xdr"
+    ],
+    "compatibility": "Synthetic event. CEF is a simulator mapping. Compare the selected fields with a tenant sample."
+  },
+  {
+    "id": "carbon-black-cloud",
+    "name": "Carbon Black Cloud",
+    "formats": [
+      "json",
+      "cef"
+    ],
+    "schema_version": "Alerts API v7",
+    "families": [
+      "file-block",
+      "unusual-process",
+      "application-denied"
+    ],
+    "references": [
+      "https://developer.carbonblack.com/reference/carbon-black-cloud/platform/latest/alerts-api/"
+    ],
+    "compatibility": "Synthetic event. CEF is a simulator mapping. Compare the selected fields with a tenant sample."
+  },
+  {
+    "id": "windows-defender-av",
+    "name": "Microsoft Defender Antivirus",
+    "formats": [
+      "xml",
+      "json",
+      "cef"
+    ],
+    "schema_version": "Windows Defender Operational",
+    "families": [
+      "threat-detected",
+      "threat-remediated",
+      "configuration-changed"
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus"
+    ],
+    "compatibility": "Synthetic event. CEF is a simulator mapping. Compare the selected fields with a tenant sample."
+  },
+  {
+    "id": "jamf-protect",
+    "name": "Jamf Protect",
+    "formats": [
+      "json",
+      "cef"
+    ],
+    "schema_version": "macOS Protect alert projection",
+    "families": [
+      "login-hook",
+      "launch-agent",
+      "download"
+    ],
+    "references": [
+      "https://learn.jamf.com/r/en-US/jamf-protect-documentation/Analytics",
+      "https://docs.cloud.google.com/chronicle/docs/ingestion/default-parsers/jamf-protect"
+    ],
+    "compatibility": "Synthetic event. CEF is a simulator mapping. Compare the selected fields with a tenant sample."
+  },
+  {
+    "id": "aws-guardduty",
+    "name": "Amazon GuardDuty",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "EventBridge finding 2.0",
+    "families": [
+      "ssh-brute-force",
+      "port-probe",
+      "crypto-dns"
+    ],
+    "references": [
+      "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html",
+      "https://docs.aws.amazon.com/guardduty/latest/APIReference/API_Finding.html",
+      "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-ec2.html"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "aws-security-hub",
+    "name": "AWS Security Hub CSPM",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "ASFF 2018-10-08",
+    "families": [
+      "s3-public-access",
+      "ec2-public-ip",
+      "account-mfa"
+    ],
+    "references": [
+      "https://docs.aws.amazon.com/securityhub/latest/userguide/asff-required-attributes.html"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "aws-vpc-flow",
+    "name": "AWS VPC Flow Logs",
+    "formats": [
+      "native"
+    ],
+    "schema_version": "VPC Flow Logs v2",
+    "families": [
+      "accept",
+      "reject",
+      "no-data"
+    ],
+    "references": [
+      "https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html"
+    ],
+    "compatibility": "Space-separated v2 records. JSON is a simulator mapping. Custom AWS field orders differ."
+  },
+  {
+    "id": "aws-waf",
+    "name": "AWS WAF",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "WAF v2 log format 1",
+    "families": [
+      "allow",
+      "block",
+      "challenge"
+    ],
+    "references": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "aws-inspector",
+    "name": "Amazon Inspector",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Inspector2 EventBridge projection",
+    "families": [
+      "ec2-package",
+      "lambda-package",
+      "package-fixed"
+    ],
+    "references": [
+      "https://docs.aws.amazon.com/inspector/latest/user/eventbridge-integration.html"
+    ],
+    "compatibility": "Fictional package findings with ISO UTC timestamps. Check EventBridge time format before parsing."
+  },
+  {
+    "id": "aws-route53-resolver",
+    "name": "Amazon Route 53 Resolver",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Resolver query logs 1.100000",
+    "families": [
+      "resolved",
+      "nxdomain",
+      "firewall-block"
+    ],
+    "references": [
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs-example-json.html"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "gcp-audit",
+    "name": "Google Cloud Audit Logs",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Cloud Logging LogEntry",
+    "families": [
+      "iam-policy",
+      "service-account",
+      "object-denied"
+    ],
+    "references": [
+      "https://docs.cloud.google.com/iam/docs/audit-logging/examples-service-accounts?hl=en"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "gcp-security-command-center",
+    "name": "Google Security Command Center",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "SCC v2 finding",
+    "families": [
+      "public-bucket",
+      "open-firewall",
+      "open-ssh"
+    ],
+    "references": [
+      "https://docs.cloud.google.com/security-command-center/docs/reference/rest/v2/folders.sources.locations.findings"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "defender-cloud",
+    "name": "Microsoft Defender for Cloud",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Security alerts API 2022-01-01",
+    "families": [
+      "test-alert",
+      "suspicious-process",
+      "alert-dismissed"
+    ],
+    "references": [
+      "https://learn.microsoft.com/en-us/rest/api/defenderforcloud/alerts/list?view=rest-defenderforcloud-2022-01-01"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "kubernetes-audit",
+    "name": "Kubernetes Audit",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "audit.k8s.io/v1",
+    "families": [
+      "pod-create",
+      "secret-denied",
+      "role-binding"
+    ],
+    "references": [
+      "https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "google-workspace",
+    "name": "Google Workspace",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Reports API login activity v1",
+    "families": [
+      "login-success",
+      "login-failure",
+      "suspicious-login"
+    ],
+    "references": [
+      "https://developers.google.com/workspace/admin/reports/v1/appendix/activity/login",
+      "https://developers.google.com/workspace/admin/reports/reference/rest/v1/activities"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "cisco-duo",
+    "name": "Cisco Duo MFA",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Admin API authentication logs v2",
+    "families": [
+      "push-approved",
+      "push-denied",
+      "fraud-reported"
+    ],
+    "references": [
+      "https://duo.com/docs/adminapi"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "github-audit",
+    "name": "GitHub Enterprise Audit Log",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Organization audit event",
+    "families": [
+      "member-added",
+      "repo-created",
+      "repo-deleted"
+    ],
+    "references": [
+      "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "slack-audit",
+    "name": "Slack Audit Logs",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Audit Logs API v1",
+    "families": [
+      "login",
+      "file-downloaded",
+      "public-link"
+    ],
+    "references": [
+      "https://docs.slack.dev/admins/audit-logs-api/",
+      "https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference/"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "salesforce",
+    "name": "Salesforce Login History",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "LoginHistory object",
+    "families": [
+      "login-success",
+      "invalid-password",
+      "login-restricted"
+    ],
+    "references": [
+      "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-loginhistory.html"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "jira-cloud",
+    "name": "Atlassian Jira Cloud",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "REST API v3 audit records",
+    "families": [
+      "user-created",
+      "group-updated",
+      "project-deleted"
+    ],
+    "references": [
+      "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-audit-records/"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "box-events",
+    "name": "Box Enterprise Events",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Enterprise events API v2",
+    "families": [
+      "login",
+      "failed-login",
+      "download"
+    ],
+    "references": [
+      "https://developer.box.com/reference/events-resources"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "proofpoint-tap",
+    "name": "Proofpoint TAP",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "SIEM API v2",
+    "families": [
+      "message-blocked",
+      "message-delivered",
+      "click-blocked"
+    ],
+    "references": [
+      "https://help.proofpoint.com/Threat_Insight_Dashboard/API_Documentation/SIEM_API"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
+    "id": "zoom",
+    "name": "Zoom Meetings",
+    "formats": [
+      "json"
+    ],
+    "schema_version": "Meeting webhooks",
+    "families": [
+      "meeting-started",
+      "participant-joined",
+      "meeting-ended"
+    ],
+    "references": [
+      "https://developers.zoom.us/docs/api/meetings/events/"
+    ],
+    "compatibility": "Synthetic event for collector testing. The simulator sends the sample directly without a live service connection."
+  },
+  {
     "id": "cloudflare",
     "name": "Cloudflare",
     "formats": [

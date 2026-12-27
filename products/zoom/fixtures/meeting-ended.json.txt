@@ -1,0 +1,18 @@
+{
+  "event": "meeting.ended",
+  "event_ts": 1791115200000,
+  "payload": {
+    "account_id": "LabAccount001",
+    "object": {
+      "id": "91234567890",
+      "uuid": "11111111-2222-4333-8444-555555555555",
+      "host_id": "LabHost00001",
+      "type": 2,
+      "topic": "Lab review",
+      "start_time": "2026-10-04T12:00:00Z",
+      "timezone": "UTC",
+      "end_time": "2026-10-04T12:00:00Z",
+      "duration": 0
+    }
+  }
+}

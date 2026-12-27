@@ -1,0 +1,31 @@
+{
+  "id": "11111111-2222-4333-8444-555555555555",
+  "date_create": 1791115200,
+  "action": "file_downloaded",
+  "actor": {
+    "type": "user",
+    "user": {
+      "id": "U01234567",
+      "name": "labuser",
+      "email": "labuser@example.test"
+    }
+  },
+  "entity": {
+    "type": "file",
+    "file": {
+      "id": "F01234567",
+      "name": "lab-report.pdf",
+      "title": "Lab report"
+    }
+  },
+  "context": {
+    "location": {
+      "type": "workspace",
+      "id": "T00012345",
+      "name": "Lab"
+    },
+    "ip_address": "198.51.100.20",
+    "ua": "Simulator/1.0"
+  },
+  "details": {}
+}

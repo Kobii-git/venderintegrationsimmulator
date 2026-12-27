@@ -1,0 +1,15 @@
+{
+  "id": 1791115200000,
+  "authorAccountId": "5ab000000000000000000001",
+  "category": "group management",
+  "created": "2026-10-04T12:00:00.000+0000",
+  "remoteAddress": "198.51.100.20",
+  "summary": "User added to group",
+  "objectItem": {
+    "id": "10001",
+    "name": "lab-admins",
+    "typeName": "GROUP"
+  },
+  "associatedItems": [],
+  "changedValues": []
+}

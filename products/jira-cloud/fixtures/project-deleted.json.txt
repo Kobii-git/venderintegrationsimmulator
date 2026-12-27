@@ -1,0 +1,15 @@
+{
+  "id": 1791115200000,
+  "authorAccountId": "5ab000000000000000000001",
+  "category": "projects",
+  "created": "2026-10-04T12:00:00.000+0000",
+  "remoteAddress": "198.51.100.20",
+  "summary": "Project deleted",
+  "objectItem": {
+    "id": "10001",
+    "name": "Lab",
+    "typeName": "PROJECT"
+  },
+  "associatedItems": [],
+  "changedValues": []
+}

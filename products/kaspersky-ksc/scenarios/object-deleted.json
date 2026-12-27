@@ -1,0 +1,36 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Kaspersky",
+      "product": "Security Center",
+      "version": "KSC 16.3 event projection",
+      "name": "Object deleted",
+      "family": "object-deleted",
+      "signature": "GNRL_EV_OBJECT_DELETED",
+      "action": "deleted",
+      "severity": 5,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}",
+      "cef_extensions": {
+        "externalId": "{{ correlation_id }}",
+        "rt": "{{ generated_at_epoch_ms }}"
+      }
+    },
+    "record": {
+      "event_type": "GNRL_EV_OBJECT_DELETED",
+      "host_name": "{{ hostname }}",
+      "host_ip": "{{ device_ip }}",
+      "rise_time": "{{ generated_at_iso[:19] }}Z",
+      "c_er_par2": "C:\\Users\\{{ user }}\\Downloads\\lab-sample.txt",
+      "c_er_par6": "{{ correlation_id }}"
+    }
+  }
+}

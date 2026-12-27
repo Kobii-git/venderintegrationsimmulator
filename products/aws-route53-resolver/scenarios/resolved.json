@@ -1,0 +1,48 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Amazon",
+      "product": "Route 53 Resolver",
+      "version": "Resolver query logs 1.100000",
+      "name": "DNS query answered",
+      "family": "resolved",
+      "signature": "resolved",
+      "action": "resolved",
+      "severity": 2,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "version": "1.100000",
+      "account_id": "123456789012",
+      "region": "us-east-1",
+      "vpc_id": "vpc-0123456789abcdef0",
+      "query_timestamp": "{{ generated_at_iso[:19] }}Z",
+      "query_name": "portal.example.test.",
+      "query_type": "A",
+      "query_class": "IN",
+      "rcode": "NOERROR",
+      "transport": "UDP",
+      "srcaddr": "{{ device_ip }}",
+      "srcport": "{{ spt }}",
+      "srcids": {
+        "instance": "i-0123456789abcdef0"
+      },
+      "answers": [
+        {
+          "Rdata": "{{ dst }}",
+          "Type": "A",
+          "Class": "IN"
+        }
+      ]
+    }
+  }
+}

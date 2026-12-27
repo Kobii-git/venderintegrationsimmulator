@@ -1,0 +1,52 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Proofpoint",
+      "product": "Targeted Attack Protection",
+      "version": "SIEM API v2",
+      "name": "Phishing message blocked",
+      "family": "message-blocked",
+      "signature": "message-blocked",
+      "action": "blocked",
+      "severity": 6,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}"
+    },
+    "record": {
+      "messagesBlocked": [
+        {
+          "GUID": "{{ correlation_id }}",
+          "messageID": "{{ correlation_id | replace('-', '') }}@example.test",
+          "sender": "sender@example.test",
+          "senderIP": "{{ src }}",
+          "messageTime": "{{ generated_at_iso[:19] }}Z",
+          "recipient": [
+            "{{ user }}@example.test"
+          ],
+          "subject": "Lab notification",
+          "threatsInfoMap": [
+            {
+              "classification": "PHISH",
+              "threatID": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+              "threatStatus": "active",
+              "threatTime": "{{ generated_at_iso[:19] }}Z",
+              "threatType": "url",
+              "threat": "https://mail.example.test/lab"
+            }
+          ]
+        }
+      ],
+      "messagesDelivered": [],
+      "clicksBlocked": [],
+      "clicksPermitted": []
+    }
+  }
+}

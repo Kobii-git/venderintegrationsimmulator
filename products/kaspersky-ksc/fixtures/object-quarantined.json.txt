@@ -1,0 +1,8 @@
+{
+  "event_type": "GNRL_EV_OBJECT_QUARANTINED",
+  "host_name": "sim-device-01",
+  "host_ip": "192.0.2.10",
+  "rise_time": "2026-10-04T12:00:00Z",
+  "c_er_par2": "C:\\Users\\labuser\\Downloads\\lab-sample.txt",
+  "c_er_par6": "11111111-2222-4333-8444-555555555555"
+}

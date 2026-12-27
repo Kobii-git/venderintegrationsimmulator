@@ -1,0 +1,28 @@
+{
+  "messagesBlocked": [],
+  "messagesDelivered": [
+    {
+      "GUID": "11111111-2222-4333-8444-555555555555",
+      "messageID": "11111111222243338444555555555555@example.test",
+      "sender": "sender@example.test",
+      "senderIP": "198.51.100.20",
+      "messageTime": "2026-10-04T12:00:00Z",
+      "recipient": [
+        "labuser@example.test"
+      ],
+      "subject": "Lab notification",
+      "threatsInfoMap": [
+        {
+          "classification": "PHISH",
+          "threatID": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+          "threatStatus": "active",
+          "threatTime": "2026-10-04T12:00:00Z",
+          "threatType": "url",
+          "threat": "https://mail.example.test/lab"
+        }
+      ]
+    }
+  ],
+  "clicksBlocked": [],
+  "clicksPermitted": []
+}

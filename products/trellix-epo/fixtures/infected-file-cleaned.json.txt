@@ -1,0 +1,15 @@
+{
+  "EPOEvents.AutoID": 1791115200000,
+  "EPOEvents.AnalyzerName": "Trellix Endpoint Security",
+  "EPOEvents.AnalyzerDetectionMethod": "On-Access Scan",
+  "EPOEvents.DetectedUTC": "2026-10-04T12:00:00Z",
+  "EPOEvents.ReceivedUTC": "2026-10-04T12:00:00Z",
+  "EPOEvents.TargetHostName": "sim-device-01",
+  "EPOEvents.TargetUserName": "labuser",
+  "EPOEvents.TargetFileName": "C:\\Users\\labuser\\Downloads\\lab-sample.txt",
+  "EPOEvents.ThreatName": "Lab-Test-File",
+  "EPOEvents.ThreatEventID": 1025,
+  "EPOEvents.ThreatActionTaken": "cleaned",
+  "EPOEvents.ThreatHandled": true,
+  "EPOEvents.ThreatSeverity": 2
+}

@@ -1,0 +1,190 @@
+id: aws-vpc-flow
+display_name: AWS VPC Flow Logs
+version: 1.0.0
+description: AWS. Accepted TCP flow, Rejected TCP flow, No traffic in interval.
+supported_modes:
+- push_webhook
+supported_transports:
+- syslog
+- http_webhook
+- azure_logs_ingestion
+- azure_function_app
+supported_auth_methods:
+- none
+- basic
+- bearer
+- api_key_header
+formats:
+- native
+field_references:
+- https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html
+schema_version: VPC Flow Logs v2
+compatibility: Space-separated v2 records. JSON is a simulator mapping. Custom AWS
+  field orders differ.
+scenarios:
+- id: accept
+  display_name: Accepted TCP flow
+  description: Accepted TCP flow · VPC Flow Logs v2. Inspect field 13 (action).
+  default_transport: syslog
+  template: scenarios/accept.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+  supported_modes:
+  - push_webhook
+- id: reject
+  display_name: Rejected TCP flow
+  description: Rejected TCP flow · VPC Flow Logs v2. Inspect field 13 (action).
+  default_transport: syslog
+  template: scenarios/reject.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+  supported_modes:
+  - push_webhook
+- id: no-data
+  display_name: No traffic in interval
+  description: No traffic in interval · VPC Flow Logs v2. Inspect field 13 (action).
+  default_transport: syslog
+  template: scenarios/no-data.json
+  config_schema:
+    type: object
+    additionalProperties: false
+    properties:
+      hostname:
+        default: sim-device-01
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      device_ip:
+        default: 192.0.2.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      src:
+        default: 198.51.100.20
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      dst:
+        default: 203.0.113.10
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      user:
+        default: labuser
+        type: string
+        minLength: 1
+        maxLength: 256
+        pattern: ^[^\r\n]*$
+        hidden: true
+      spt:
+        default: 49152
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+      dpt:
+        default: 443
+        type: integer
+        minimum: 1
+        maximum: 65535
+        hidden: true
+  supported_modes:
+  - push_webhook

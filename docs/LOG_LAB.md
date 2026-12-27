@@ -1,6 +1,12 @@
-# Docker log lab, release 0.4.0
+# Docker Log Lab 0.9.0
 
-The Log Lab screen includes 32 synthetic catalog source profiles to the existing simulator. FastAPI, React, SQLite, product plugins, polling mocks and the single application container remain in place. The source list is practical Sentinel coverage, not a market-share ranking. See [the catalog](../products/catalog.json) and each product's `SOURCE.md`, scenario templates and checked-in wire fixtures for versions, field references and event families.
+The catalog includes 62 profiles plus the separate UpGuard module. See the
+[30 added products and their sample events](SIEM_SOURCES.md), the
+[profile index](../products/catalog.json) and each product's field references.
+Use **EDR** to filter endpoint tools, or **AWS** for CloudTrail and six
+additional services. The **default** payload is the closest available source
+format. For endpoint CEF select **cef** on the Syslog collector. For Azure
+custom ingestion retain **default** to preserve the source in RawData.
 
 ## Deploy and create a lab
 
@@ -10,7 +16,7 @@ docker compose up -d --build
 curl -fsS http://127.0.0.1:8080/api/v1/ready
 ```
 
-Open `http://localhost:8080/lab`. Search for a source, select event families, add devices, and add collectors. A device's hostname and IP appear in generated payloads; collector host/IP identifies the network destination. The container does not spoof source IP addresses or create network interfaces. Each simulation has one source profile; create several simulations for a mixed vendor environment.
+Open `http://localhost:8080/lab`. Search for a source, select event families, add devices, and add collectors. A device's hostname and IP populate matching fields where the source exposes them. The collector host/IP identifies the network destination. The container does not spoof source IP addresses or create network interfaces. Each simulation has one source profile; create several simulations for a mixed vendor environment.
 
 Each collector has a stable ID, enabled flag, payload format, protocol, authentication, device/scenario filters, and queue capacity. You can send the same logical event to four different IPs using UDP, TCP, TLS and HTTP, or to the Azure ingestion API. Formats are selected independently per collector. Saved wire previews show UTF-8 bytes, framing and base64; generated timestamps change on subsequent events. Credentials are redacted from previews and history.
 

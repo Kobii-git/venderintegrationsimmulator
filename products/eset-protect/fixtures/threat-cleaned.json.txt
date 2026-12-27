@@ -1,0 +1,17 @@
+{
+  "event_type": "Threat_Event",
+  "source_uuid": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+  "hostname": "sim-device-01",
+  "ipv4": "192.0.2.10",
+  "occured": "04-Oct-2026 12:00:00",
+  "detection_uuid": "11111111-2222-4333-8444-555555555555",
+  "severity": "Warning",
+  "threat_name": "Lab.Test.File",
+  "threat_type": "Test file",
+  "object_type": "File",
+  "object_uri": "file:///C:/Users/labuser/Downloads/lab-sample.txt",
+  "username": "labuser",
+  "scanner_id": "Real-time file system protection",
+  "action_taken": "Cleaned by deleting",
+  "threat_handled": "true"
+}

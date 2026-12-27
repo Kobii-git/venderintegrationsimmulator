@@ -1,14 +1,15 @@
-# Current release 0.8.0
+# Current release 0.9.0
 
-The simplified console includes scenario-specific defaults, Azure connection
-fields, inline schema notes and optional replay. See the
-[release notes](UPGRADE_0.8.0.md) and [vendor review](VENDOR_LOG_REVIEW.md).
+Release 0.9.0 adds [30 SIEM sources](SIEM_SOURCES.md) and 90 event families
+across endpoint, AWS, cloud and business applications. The catalog now has
+63 vendor products plus the four demo and upload modules. See the
+[upgrade notes](UPGRADE_0.9.0.md) and [earlier profile review](VENDOR_LOG_REVIEW.md).
 
-The local checks cover 418 backend tests, 50 frontend component tests, 25
-Chromium workflows, 24 relay tests, dependency locks and the guide catalog.
-The production receiver check exercises all 160 push scenarios. All 167
-installed scenarios have a raw sample check. Transport verification and
-tenant parser acceptance are separate.
+Local checks covered 449 backend tests, 51 frontend tests, 26 Chromium
+workflows, 24 relay tests, the dependency locks, 120 guides and 280 method
+pairs. All 257 scenarios produced samples. The receiver exercised 250 push
+scenarios and an additional 60 alternate CEF deliveries. The seven pull-only
+scenarios use the mock and Sophos polling workflows.
 
 Publication requires production-image and native AMD64/ARM64 checks, including
 pull/startup/UI/API/persistence verification and matching public manifests.
@@ -115,7 +116,7 @@ on the local ARM64 Docker host. Published multi-platform digest:
 ## Recovery baseline
 
 The authoritative application repository is now https://github.com/Kobii-git/venderintegrationsimmulator.
-Version 0.8.0 source, deployment configuration and verification scripts are maintained on `main`.
+Version 0.9.0 source, deployment configuration and verification scripts are maintained on `main`.
 Future updates increment the application version and publish versioned and commit-tagged images.
 
 ## Signed webhook URLs, 7 October 2026 (0.4.5)

@@ -1,0 +1,66 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Trend Micro",
+      "product": "Vision One",
+      "version": "Workbench alerts v3.0",
+      "name": "Suspicious outbound connection",
+      "family": "network-connection",
+      "signature": "network-connection",
+      "action": "detected",
+      "severity": 8,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}",
+      "cef_extensions": {
+        "externalId": "{{ correlation_id }}",
+        "rt": "{{ generated_at_epoch_ms }}"
+      }
+    },
+    "record": {
+      "schemaVersion": "1.0",
+      "id": "WB-1-{{ generated_at_iso[:10] | replace('-', '') }}-{{ correlation_id[:8] }}",
+      "alertProvider": "SAE",
+      "model": "Suspicious network connection",
+      "score": 81,
+      "severity": "high",
+      "investigationStatus": "New",
+      "createdDateTime": "{{ generated_at_iso[:19] }}Z",
+      "updatedDateTime": "{{ generated_at_iso[:19] }}Z",
+      "impactScope": {
+        "accountCount": 0,
+        "endpointCount": 1,
+        "entities": [
+          {
+            "entityType": "host",
+            "entityId": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+            "entityValue": {
+              "guid": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+              "name": "{{ hostname }}",
+              "ips": [
+                "{{ device_ip }}"
+              ]
+            }
+          }
+        ]
+      },
+      "indicators": [
+        {
+          "id": 1,
+          "type": "ip",
+          "value": "{{ dst }}",
+          "relatedEntities": [
+            "71b496cf-6e84-48f4-af24-bc3c62b4e72e"
+          ]
+        }
+      ]
+    }
+  }
+}

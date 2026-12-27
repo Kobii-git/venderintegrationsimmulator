@@ -38,11 +38,13 @@ with urllib.request.urlopen("http://127.0.0.1:8080/api/v1/version", timeout=5) a
     assert v.headers["X-Content-Type-Options"] == "nosniff"
 assert request("/raw-logs") == request("/")
 assert request("/guides") == request("/")
-assert len(json.loads(request("/api/v1/guides"))) >= 90
+assert len(json.loads(request("/api/v1/guides"))) >= 120
 assert b"Production deployment" in request("/api/v1/guides/mimecast/native")
-assert json.loads(request("/api/v1/products"))
+products = json.loads(request("/api/v1/products"))
+assert len(products) >= 67 and sum(p["scenario_count"] for p in products) >= 257
+assert {"aws-guardduty", "trend-vision-one", "bitdefender-gravityzone"} <= {p["id"] for p in products}
 version = json.loads(request("/api/v1/version"))
-assert version["environment"] == "production" and version["version"] == "0.8.0", version
+assert version["environment"] == "production" and version["version"] == "0.9.0", version
 raw = json.loads(request("/api/v1/products/upguard/scenarios/score-threshold/raw", {}))
 assert raw["content_type"] == "application/json"
 assert json.loads(raw["raw_log"])["notification"]["type"] == "CustomerCSTARUnderThreshold"

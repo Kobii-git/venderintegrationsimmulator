@@ -1,0 +1,18 @@
+{
+  "alert_id": "1791115200000",
+  "external_id": "11111111-2222-4333-8444-555555555555",
+  "detection_timestamp": 1791115200000,
+  "endpoint_id": "71b496cf-6e84-48f4-af24-bc3c62b4e72e",
+  "host_name": "sim-device-01",
+  "host_ip": [
+    "192.0.2.10"
+  ],
+  "user_name": "LAB\\labuser",
+  "name": "Malware prevention",
+  "category": "Malware",
+  "action": "PREVENTED",
+  "severity": "high",
+  "source": "XDR Agent",
+  "action_file_name": "lab-sample.txt",
+  "action_file_sha256": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4"
+}

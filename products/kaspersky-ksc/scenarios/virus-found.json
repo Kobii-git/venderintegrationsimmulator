@@ -1,0 +1,39 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Kaspersky",
+      "product": "Security Center",
+      "version": "KSC 16.3 event projection",
+      "name": "Antivirus detection",
+      "family": "virus-found",
+      "signature": "GNRL_EV_VIRUS_FOUND",
+      "action": "detected",
+      "severity": 8,
+      "default_format": "json",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}",
+      "cef_extensions": {
+        "externalId": "{{ correlation_id }}",
+        "rt": "{{ generated_at_epoch_ms }}"
+      }
+    },
+    "record": {
+      "event_type": "GNRL_EV_VIRUS_FOUND",
+      "host_name": "{{ hostname }}",
+      "host_ip": "{{ device_ip }}",
+      "rise_time": "{{ generated_at_iso[:19] }}Z",
+      "c_er_par2": "C:\\Users\\{{ user }}\\Downloads\\lab-sample.txt",
+      "c_er_par6": "{{ correlation_id }}",
+      "c_er_par1": "a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4",
+      "c_er_par5": "Lab.Test.File",
+      "c_er_par7": "{{ user }}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "content_type": "application/json",
+  "body": {
+    "_source_event": {
+      "vendor": "Symantec",
+      "product": "Endpoint Protection",
+      "version": "SEPM risk log excerpt",
+      "name": "Reputation risk deleted",
+      "family": "risk-deleted",
+      "signature": "risk-deleted",
+      "action": "deleted",
+      "severity": 6,
+      "default_format": "csv",
+      "time": "{{ generated_at_iso }}",
+      "hostname": "{{ hostname }}",
+      "device_ip": "{{ device_ip }}",
+      "src": "{{ src }}",
+      "dst": "{{ dst }}",
+      "user": "{{ user }}",
+      "spt": "{{ spt }}",
+      "dpt": "{{ dpt }}",
+      "cef_extensions": {
+        "externalId": "{{ correlation_id }}",
+        "rt": "{{ generated_at_epoch_ms }}"
+      }
+    },
+    "record": {
+      "time": "{{ generated_at_iso }}",
+      "host": "{{ hostname }}",
+      "ip": "{{ device_ip }}",
+      "user": "{{ user }}",
+      "risk": "WS.Reputation.1",
+      "action": "deleted",
+      "file": "C:\\Users\\{{ user }}\\Downloads\\lab-sample.txt"
+    },
+    "csv": [
+      "Security risk found",
+      "IP Address: {{ device_ip }}",
+      "Computer name: {{ hostname }}",
+      "Source: Auto-Protect scan",
+      "Risk name: WS.Reputation.1",
+      "Occurrences: 1",
+      "C:\\Users\\{{ user }}\\Downloads\\lab-sample.txt",
+      "",
+      "Actual action: Deleted",
+      "Requested action: Deleted",
+      "Secondary action: Left alone",
+      "Event time: {{ generated_at_sysmon[:19] }}",
+      "User: {{ user }}",
+      "Domain: LAB"
+    ]
+  }
+}

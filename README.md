@@ -1,8 +1,8 @@
 # Integration Simulator
 
-Self-hosted `0.8.0` tool for security engineers to **simulate**, **test**, and **troubleshoot** push, Syslog, and pull-based vendor integrations.
+Self-hosted `0.9.0` tool for security engineers to **simulate**, **test**, and **troubleshoot** push, Syslog, and pull-based vendor integrations.
 
-Generate realistic vendor payloads, deliver them to your webhook endpoint, inspect request/response details, replay events, inject faults, and validate ingestion pipelines — using synthetic events across 33 vendor products.
+Generate realistic vendor payloads, deliver them to your webhook endpoint, inspect request/response details, replay events, inject faults, and validate ingestion pipelines — using synthetic events across 63 vendor products.
 
 ## Install
 
@@ -51,6 +51,10 @@ docker compose -f docker-compose.image.yml up -d --pull always
 No source checkout or file edits are required. Use the same installation method
 for future updates; see [installation and updates](docs/INSTALLATION.md) for details.
 `latest` follows tested `main` builds; version and commit tags are also published.
+
+Release 0.9.0 adds [30 SIEM sources and 90 scenarios](docs/SIEM_SOURCES.md).
+Search for **EDR**, **Bitdefender**, **Trend Micro**, **AWS**, **GuardDuty** or
+an event name in the grouped product menus. [Upgrade and rollback](docs/UPGRADE_0.9.0.md).
 
 Release 0.8.0 simplifies setup, previews and lab configuration. New guided
 simulations default to vendor payloads. See the [release notes](docs/UPGRADE_0.8.0.md)

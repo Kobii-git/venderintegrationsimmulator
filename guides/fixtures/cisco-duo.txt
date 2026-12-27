@@ -1,0 +1,26 @@
+{
+  "txid": "11111111-2222-4333-8444-555555555555",
+  "timestamp": 1791115200,
+  "isotimestamp": "2026-10-04T12:00:00Z",
+  "event_type": "authentication",
+  "factor": "duo_push",
+  "application": {
+    "key": "DI000000000000000000",
+    "name": "Lab SSO"
+  },
+  "user": {
+    "key": "DU000000000000000000",
+    "name": "labuser"
+  },
+  "access_device": {
+    "ip": "198.51.100.20",
+    "hostname": "sim-device-01",
+    "os": "Windows"
+  },
+  "auth_device": {
+    "ip": "192.0.2.10",
+    "name": "Lab phone"
+  },
+  "reason": "user_approved",
+  "result": "success"
+}

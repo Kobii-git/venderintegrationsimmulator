@@ -1,0 +1,13 @@
+{
+  "name": "organizations/123456789/sources/123/locations/global/findings/11111111222243338444555555555555",
+  "resourceName": "//storage.googleapis.com/lab-bucket",
+  "state": "ACTIVE",
+  "category": "PUBLIC_BUCKET",
+  "findingClass": "MISCONFIGURATION",
+  "severity": "HIGH",
+  "eventTime": "2026-10-04T12:00:00Z",
+  "createTime": "2026-10-04T12:00:00Z",
+  "sourceProperties": {
+    "projectId": "siem-lab"
+  }
+}
