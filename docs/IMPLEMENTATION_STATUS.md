@@ -1,4 +1,10 @@
-# Current release 0.9.0
+# Current release 0.9.1
+
+The public release includes an [illustrated console tour](SCREENSHOTS.md),
+[first-run walkthroughs](QUICK_START.md), and [installation and recovery
+instructions](INSTALLATION.md). See the [0.9.1 release notes](UPGRADE_0.9.1.md).
+
+## Release 0.9.0 verification
 
 Release 0.9.0 adds [30 SIEM sources](SIEM_SOURCES.md) and 90 event families
 across endpoint, AWS, cloud and business applications. The catalog now has
@@ -116,7 +122,7 @@ on the local ARM64 Docker host. Published multi-platform digest:
 ## Recovery baseline
 
 The authoritative application repository is now https://github.com/Kobii-git/venderintegrationsimmulator.
-Version 0.9.0 source, deployment configuration and verification scripts are maintained on `main`.
+Version 0.9.1 source, deployment configuration and verification scripts are maintained on `main`.
 Future updates increment the application version and publish versioned and commit-tagged images.
 
 ## Signed webhook URLs, 7 October 2026 (0.4.5)

@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible app, installation or documentation problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic examples and remove credentials, signed URLs and tenant details from logs and screenshots.
+        Report security vulnerabilities [privately](https://github.com/Kobii-git/venderintegrationsimmulator/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Use the version in the console or in the response from /api/v1/ready.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the install method, host architecture and browser if relevant.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Actual and expected behavior
+      description: Include sanitized errors or screenshots if available.
+    validations:
+      required: true

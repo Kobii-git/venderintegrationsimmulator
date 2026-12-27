@@ -2,6 +2,17 @@
 
 Coding standards and conventions for the Integration Simulator.
 
+## Report a problem
+
+Check the [installation](docs/INSTALLATION.md) and [troubleshooting](docs/TROUBLESHOOTING.md)
+guides first. In a bug report, include the version shown by `/api/v1/ready`,
+the install method, and the smallest workflow that reproduces the issue. Use
+synthetic data and remove tokens, callback signatures, tenant details and
+private endpoint information from screenshots and logs.
+
+[Open an issue](https://github.com/Kobii-git/venderintegrationsimmulator/issues/new/choose)
+or [report a vulnerability privately](SECURITY.md).
+
 ## General principles
 
 - **Vendor-neutral core** — no product-specific branching in `backend/app/` outside `products/` loading.

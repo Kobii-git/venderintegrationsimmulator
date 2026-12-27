@@ -1,3 +1,16 @@
+# 0.9.1 release gates
+
+- Verify the README quick start, first-run walkthroughs, documentation links and
+  ten screenshots using a fresh Docker instance with synthetic examples.
+- Run software, migration, browser and production-image checks for the release
+  version. Confirm the [main workflow](https://github.com/Kobii-git/venderintegrationsimmulator/actions/workflows/verify.yml)
+  passes on both Linux AMD64 and ARM64.
+- Compare the public version, commit and latest manifest digests, then run
+  standalone startup, UI, API and persistence checks on the pulled version.
+- Publish the GitHub release with notes, the screenshot tour and the
+  standalone Compose file. External Sentinel and vendor parser acceptance
+  follow the [operator smoke test](SENTINEL_SMOKE_TEST.md).
+
 # 0.9.0 release gates
 
 - [x] [Source selection, field references and compatibility notes](SIEM_SOURCES.md).
