@@ -2,7 +2,7 @@
 
 ## Trust boundary
 
-Integration Simulator `0.9.2` is an internal administrative engineering tool for trusted users. It has no application login, RBAC, tenancy boundary, or destination allowlist. Anyone who can reach its UI/API can configure outbound traffic and operate simulations.
+Integration Simulator `0.9.3` is an internal administrative engineering tool for trusted users. It has no application login, RBAC, tenancy boundary, or destination allowlist. Anyone who can reach its UI/API can configure outbound traffic and operate simulations.
 
 Default Docker Compose binds only to `127.0.0.1:8080`. Do not publish that service directly to an untrusted network. Use the protected gateway/tunnel procedure in [PUBLIC_EXPOSURE.md](PUBLIC_EXPOSURE.md) when a remote collector must connect.
 

@@ -44,7 +44,7 @@ products = json.loads(request("/api/v1/products"))
 assert len(products) >= 67 and sum(p["scenario_count"] for p in products) >= 257
 assert {"aws-guardduty", "trend-vision-one", "bitdefender-gravityzone"} <= {p["id"] for p in products}
 version = json.loads(request("/api/v1/version"))
-assert version["environment"] == "production" and version["version"] == "0.9.2", version
+assert version["environment"] == "production" and version["version"] == "0.9.3", version
 raw = json.loads(request("/api/v1/products/upguard/scenarios/score-threshold/raw", {}))
 assert raw["content_type"] == "application/json"
 assert json.loads(raw["raw_log"])["notification"]["type"] == "CustomerCSTARUnderThreshold"
