@@ -1,6 +1,8 @@
 name: Log lab deployment acceptance
 on:
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   multiarch-image:
     runs-on: ubuntu-latest
@@ -8,11 +10,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
-      - run: scripts/build-multiarch.sh /tmp/integration-simulator-0.9.2.oci.tar
+      - run: scripts/build-multiarch.sh /tmp/integration-simulator-0.9.3.oci.tar
       - uses: actions/upload-artifact@v4
         with:
-          name: integration-simulator-0.9.2-multiarch
-          path: /tmp/integration-simulator-0.9.2.oci.tar
+          name: integration-simulator-0.9.3-multiarch
+          path: /tmp/integration-simulator-0.9.3.oci.tar
   sustained-fanout:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -21,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --require-hashes -r backend/requirements.txt
+      - run: python -m pip install --require-hashes -r backend/requirements-dev.txt
       - run: |
           python scripts/benchmark-log-lab.py --prepare-ca --ca-dir /tmp/lab-certs
           docker build -f docker/Dockerfile -t integration-simulator:acceptance .

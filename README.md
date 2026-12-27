@@ -8,14 +8,14 @@ A self-hosted test console for security engineers building webhook, Syslog, poll
 
 ## Quick start
 
-Start the published **0.9.2** image with Docker 24 or later.
+Start the published **0.9.3** image with Docker 24 or later.
 
 ```bash
 docker run -d --name integration-simulator \
   --restart unless-stopped \
   -p 127.0.0.1:8080:8080 \
   -v integration-simulator-data:/data \
-  ghcr.io/kobii-git/venderintegrationsimmulator:0.9.2
+  ghcr.io/kobii-git/venderintegrationsimmulator:0.9.3
 ```
 
 Open [http://localhost:8080](http://localhost:8080) on the Docker host. The public image supports Linux AMD64 and ARM64. It includes the web UI, backend, source catalog and SQLite setup. Docker creates the data volume on first run.
@@ -47,7 +47,7 @@ The catalog provides **63 vendor products** and **257 scenarios across 67 module
 
 | Topic | Documentation |
 | --- | --- |
-| Installation and maintenance | [Install, update, back up and build](docs/INSTALLATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [0.9.2 upgrade and rollback](docs/UPGRADE_0.9.2.md) |
+| Installation and maintenance | [Install, update, back up and build](docs/INSTALLATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [0.9.3 upgrade and rollback](docs/UPGRADE_0.9.3.md) |
 | Collectors and delivery | [Transports](docs/TRANSPORTS.md) · [Inbound mock API](docs/INBOUND_MOCK_API.md) · [OAuth2](docs/OAUTH2_CLIENT_CREDENTIALS.md) · [Fault testing](docs/FAULT_TESTING.md) |
 | Azure Monitor and Sentinel | [Log Lab](docs/LOG_LAB.md) · [Function App relay](azure/function-relay/README.md) · [Sentinel smoke test](docs/SENTINEL_SMOKE_TEST.md) |
 | Extending the simulator | [Architecture](docs/ARCHITECTURE.md) · [Add a product](docs/ADDING_A_PRODUCT.md) · [Export and import](docs/EXPORT_IMPORT.md) · [Contributing](CONTRIBUTING.md) |

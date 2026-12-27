@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """End-to-end lab benchmark with independent UDP, TCP, TLS and HTTP capture.
 Run on the documented Linux host for acceptance; shorter runs are diagnostics.
-Requires backend requirements (httpx, cryptography). Target simulator must be able to
+Requires the backend development requirements. The simulator must be able to
 reach --collector-host and read --collector-ca-file (or this script's generated CA).
 """
 
@@ -19,18 +19,21 @@ from datetime import UTC, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import ip_address
 from pathlib import Path
-from xml.etree import ElementTree as ET
 
 import httpx
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
+from defusedxml.ElementTree import fromstring
+
+MAX_CAPTURE_BYTES = 1_000_000
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--url", default="http://127.0.0.1:8080")
 parser.add_argument("--duration", type=int, default=900)
 parser.add_argument("--collector-host", default="127.0.0.1")
+parser.add_argument("--collector-bind", default="127.0.0.1", help="Receiver bind address")
 parser.add_argument("--ca-dir", type=Path, default=Path("/tmp/log-lab-benchmark-certs"))
 parser.add_argument("--collector-ca-file", default=None)
 parser.add_argument("--prepare-ca", action="store_true")
@@ -85,10 +88,13 @@ parse_errors = []
 
 def capture(kind, data):
     try:
+        if len(data) > MAX_CAPTURE_BYTES:
+            raise ValueError("Capture exceeds the byte limit")
         if kind == "http":
             identity = int(json.loads(data)["EventRecordId"])
         else:
-            identity = int(ET.fromstring(data).find("{*}System/{*}EventRecordID").text)
+            event = fromstring(data, forbid_dtd=True)
+            identity = int(event.find("{*}System/{*}EventRecordID").text)
         with lock:
             captured[kind].append(identity)
     except Exception as exc:
@@ -103,13 +109,26 @@ class UDP(socketserver.BaseRequestHandler):
 
 class TCP(socketserver.StreamRequestHandler):
     def handle(self):
-        while line := self.rfile.readline():
-            capture("tls" if isinstance(self.request, ssl.SSLSocket) else "tcp", line)
+        kind = "tls" if isinstance(self.request, ssl.SSLSocket) else "tcp"
+        while line := self.rfile.readline(MAX_CAPTURE_BYTES + 1):
+            capture(kind, line)
+            if len(line) > MAX_CAPTURE_BYTES:
+                return
 
 
 class HTTP(BaseHTTPRequestHandler):
     def do_POST(self):
-        capture("http", self.rfile.read(int(self.headers["Content-Length"])))
+        try:
+            size = int(self.headers.get("Content-Length", ""))
+            if size < 0:
+                raise ValueError("Negative Content-Length")
+        except ValueError:
+            self.send_error(400, "Invalid Content-Length")
+            return
+        if size > MAX_CAPTURE_BYTES:
+            self.send_error(413, "Capture exceeds the byte limit")
+            return
+        capture("http", self.rfile.read(size))
         self.send_response(204)
         self.end_headers()
 
@@ -122,10 +141,10 @@ class ThreadedTCP(socketserver.ThreadingTCPServer):
 
 
 servers = [
-    socketserver.ThreadingUDPServer(("0.0.0.0", 0), UDP),
-    ThreadedTCP(("0.0.0.0", 0), TCP),
-    ThreadedTCP(("0.0.0.0", 0), TCP),
-    ThreadingHTTPServer(("0.0.0.0", 0), HTTP),
+    socketserver.ThreadingUDPServer((args.collector_bind, 0), UDP),
+    ThreadedTCP((args.collector_bind, 0), TCP),
+    ThreadedTCP((args.collector_bind, 0), TCP),
+    ThreadingHTTPServer((args.collector_bind, 0), HTTP),
 ]
 context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 context.load_cert_chain(cert_file, key_file)

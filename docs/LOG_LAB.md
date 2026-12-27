@@ -1,4 +1,4 @@
-# Docker Log Lab 0.9.2
+# Docker Log Lab 0.9.3
 
 The catalog includes 62 profiles plus the separate UpGuard module. See the
 [30 added products and their sample events](SIEM_SOURCES.md), the
@@ -72,19 +72,27 @@ services:
 
 Build a local native image with `docker compose build`. Build an OCI archive containing Linux amd64 and arm64 variants using `scripts/build-multiarch.sh`; Docker Buildx with suitable native builders or QEMU is required. The manual `Log lab deployment acceptance` GitHub workflow builds both architectures, saves the archive, and runs the sustained Linux test without publishing to a registry. The existing verification workflow also runs migrations, browser workflows, dependency audits and production-image checks.
 
-For the 15-minute test on a Linux host with at least 2 vCPUs and 4 GiB RAM:
+For the 15-minute test on a Linux host with at least 2 vCPUs and 4 GiB RAM,
+install the hash-locked backend development requirements first:
 
 ```sh
+backend/.venv/bin/python -m pip install --require-hashes -r backend/requirements-dev.txt
 backend/.venv/bin/python scripts/benchmark-log-lab.py --prepare-ca --ca-dir /tmp/lab-certs
-docker build -f docker/Dockerfile -t integration-simulator:0.4.0 .
+docker build -f docker/Dockerfile -t integration-simulator:0.9.3 .
 docker run -d --name log-lab --network host --cpus=2 --memory=4g \
-  -v /tmp/lab-certs:/certs:ro -v log-lab-data:/data integration-simulator:0.4.0
+  -v /tmp/lab-certs:/certs:ro -v log-lab-data:/data integration-simulator:0.9.3
 backend/.venv/bin/python scripts/benchmark-log-lab.py --duration 900 \
   --ca-dir /tmp/lab-certs --collector-ca-file /certs/ca.pem \
   --output /tmp/log-lab-benchmark.json
 ```
 
-The receiver process and container must share the Linux host; host networking makes the four loopback receivers reachable. The script verifies captures, sequence IDs, missing/duplicate events, parsing errors, management latency and RSS. Record host details and retain the report. A shorter run is a diagnostic, not sustained acceptance. See [implementation and verification status](IMPLEMENTATION_STATUS.md).
+The receivers bind to loopback by default. Host networking lets the simulator
+container reach them on the same Linux host. For a split-host test, set
+`--collector-bind` to the intended local interface and `--collector-host` to the
+address the simulator can reach. Set `--collector-host` when preparing its TLS
+certificate as well. The script verifies captures, sequence IDs,
+missing/duplicate events, parsing errors, management latency and RSS. Record
+host details and retain the report. A shorter run is a diagnostic, not sustained acceptance. See [implementation and verification status](IMPLEMENTATION_STATUS.md).
 
 
 ## Azure uploads and relay (0.4.1)
