@@ -1,4 +1,4 @@
-# Docker Log Lab 0.9.1
+# Docker Log Lab 0.9.2
 
 The catalog includes 62 profiles plus the separate UpGuard module. See the
 [30 added products and their sample events](SIEM_SOURCES.md), the

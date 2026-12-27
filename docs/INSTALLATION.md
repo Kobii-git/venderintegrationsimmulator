@@ -9,7 +9,7 @@ docker run -d --name integration-simulator \
   --pull always --restart unless-stopped \
   -p 127.0.0.1:8080:8080 \
   -v integration-simulator-data:/data \
-  ghcr.io/kobii-git/venderintegrationsimmulator:0.9.1
+  ghcr.io/kobii-git/venderintegrationsimmulator:0.9.2
 ```
 
 Open **http://localhost:8080** on the Docker host.
@@ -34,13 +34,13 @@ from [GitHub Releases](https://github.com/Kobii-git/venderintegrationsimmulator/
 and use it in both image references below:
 
 ```bash
-docker pull ghcr.io/kobii-git/venderintegrationsimmulator:0.9.1 &&
+docker pull ghcr.io/kobii-git/venderintegrationsimmulator:0.9.2 &&
 docker stop integration-simulator &&
 docker rm integration-simulator &&
 docker run -d --name integration-simulator --restart unless-stopped \
   -p 127.0.0.1:8080:8080 \
   -v integration-simulator-data:/data \
-  ghcr.io/kobii-git/venderintegrationsimmulator:0.9.1
+  ghcr.io/kobii-git/venderintegrationsimmulator:0.9.2
 ```
 
 This downloads the image before stopping the application, then replaces the
@@ -73,7 +73,7 @@ docker compose -f docker-compose.image.yml up -d --pull always
 
 It pulls `latest` and creates or replaces the container as needed, retaining the
 data volume. Open **http://localhost:8080**. To pin this release, run
-`SIMULATOR_VERSION=0.9.1 docker compose -f docker-compose.image.yml up -d --pull always`.
+`SIMULATOR_VERSION=0.9.2 docker compose -f docker-compose.image.yml up -d --pull always`.
 
 Continue using the same folder and installation method. Compose prefixes its
 volume name with the project name; it does not automatically reuse a volume from
@@ -82,7 +82,7 @@ volume to keep existing data.
 
 ## Image versions
 
-Use a version tag such as `0.9.1` for reproducible installs. The image-only
+Use a version tag such as `0.9.2` for reproducible installs. The image-only
 Compose file defaults to `latest`, which follows successful, tested `main` builds.
 GitHub Actions also publishes a `sha-<full commit>` tag. Source release tags use
 `vX.Y.Z` and image version tags use `X.Y.Z`.
@@ -92,7 +92,7 @@ GitHub Actions also publishes a `sha-<full commit>` tag. Source release tags use
 Published-image installation above does not require a build. To build your own:
 
 ```bash
-git clone --branch v0.9.1 https://github.com/Kobii-git/venderintegrationsimmulator.git
+git clone --branch v0.9.2 https://github.com/Kobii-git/venderintegrationsimmulator.git
 cd venderintegrationsimmulator
 docker compose up -d --build
 ```
@@ -149,7 +149,7 @@ Run these commands for the Docker installation above:
 docker stop integration-simulator
 docker run --rm --user 0:0 \
   --mount type=volume,source=integration-simulator-data,target=/data,readonly \
-  --entrypoint tar ghcr.io/kobii-git/venderintegrationsimmulator:0.9.1 \
+  --entrypoint tar ghcr.io/kobii-git/venderintegrationsimmulator:0.9.2 \
   -C /data -czf - . > integration-simulator-data.tar.gz
 tar -tzf integration-simulator-data.tar.gz
 ```
@@ -171,7 +171,7 @@ used the one below.
 docker volume create integration-simulator-rollback-data
 docker run --rm -i --user 0:0 \
   --mount type=volume,source=integration-simulator-rollback-data,target=/data \
-  --entrypoint tar ghcr.io/kobii-git/venderintegrationsimmulator:0.9.1 \
+  --entrypoint tar ghcr.io/kobii-git/venderintegrationsimmulator:0.9.2 \
   -C /data -xzf - < integration-simulator-data.tar.gz
 docker run -d --name integration-simulator-rollback \
   --restart unless-stopped \

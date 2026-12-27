@@ -1,3 +1,17 @@
+# 0.9.2 release gates
+
+1. Open a pull request against `main` with a new application version and
+   matching package, deployment, test and documentation references.
+2. Wait for the required simulator checks, CodeQL analyses and Trivy scans to
+   pass. A solo maintainer can merge with zero approving reviews.
+3. Merge the PR. On `main`, GitHub Actions reruns validation, builds and scans
+   both native images, and publishes the version, commit and `latest` tags to
+   GHCR. Merges without a version bump run CI without publishing a release.
+4. Compare the three public manifest digests and verify startup, UI, API and
+   persistence on the pulled image. Tag the verified commit as `vX.Y.Z`
+   and push the tag. External Sentinel and vendor parser acceptance follows the
+   [operator smoke test](SENTINEL_SMOKE_TEST.md).
+
 # 0.9.1 release gates
 
 - Verify the README quick start, first-run walkthroughs, documentation links and
