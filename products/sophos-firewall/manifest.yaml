@@ -82,6 +82,7 @@ formats:
 - native
 field_references:
 - https://docs.sophos.com/nsg/sophos-firewall/19.5/PDF/SF-syslog-guide-19.5.pdf
+- https://docs.sophos.com/nsg/sophos-firewall/22.0/syslog/index.html
 schema_version: SFOS 19.5
 compatibility: Representative synthetic wire format; live vendor parser validation
   required

@@ -4,7 +4,7 @@
     "_source_event": {
       "vendor": "Microsoft",
       "product": "Windows Security",
-      "version": "Windows Server 2022 event schema",
+      "version": "Windows Security events (2025 update)",
       "family": "kerberos-ticket",
       "name": "Kerberos Ticket",
       "signature": "4769",
@@ -24,6 +24,7 @@
       "TimeGenerated": "{{ generated_at_iso }}",
       "Computer": "{{ hostname }}",
       "EventID": 4769,
+      "Version": 2,
       "EventRecordId": "{{ event_sequence + 1 }}",
       "Channel": "Security",
       "Provider": "Microsoft-Windows-Security-Auditing",
@@ -37,7 +38,18 @@
         "IpAddress": "{{ src }}",
         "IpPort": "{{ spt }}",
         "Status": "0x0",
-        "LogonGuid": "{{ correlation_id }}"
+        "LogonGuid": "{{ correlation_id }}",
+        "TransmittedServices": "-",
+        "RequestTicketHash": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+        "ResponseTicketHash": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI=",
+        "AccountSupportedEncryptionTypes": "N/A",
+        "AccountAvailableKeys": "N/A",
+        "ServiceSupportedEncryptionTypes": "0x18 (AES128-SHA96, AES256-SHA96)",
+        "ServiceAvailableKeys": "AES-SHA1",
+        "DCSupportedEncryptionTypes": "0x18 (AES128-SHA96, AES256-SHA96)",
+        "DCAvailableKeys": "AES-SHA1",
+        "ClientAdvertizedEncryptionTypes": "AES256-CTS-HMAC-SHA1-96 AES128-CTS-HMAC-SHA1-96",
+        "SessionKeyEncryptionType": "0x12"
       }
     }
   }

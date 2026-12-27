@@ -11,8 +11,8 @@ supported_auth_methods:
 scenarios:
 - id: logon-success
   display_name: Logon Success
-  description: Synthetic Windows Server 2022 event schema logon-success event. See
-    source field reference.
+  description: Synthetic Windows Security events (2025 update) logon-success event.
+    See source field reference.
   default_transport: http_webhook
   template: scenarios/logon-success.json
   config_schema: &id001
@@ -44,8 +44,8 @@ scenarios:
   - push_webhook
 - id: logon-failure
   display_name: Logon Failure
-  description: Synthetic Windows Server 2022 event schema logon-failure event. See
-    source field reference.
+  description: Synthetic Windows Security events (2025 update) logon-failure event.
+    See source field reference.
   default_transport: http_webhook
   template: scenarios/logon-failure.json
   config_schema: *id001
@@ -53,8 +53,8 @@ scenarios:
   - push_webhook
 - id: kerberos-ticket
   display_name: Kerberos Ticket
-  description: Synthetic Windows Server 2022 event schema kerberos-ticket event. See
-    source field reference.
+  description: Synthetic Windows Security events (2025 update) kerberos-ticket event.
+    See source field reference.
   default_transport: http_webhook
   template: scenarios/kerberos-ticket.json
   config_schema: *id001
@@ -62,8 +62,8 @@ scenarios:
   - push_webhook
 - id: ntlm-auth
   display_name: Ntlm Auth
-  description: Synthetic Windows Server 2022 event schema ntlm-auth event. See source
-    field reference.
+  description: Synthetic Windows Security events (2025 update) ntlm-auth event. See
+    source field reference.
   default_transport: http_webhook
   template: scenarios/ntlm-auth.json
   config_schema: *id001
@@ -71,8 +71,8 @@ scenarios:
   - push_webhook
 - id: account-lockout
   display_name: Account Lockout
-  description: Synthetic Windows Server 2022 event schema account-lockout event. See
-    source field reference.
+  description: Synthetic Windows Security events (2025 update) account-lockout event.
+    See source field reference.
   default_transport: http_webhook
   template: scenarios/account-lockout.json
   config_schema: *id001
@@ -80,8 +80,8 @@ scenarios:
   - push_webhook
 - id: account-created
   display_name: Account Created
-  description: Synthetic Windows Server 2022 event schema account-created event. See
-    source field reference.
+  description: Synthetic Windows Security events (2025 update) account-created event.
+    See source field reference.
   default_transport: http_webhook
   template: scenarios/account-created.json
   config_schema: *id001
@@ -89,8 +89,8 @@ scenarios:
   - push_webhook
 - id: group-member-added
   display_name: Group Member Added
-  description: Synthetic Windows Server 2022 event schema group-member-added event.
-    See source field reference.
+  description: Synthetic Windows Security events (2025 update) group-member-added
+    event. See source field reference.
   default_transport: http_webhook
   template: scenarios/group-member-added.json
   config_schema: *id001
@@ -106,6 +106,8 @@ formats:
 - json
 field_references:
 - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings
-schema_version: Windows Server 2022 event schema
+- https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+- https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769
+schema_version: Windows Security events (2025 update)
 compatibility: Representative synthetic wire format; live vendor parser validation
   required

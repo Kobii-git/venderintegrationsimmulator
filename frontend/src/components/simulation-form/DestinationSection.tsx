@@ -27,6 +27,7 @@ interface DestinationSectionProps {
   onDestinationChange: (value: DestinationConfig) => void;
   onAuthChange: (value: Partial<DestinationAuthState>) => void;
   onTest: () => void;
+  children?: React.ReactNode;
 }
 
 export function DestinationSection({
@@ -38,6 +39,7 @@ export function DestinationSection({
   onDestinationChange,
   onAuthChange,
   onTest,
+  children,
 }: DestinationSectionProps) {
   const isSyslog = destination.transport_id === "syslog";
   const updateDestination = (value: Partial<DestinationConfig>) =>
@@ -66,6 +68,7 @@ export function DestinationSection({
         </div>
       ) : null}
 
+      {children ?? (<>
       {isSyslog ? (
         <>
           <div className="grid-2">
@@ -216,10 +219,9 @@ export function DestinationSection({
           </div>
             </div>
           </details>
-          <p className="form-hint">
-            UDP delivery is best-effort: a successful send does not prove the remote collector
-            received the message.
-          </p>
+          {destination.protocol === "udp" && (
+            <p className="form-hint">UDP sends have no acknowledgement. Check the receiver for arrival.</p>
+          )}
         </>
       ) : (
         <>
@@ -303,6 +305,7 @@ export function DestinationSection({
       </button>
 
       </div>
+      </>)}
     </section>
   );
 }

@@ -7,7 +7,7 @@
       "version": "FortiOS 7.4",
       "family": "authentication",
       "name": "Authentication",
-      "signature": "1002",
+      "signature": "0102043008",
       "severity": 5,
       "default_format": "native",
       "time": "{{ generated_at_iso }}",
@@ -18,7 +18,7 @@
       "user": "{{ user }}",
       "spt": "{{ spt }}",
       "dpt": "{{ dpt }}",
-      "action": "allowed"
+      "action": "authentication"
     },
     "record": {
       "TimeGenerated": "{{ generated_at_iso }}",
@@ -29,6 +29,6 @@
       "EventFamily": "authentication",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "devname=\"{{ hostname }}\" logid=\"0102043008\" type=\"event\" subtype=\"user\" action=\"authentication\" user=\"{{ user }}\" srcip={{ src }} status=\"success\""
+    "native": "date={{ generated_at_iso[:10] }} time={{ generated_at_iso[11:19] }} eventtime={{ generated_at_epoch_ns }} tz=\"+0000\" devid=\"FGTSIM00000001\" devname=\"{{ hostname }}\" logid=\"0102043008\" type=\"event\" subtype=\"user\" action=\"authentication\" user=\"{{ user }}\" srcip={{ src }} status=\"success\""
   }
 }

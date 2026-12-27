@@ -84,7 +84,7 @@ Record the source product/version, device/tenant/account identifier, selected ca
 The following is a representative fixture for this profile, not a guarantee that every firmware/tenant field is present. Generate the selected scenario for a fresh event time.
 
 ```text
-CEF:0|Zscaler|NSS|NSS feed schema|1003|Administrator Audit|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=allowed suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Administrator Audit
+CEF:0|Zscaler|NSS|NSS feed schema|1003|Administrator Audit|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=success suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Administrator Audit
 ```
 
 Expect the original hostname/tenant context, event time, event family and action to survive forwarding. Compare the installed vendor parser's required fields and data types before declaring compatibility.
@@ -183,7 +183,7 @@ Architecture: Zscaler ZIA NSS → Cloud NSS HTTPS → the configured receiver/co
 The following source fixture is generated from this profile's first scenario at a fixed UTC time. Select the required event family in Generate raw log for a fresh timestamp. Stored fixtures are readable and contain no receiver credentials.
 
 ```text
-CEF:0|Zscaler|NSS|NSS feed schema|1000|Web|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=allowed suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Web
+CEF:0|Zscaler|NSS|NSS feed schema|1000|Web|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=blocked suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Web
 ```
 
 ## Documentation and deployment verification

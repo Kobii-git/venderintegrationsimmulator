@@ -180,6 +180,9 @@ class OktaPlugin(BaseProductWorkflowPlugin):
         correlation_id: str,
     ) -> dict[str, Any]:
         del scenario_id
+        # Generated Log Lab templates carry routing metadata outside the vendor record.
+        if "_source_event" in payload:
+            payload = payload["record"]
         published = str(payload.get("published") or datetime.now().astimezone().isoformat())
         return {
             "eventType": "com.okta.event_hook",

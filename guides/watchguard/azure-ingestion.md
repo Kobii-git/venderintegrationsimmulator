@@ -60,7 +60,7 @@ This complete synthetic ingestion fixture preserves the source record as text in
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "watchguard",
     "Computer": "sim-device-01",
-    "RawData": "sim-device-01 Allow 198.51.100.20 203.0.113.10 https/tcp 49152 443 Trusted External (LabPolicy) proc_id=\"firewall\" rc=\"100\" msg_id=\"3000-0148\""
+    "RawData": "sim-device-01 Allow 198.51.100.20 203.0.113.10 https/tcp 49152 443 Trusted External Allowed 60 63 (LabPolicy) proc_id=\"firewall\" rc=\"100\" msg_id=\"3000-0148\""
   }
 ]
 ```
@@ -92,7 +92,7 @@ cat > /tmp/simulator-envelope.json <<'EOF'
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "watchguard",
     "Computer": "sim-device-01",
-    "RawData": "sim-device-01 Allow 198.51.100.20 203.0.113.10 https/tcp 49152 443 Trusted External (LabPolicy) proc_id=\"firewall\" rc=\"100\" msg_id=\"3000-0148\""
+    "RawData": "sim-device-01 Allow 198.51.100.20 203.0.113.10 https/tcp 49152 443 Trusted External Allowed 60 63 (LabPolicy) proc_id=\"firewall\" rc=\"100\" msg_id=\"3000-0148\""
   }
 ]
 EOF
@@ -194,7 +194,7 @@ Architecture: WatchGuard Firebox → Logic App → the configured receiver/colle
 The following source fixture is generated from this profile's first scenario at a fixed UTC time. Select the required event family in Generate raw log for a fresh timestamp. Stored fixtures are readable and contain no receiver credentials.
 
 ```text
-sim-device-01 Allow 198.51.100.20 203.0.113.10 https/tcp 49152 443 Trusted External (LabPolicy) proc_id="firewall" rc="100" msg_id="3000-0148"
+sim-device-01 Allow 198.51.100.20 203.0.113.10 https/tcp 49152 443 Trusted External Allowed 60 63 (LabPolicy) proc_id="firewall" rc="100" msg_id="3000-0148"
 ```
 
 ## Documentation and deployment verification

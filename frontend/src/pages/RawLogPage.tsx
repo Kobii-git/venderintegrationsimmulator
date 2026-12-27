@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 
 import { generateRawLog, getProduct, listProducts } from "../api/products";
+import { SourceNotes } from "../components/SourceNotes";
 import { Icon } from "../components/Icon";
 import { ErrorAlert, InfoAlert } from "../components/ErrorAlert";
 import { ScenarioOverridesSection } from "../components/ScenarioOverridesSection";
@@ -34,7 +35,9 @@ export function RawLogPage() {
   useEffect(() => {
     if (!result) return;
     resultHeading.current?.focus({ preventScroll: true });
-    resultHeading.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
+    if ((resultHeading.current?.getBoundingClientRect().top ?? 0) > window.innerHeight / 2) {
+      resultHeading.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
+    }
   }, [result]);
 
   useEffect(() => {
@@ -136,6 +139,9 @@ export function RawLogPage() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
+  const matches = products.filter((item) =>
+    `${item.display_name} ${item.id}`.toLowerCase().includes(productSearch.trim().toLowerCase()),
+  );
   const ready = product?.id === productId && !!scenarioId;
   const selected = product?.scenarios.find(
     (scenario) => scenario.id === scenarioId,
@@ -144,11 +150,10 @@ export function RawLogPage() {
   return (
     <div>
       <div className="page-header">
-        <div><p className="eyebrow">Log tools</p><h1>Generate raw log</h1>
-          <p className="page-description">Build a vendor sample, inspect the output, and copy or download it.</p></div>
-      {productId && <Link to={`/guides?vendor=${productId}`}>Deployment guides for this integration</Link>}
+        <div><h1>Generate raw log</h1>
+          <p className="page-description">Preview, copy or download a sample. Nothing is sent.</p></div>
+      {productId && <Link className="guide-shortcut" to={`/guides?vendor=${productId}`}><Icon name="book" /> Deployment guides</Link>}
       </div>
-      <div className="tool-notice"><Icon name="code" /><span>Preview only. No destination or saved simulation is needed; nothing is sent.</span></div>
       {error && <ErrorAlert message={error} />}
       {notice && <InfoAlert message={notice} />}
       <div className="raw-workspace">
@@ -163,9 +168,14 @@ export function RawLogPage() {
           void generate();
         }}
       >
-        <div className="section-heading"><span className="section-number">1</span><div><h2>Choose your sample</h2><p>Product, event, and optional sample values.</p></div></div>
-        <div className="form-row"><label htmlFor="raw-search">Find a product</label><input id="raw-search" type="search" value={productSearch}
-          placeholder="Search vendors or products…" onChange={(event) => setProductSearch(event.target.value)} /></div>
+        <div className="search-field">
+          <Icon name="search" />
+          <input id="raw-search" aria-label="Find a product" type="search" value={productSearch}
+            placeholder="Filter products…" onChange={(event) => setProductSearch(event.target.value)} />
+        </div>
+        {productSearch.trim() && <span className="form-hint" role="status">
+          {matches.length === 0 ? "No matching products. Clear the filter to see all." : `${matches.length} matching products. Choose one below.`}
+        </span>}
         <div className="form-grid">
           <div className="form-row">
             <label htmlFor="raw-product">Product</label>
@@ -179,10 +189,12 @@ export function RawLogPage() {
                 setScenarioId("");
                 setOverrides({});
                 setProductId(event.target.value);
+                setProductSearch("");
               }}
             >
               {!products.length && <option value="">Loading products…</option>}
-              {products.filter((item) => item.id === productId || `${item.display_name} ${item.id}`.toLowerCase().includes(productSearch.toLowerCase())).map((item) => (
+              {!matches.some((item) => item.id === productId) && product && <option value={productId}>{product.display_name} (current)</option>}
+              {matches.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.display_name}
                 </option>
@@ -209,9 +221,6 @@ export function RawLogPage() {
             </select>
           </div>
         </div>
-        {selected?.description && (
-          <p className="form-hint">{selected.description}</p>
-        )}
         <div className="form-row">
           <label htmlFor="raw-fidelity">Payload mode</label>
           <select
@@ -228,13 +237,6 @@ export function RawLogPage() {
             </option>
           </select>
         </div>
-        {productId === "upguard" && (
-          <p className="form-hint">
-            UpGuard score threshold uses a documented notification type. Data
-            leak, identity breach and vulnerability schemas are inferred;
-            validate them against real UpGuard samples.
-          </p>
-        )}
         <details className="advanced-options" key={`${productId}-${scenarioId}`}>
           <summary>Customize sample values</summary>
           <ScenarioOverridesSection
@@ -247,7 +249,6 @@ export function RawLogPage() {
             }}
           />
         </details>
-        <div style={{ marginTop: "1rem" }}>
           <button
             className="btn btn-primary"
             type="submit"
@@ -255,7 +256,6 @@ export function RawLogPage() {
           >
             <Icon name="code" />{generating ? "Generating…" : "Generate raw log"}
           </button>
-        </div>
       </form>
       <div className="raw-result">
       {result ? (
@@ -290,9 +290,13 @@ export function RawLogPage() {
           </p>
         </section>
       ) : <section className="card output-placeholder" aria-label="Raw log preview">
-        <span className="empty-mark"><Icon name="code" /></span><h2>{generating ? "Generating your sample…" : "Your sample appears here"}</h2>
-        <p>Choose a product and scenario, then generate a raw log. Changes clear outdated output.</p>
+        <div className="section-heading"><span className="empty-mark"><Icon name="code" /></span>
+          <div><p>{product?.display_name}</p><h2>{generating ? "Generating your sample…" : selected?.display_name ?? "Sample preview"}</h2></div>
+        </div>
+        {selected?.description && <p>{selected.description}</p>}
+        <p className="preview-prompt">Select <strong>Generate raw log</strong> to see the event body here.</p>
       </section>}
+      {product && <SourceNotes product={product} />}
       </div>
       </div>
     </div>

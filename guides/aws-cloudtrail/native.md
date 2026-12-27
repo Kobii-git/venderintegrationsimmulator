@@ -1,6 +1,6 @@
 # AWS CloudTrail: native collection and Sentinel deployment
 
-Reviewed **2026-10-07** · Profile schema **CloudTrail eventVersion 1.09** · Guide version **1.1.0**
+Reviewed **2026-10-07** · Profile schema **CloudTrail eventVersion 1.11** · Guide version **1.1.0**
 
 ## Architecture and connection methods
 
@@ -25,7 +25,7 @@ Native simulation refers to the emulated wire workflow; generic synthetic delive
 
 ## Prerequisites and licensing
 
-AWS CloudTrail, S3/SQS/IAM setup privileges and Sentinel connector rights. Data events and storage/queue use may incur charges; choose event selectors deliberately. The profile describes CloudTrail eventVersion 1.09; check the installed product's release and solution template before using a different version. Budget for workspace ingestion, collector compute and any optional vendor service. No production account/resource is provisioned by the simulator.
+AWS CloudTrail, S3/SQS/IAM setup privileges and Sentinel connector rights. Data events and storage/queue use may incur charges; choose event selectors deliberately. The profile describes CloudTrail eventVersion 1.11; check the installed product's release and solution template before using a different version. Budget for workspace ingestion, collector compute and any optional vendor service. No production account/resource is provisioned by the simulator.
 
 ## Production deployment
 
@@ -68,7 +68,7 @@ The following is a representative fixture for this profile, not a guarantee that
 
 ```text
 {
-  "eventVersion": "1.09",
+  "eventVersion": "1.11",
   "userIdentity": {
     "type": "IAMUser",
     "principalId": "AIDALAB",
@@ -76,15 +76,20 @@ The following is a representative fixture for this profile, not a guarantee that
     "accountId": "123456789012",
     "userName": "labuser"
   },
-  "eventTime": "2026-10-04T12:00:00+00:00",
+  "eventTime": "2026-10-04T12:00:00Z",
   "eventSource": "signin.amazonaws.com",
   "eventName": "ConsoleLogin",
   "awsRegion": "us-east-1",
   "sourceIPAddress": "198.51.100.20",
   "userAgent": "Lab Simulator",
+  "readOnly": false,
   "requestParameters": null,
   "responseElements": {
     "ConsoleLogin": "Success"
+  },
+  "additionalEventData": {
+    "MFAUsed": "Yes",
+    "MobileVersion": "No"
   },
   "eventID": "11111111-2222-4333-8444-555555555555",
   "eventType": "AwsConsoleSignIn",
@@ -197,7 +202,7 @@ The following source fixture is generated from this profile's first scenario at 
 
 ```json
 {
-  "eventVersion": "1.09",
+  "eventVersion": "1.11",
   "userIdentity": {
     "type": "IAMUser",
     "principalId": "AIDALAB",
@@ -205,15 +210,20 @@ The following source fixture is generated from this profile's first scenario at 
     "accountId": "123456789012",
     "userName": "labuser"
   },
-  "eventTime": "2026-10-07T12:00:00+00:00",
+  "eventTime": "2026-10-07T12:00:00Z",
   "eventSource": "signin.amazonaws.com",
   "eventName": "ConsoleLogin",
   "awsRegion": "us-east-1",
   "sourceIPAddress": "198.51.100.20",
   "userAgent": "Lab Simulator",
+  "readOnly": false,
   "requestParameters": null,
   "responseElements": {
     "ConsoleLogin": "Success"
+  },
+  "additionalEventData": {
+    "MFAUsed": "Yes",
+    "MobileVersion": "No"
   },
   "eventID": "11111111-2222-4333-8444-555555555555",
   "eventType": "AwsConsoleSignIn",

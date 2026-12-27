@@ -1,20 +1,14 @@
-# Current release: 0.7.0
+# Current release 0.8.0
 
-Release 0.7.0 modernizes deployment guides, event preview and inbound request
-inspection. Guide filters survive article navigation; commands, verification
-status and mobile section jumps are easier to use. Preview sends match the
-visible payload, validate edits and retain outcomes for comparison. The request
-explorer uses named simulations, explicit filters and focused evidence tabs.
-No database schema or API contract change is required.
-See [release and upgrade notes](UPGRADE_0.7.0.md).
+The simplified console includes scenario-specific defaults, Azure connection
+fields, inline schema notes and optional replay. See the
+[release notes](UPGRADE_0.8.0.md) and [vendor review](VENDOR_LOG_REVIEW.md).
 
-Release verification covers frontend lint/types/build, 48 component tests,
-24 real-backend Chromium workflows without retries, 414 backend tests,
-24 relay tests, 10 migration/rollback tests, the documentation gate and locked
-dependency audits. Browser checks include populated screens at 320px, 390px,
-768px and 1280px, keyboard navigation, exact sends, failures and redaction.
-Local Docker rebuilds remain limited by the Docker VM's full disk; disposable
-native receivers support local browser testing and clean CI provides container gates.
+The local checks cover 418 backend tests, 50 frontend component tests, 25
+Chromium workflows, 24 relay tests, dependency locks and the guide catalog.
+The production receiver check exercises all 160 push scenarios. All 167
+installed scenarios have a raw sample check. Transport verification and
+tenant parser acceptance are separate.
 
 Publication requires production-image and native AMD64/ARM64 checks, including
 pull/startup/UI/API/persistence verification and matching public manifests.
@@ -121,7 +115,7 @@ on the local ARM64 Docker host. Published multi-platform digest:
 ## Recovery baseline
 
 The authoritative application repository is now https://github.com/Kobii-git/venderintegrationsimmulator.
-Version 0.7.0 source, deployment configuration and verification scripts are maintained on `main`.
+Version 0.8.0 source, deployment configuration and verification scripts are maintained on `main`.
 Future updates increment the application version and publish versioned and commit-tagged images.
 
 ## Signed webhook URLs, 7 October 2026 (0.4.5)

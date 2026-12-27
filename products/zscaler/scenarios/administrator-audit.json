@@ -18,7 +18,7 @@
       "user": "{{ user }}",
       "spt": "{{ spt }}",
       "dpt": "{{ dpt }}",
-      "action": "allowed"
+      "action": "success"
     },
     "record": {
       "TimeGenerated": "{{ generated_at_iso }}",

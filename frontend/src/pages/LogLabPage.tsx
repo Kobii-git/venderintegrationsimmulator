@@ -9,6 +9,7 @@ import {
 } from "../api/simulations";
 import { AzureDestinationEditor } from "../components/AzureDestinationEditor";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { SourceNotes } from "../components/SourceNotes";
 import { Icon } from "../components/Icon";
 import { ErrorAlert } from "../components/ErrorAlert";
 import { StructuredValueEditor } from "../components/StructuredValueEditor";
@@ -117,6 +118,7 @@ export function LogLabPage() {
   const [loading, setLoading] = useState(Boolean(id));
   const [deleteDataset, setDeleteDataset] = useState<string | null>(null);
   const previewVersion = useRef(0);
+  const replayPanel = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => { previewVersion.current += 1; setPreview(""); }, [replay.dataset_id, replay.rewrite_timestamps]);
 
@@ -267,15 +269,14 @@ export function LogLabPage() {
   return (
     <div>
       <div className="page-header">
-        <div><p className="eyebrow">Lab builder</p><h1>{id ? "Edit log lab" : "Build a log lab"}</h1>
-          <p className="page-description">Connect sources, simulated devices, and collectors in one test workspace.</p></div>
+        <div><h1>{id ? "Edit log lab" : "Build a log lab"}</h1>
+          <p className="page-description">Choose a source and a collector. Saving the lab sends nothing.</p></div>
         <Link className="btn" to={id ? `/simulations/${id}` : "/"}>
           Back
         </Link>
       </div>
-      <div className="tool-notice"><Icon name="lab" /><span>Device addresses identify events. Collector addresses control delivery. Saving the lab sends nothing.</span></div>
       <nav className="section-nav" aria-label="Lab sections">
-        <a href="#lab-source">1. Source</a><a href="#lab-devices">2. Devices</a><a href="#lab-collectors">3. Collectors</a><a href="#lab-traffic">4. Traffic</a><a href="#lab-replay">5. Replay</a>
+        <a href="#lab-source">1. Source</a><a href="#lab-devices">2. Devices</a><a href="#lab-collectors">3. Collectors</a><a href="#lab-traffic">4. Traffic</a><a href="#lab-replay" onClick={() => { if (replayPanel.current) replayPanel.current.open = true; }}>5. Replay</a>
       </nav>
       {error && <ErrorAlert message={error} />}
       {locked && (
@@ -343,19 +344,12 @@ export function LogLabPage() {
             </div>
             {product && (
               <>
-                <p>
-                  {product.schema_version} ·{" "}
-                  {(product.formats ?? []).join(", ")}
-                </p>
-                <p className="form-hint">{product.compatibility}</p>
-                <div>
-                  {product.field_references?.map((ref) => (
-                    <a key={ref} href={ref} target="_blank" rel="noreferrer">
-                      Field reference{" "}
-                    </a>
-                  ))}
-                </div>
-                <div className="section-title">Event families</div>
+                <details className="format-details">
+                  <summary>Format & compatibility</summary>
+                  <SourceNotes product={product} />
+                </details>
+                <div className="section-title">Event families <small className="form-hint" role="status">{scenarios.length} selected</small></div>
+                <div className="family-grid">
                 {product.scenarios
                   .filter(
                     (s) =>
@@ -378,6 +372,7 @@ export function LogLabPage() {
                       {s.display_name}
                     </label>
                   ))}
+                </div>
                 <details className="advanced-options"><summary>Customize event values</summary>
                 <ScenarioOverridesSection
                   scenarios={product.scenarios}
@@ -390,8 +385,7 @@ export function LogLabPage() {
             )}
           </section>
           <section className="card workflow-section" id="lab-devices">
-            <div className="section-heading"><span className="section-number">2</span><div><h2>Simulated devices</h2><p>Optional hostnames and IP addresses written into event payloads.</p></div></div>
-            {!devices.length && <p className="inline-empty">No devices added. Use the source's sample identity, or add devices to model your environment.</p>}
+            <div className="section-heading"><span className="section-number">2</span><div><h2>Simulated devices</h2><p>Optional. Device addresses appear in the log. Collector addresses control delivery.</p></div></div>
             {devices.map((d, i) => (
               <div className="grid-2" key={d.id}>
                 <div className="form-row">
@@ -572,7 +566,7 @@ export function LogLabPage() {
                       </select></label>
                     </div>
                   </div>
-                  <div className="form-row">
+                  {t.destination.protocol !== "udp" && <div className="form-row">
                     <label>TCP framing<select
                       value={t.destination.tcp_framing ?? "newline"}
                       onChange={(e) =>
@@ -587,7 +581,7 @@ export function LogLabPage() {
                         Octet counting (supports embedded newlines)
                       </option>
                     </select></label>
-                  </div>
+                  </div>}
                 </>
               ) : ["http_webhook", "cloudflare_logpush"].includes(t.destination.transport_id ?? "http_webhook") ? (
                 <>
@@ -956,7 +950,9 @@ export function LogLabPage() {
             </div></details>
           </section>
           <section className="card workflow-section" id="lab-replay">
-            <div className="section-heading"><span className="section-number">5</span><div><h2>Uploaded log replay</h2><p>Replay an existing dataset instead of generating scenario events.</p></div></div>
+            <details ref={replayPanel} open={!!replay.dataset_id || productId === "uploaded-logs"} className="replay-panel">
+              <summary><span className="section-number">5</span> Uploaded log replay</summary>
+              <p className="form-hint">Use a dataset in place of generated events.</p>
             <div className="form-row">
               <label>Dataset<select
                 value={replay.dataset_id}
@@ -1054,6 +1050,7 @@ export function LogLabPage() {
                 </div>
               </>
             )}
+            </details>
           </section>
           <div className="lab-save-bar"><span className="form-hint">{!scenarios.length ? "Choose at least one event family to save." : "Saves configuration only. Start or Send from the simulation page."}</span>
           <button

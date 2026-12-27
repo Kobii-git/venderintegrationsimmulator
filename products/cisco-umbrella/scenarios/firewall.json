@@ -26,16 +26,17 @@
       "InternalIp": "{{ src }}",
       "ExternalIp": "{{ device_ip }}",
       "Action": "Blocked",
-      "QueryType": "A",
-      "ResponseCode": "NOERROR",
-      "Domain": "example.test",
+      "Protocol": "TCP",
+      "SourcePort": "{{ spt }}",
+      "DestinationIp": "{{ dst }}",
+      "DestinationPort": "{{ dpt }}",
       "Categories": [
         "Malware"
       ],
       "LogType": "firewall"
     },
     "csv": [
-      "{{ generated_at_iso }}",
+      "{{ generated_at_iso[:10] }} {{ generated_at_iso[11:19] }}",
       "{{ user }}",
       "{{ src }}",
       "{{ spt }}",

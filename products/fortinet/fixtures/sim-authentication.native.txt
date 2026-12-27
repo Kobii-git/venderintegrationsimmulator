@@ -1,1 +1,1 @@
-devname="sim-device-01" logid="0102043008" type="event" subtype="user" action="authentication" user="labuser" srcip=198.51.100.20 status="success"
+date=2026-10-04 time=12:00:00 eventtime=1791115200000000000 tz="+0000" devid="FGTSIM00000001" devname="sim-device-01" logid="0102043008" type="event" subtype="user" action="authentication" user="labuser" srcip=198.51.100.20 status="success"

@@ -2,9 +2,32 @@
 
 ## Trust boundary
 
-Integration Simulator `0.3.0` is an internal administrative engineering tool for trusted users. It has no application login, RBAC, tenancy boundary, or destination allowlist. Anyone who can reach its UI/API can configure outbound traffic and operate simulations.
+Integration Simulator `0.8.0` is an internal administrative engineering tool for trusted users. It has no application login, RBAC, tenancy boundary, or destination allowlist. Anyone who can reach its UI/API can configure outbound traffic and operate simulations.
 
 Default Docker Compose binds only to `127.0.0.1:8080`. Do not publish that service directly to an untrusted network. Use the protected gateway/tunnel procedure in [PUBLIC_EXPOSURE.md](PUBLIC_EXPOSURE.md) when a remote collector must connect.
+
+## Console and deployment review
+
+The 0.8.0 defensive review covered browser response policy, deployment defaults,
+credential handling and the existing regression checks for redaction, exports,
+OAuth, TLS and persistence. It did not include penetration testing or an
+assessment of an external deployment.
+
+The console loads scripts and connects to APIs on its own origin. It prevents
+framing and plugin content, sends no referrer and disables unnecessary browser
+permissions. Inline styles remain enabled for UI components. API responses use
+`Cache-Control: no-store`. Console HTML must be revalidated on reload.
+The optional API documentation uses its own assets and remains disabled in
+the production image. See the [OWASP response header guidance](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html).
+
+The image disables Uvicorn access logs. Preserve operational logging at the
+gateway without recording request credentials or full query strings. Leave
+forwarded headers restricted to trusted proxies. Set `FORWARDED_ALLOW_IPS`
+only when a specific upstream proxy is responsible for rewriting them.
+The container runs as a non-root user. Restrict the data volume, database,
+generated key and backups to the operator. Treat uploaded logs and payload
+overrides as potentially sensitive customer data, including arbitrary fields
+outside the configured secret list.
 
 ## Secret storage and rendering
 

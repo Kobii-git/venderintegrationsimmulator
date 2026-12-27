@@ -6,6 +6,7 @@
   "Workload": "Exchange",
   "UserId": "labuser@example.test",
   "UserType": 0,
+  "UserKey": "1003200000000123",
   "OrganizationId": "11111111-2222-4333-8444-555555555555",
   "ClientIP": "198.51.100.20",
   "ResultStatus": "Succeeded",

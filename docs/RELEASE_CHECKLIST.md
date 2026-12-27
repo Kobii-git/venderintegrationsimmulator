@@ -1,3 +1,16 @@
+# 0.8.0 release gates
+
+- [x] Desktop and mobile setup, log generation, labs, uploads and inspection.
+- [x] Frontend lint, types, production build, 50 component tests and 25 Chromium workflows.
+- [x] Backend lint, formatting, types, 418 tests and locked dependency checks.
+- [x] Relay tests, packaging, guide checks and the [vendor review](VENDOR_LOG_REVIEW.md).
+- [x] Production Docker protocols, all push scenarios, upgrade, rollback and standalone persistence.
+
+Verify the [main workflow](https://github.com/Kobii-git/venderintegrationsimmulator/actions/workflows/verify.yml)
+including the native builds, matching version, commit and latest image digests
+and pulled-image startup before publishing the v0.8.0 tag. See
+[upgrade notes](UPGRADE_0.8.0.md). Live tenant and parser checks are separate.
+
 # 0.7.0 release gates
 
 - [x] Modern deployment guides, event preview and inbound request exploration.

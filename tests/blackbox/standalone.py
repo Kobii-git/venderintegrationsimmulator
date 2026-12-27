@@ -29,14 +29,20 @@ while True:
             raise
         time.sleep(1)
 assert b'<div id="root">' in request("/")
-assert request("/log-lab") == request("/")
+assert request("/lab") == request("/")
+with urllib.request.urlopen("http://127.0.0.1:8080/lab", timeout=5) as page:
+    assert "frame-ancestors 'none'" in page.headers["Content-Security-Policy"]
+    assert page.headers["Referrer-Policy"] == "no-referrer"
+with urllib.request.urlopen("http://127.0.0.1:8080/api/v1/version", timeout=5) as v:
+    assert v.headers["Cache-Control"] == "no-store"
+    assert v.headers["X-Content-Type-Options"] == "nosniff"
 assert request("/raw-logs") == request("/")
 assert request("/guides") == request("/")
 assert len(json.loads(request("/api/v1/guides"))) >= 90
 assert b"Production deployment" in request("/api/v1/guides/mimecast/native")
 assert json.loads(request("/api/v1/products"))
 version = json.loads(request("/api/v1/version"))
-assert version["environment"] == "production" and version["version"] == "0.7.0", version
+assert version["environment"] == "production" and version["version"] == "0.8.0", version
 raw = json.loads(request("/api/v1/products/upguard/scenarios/score-threshold/raw", {}))
 assert raw["content_type"] == "application/json"
 assert json.loads(raw["raw_log"])["notification"]["type"] == "CustomerCSTARUnderThreshold"

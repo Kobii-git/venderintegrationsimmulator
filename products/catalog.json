@@ -6,7 +6,7 @@
       "xml",
       "json"
     ],
-    "schema_version": "Windows Server 2022 event schema",
+    "schema_version": "Windows Security events (2025 update)",
     "families": [
       "logon-success",
       "logon-failure",
@@ -17,7 +17,9 @@
       "group-member-added"
     ],
     "references": [
-      "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings"
+      "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings",
+      "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624",
+      "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769"
     ],
     "compatibility": "Representative synthetic wire format; live vendor parser validation required"
   },
@@ -207,7 +209,8 @@
       "authentication"
     ],
     "references": [
-      "https://docs.sophos.com/nsg/sophos-firewall/19.5/PDF/SF-syslog-guide-19.5.pdf"
+      "https://docs.sophos.com/nsg/sophos-firewall/19.5/PDF/SF-syslog-guide-19.5.pdf",
+      "https://docs.sophos.com/nsg/sophos-firewall/22.0/syslog/index.html"
     ],
     "compatibility": "Representative synthetic wire format; live vendor parser validation required"
   },
@@ -321,7 +324,7 @@
     "references": [
       "https://docs.umbrella.com/deployment-umbrella/docs/log-formats-and-versioning"
     ],
-    "compatibility": "Synthetic ingestion; native service connector not reproduced"
+    "compatibility": "Abbreviated CSV and simulator JSON. Check fields against the selected S3 log version."
   },
   {
     "id": "infoblox",
@@ -471,14 +474,16 @@
     "formats": [
       "json"
     ],
-    "schema_version": "SigninLogs / AuditLogs schema",
+    "schema_version": "SigninLogs / AuditLogs / AADProvisioningLogs",
     "families": [
       "sign-in",
       "directory-audit",
       "provisioning"
     ],
     "references": [
-      "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs"
+      "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
+      "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs",
+      "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadprovisioninglogs"
     ],
     "compatibility": "Synthetic ingestion; native service connector not reproduced"
   },
@@ -540,7 +545,7 @@
     "formats": [
       "json"
     ],
-    "schema_version": "CloudTrail eventVersion 1.09",
+    "schema_version": "CloudTrail eventVersion 1.11",
     "families": [
       "console-sign-in",
       "iam-api",

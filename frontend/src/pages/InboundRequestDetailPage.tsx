@@ -34,7 +34,7 @@ export function InboundRequestDetailPage() {
   if (!request) return <div><ErrorAlert message={error ?? "Inbound request not found"} /><div className="page-actions"><Link className="btn" to={back}>Back to request history</Link><button className="btn" type="button" onClick={() => setRetry((value) => value + 1)}>Try again</button></div></div>;
   const failed = request.response_status_code >= 400;
   return <div>
-    <div className="page-header"><div><p className="eyebrow">Request inspection</p><h1>Inbound Request</h1><p className="page-description">{formatDateTime(request.received_at)} · {request.request_kind === "token" ? "OAuth token request" : "API request"}</p></div>
+    <div className="page-header"><div><h1>Inbound Request</h1><p className="page-description">{formatDateTime(request.received_at)} · {request.request_kind === "token" ? "OAuth token request" : "API request"}</p></div>
       <Link to={back} className="btn">{id ? "Back to simulation" : "Back to all requests"}</Link></div>
     <div className={`delivery-outcome ${failed ? "is-failed" : "is-success"}`} role={failed ? "alert" : "status"}>
       <h2>{failed ? "Request failed" : request.response_status_code < 300 ? "Request accepted" : "Request recorded"} <HttpStatusCode code={request.response_status_code} /></h2>

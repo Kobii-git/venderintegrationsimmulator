@@ -1,6 +1,6 @@
 # Microsoft Entra ID: native collection and Sentinel deployment
 
-Reviewed **2026-10-07** · Profile schema **SigninLogs / AuditLogs schema** · Guide version **1.1.0**
+Reviewed **2026-10-07** · Profile schema **SigninLogs / AuditLogs / AADProvisioningLogs** · Guide version **1.1.0**
 
 ## Architecture and connection methods
 
@@ -27,7 +27,7 @@ Native simulation refers to the emulated wire workflow; generic synthetic delive
 
 ## Prerequisites and licensing
 
-Entra Security Administrator for diagnostic settings; Azure workspace/resource permissions. Sign-in and risk categories have license-dependent availability. The profile describes SigninLogs / AuditLogs schema; check the installed product's release and solution template before using a different version. Budget for workspace ingestion, collector compute and any optional vendor service. No production account/resource is provisioned by the simulator.
+Entra Security Administrator for diagnostic settings; Azure workspace/resource permissions. Sign-in and risk categories have license-dependent availability. The profile describes SigninLogs / AuditLogs / AADProvisioningLogs; check the installed product's release and solution template before using a different version. Budget for workspace ingestion, collector compute and any optional vendor service. No production account/resource is provisioned by the simulator.
 
 ## Production deployment
 

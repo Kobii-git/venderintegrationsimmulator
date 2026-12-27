@@ -1,5 +1,5 @@
 {
-  "eventVersion": "1.09",
+  "eventVersion": "1.11",
   "userIdentity": {
     "type": "IAMUser",
     "principalId": "AIDALAB",
@@ -7,15 +7,20 @@
     "accountId": "123456789012",
     "userName": "labuser"
   },
-  "eventTime": "2026-10-07T12:00:00+00:00",
+  "eventTime": "2026-10-07T12:00:00Z",
   "eventSource": "signin.amazonaws.com",
   "eventName": "ConsoleLogin",
   "awsRegion": "us-east-1",
   "sourceIPAddress": "198.51.100.20",
   "userAgent": "Lab Simulator",
+  "readOnly": false,
   "requestParameters": null,
   "responseElements": {
     "ConsoleLogin": "Success"
+  },
+  "additionalEventData": {
+    "MFAUsed": "Yes",
+    "MobileVersion": "No"
   },
   "eventID": "11111111-2222-4333-8444-555555555555",
   "eventType": "AwsConsoleSignIn",

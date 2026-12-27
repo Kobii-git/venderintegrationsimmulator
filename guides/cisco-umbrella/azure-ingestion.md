@@ -60,7 +60,7 @@ This complete synthetic ingestion fixture preserves the source record as text in
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "cisco-umbrella",
     "Computer": "sim-device-01",
-    "RawData": "2026-10-07T12:00:00+00:00,labuser,labuser,198.51.100.20,192.0.2.10,Blocked,A,NOERROR,example.test,Malware,DNS,Identity,,"
+    "RawData": "2026-10-07 12:00:00,labuser,labuser,198.51.100.20,192.0.2.10,Blocked,A,NOERROR,example.test,Malware,DNS,Identity,,"
   }
 ]
 ```
@@ -92,7 +92,7 @@ cat > /tmp/simulator-envelope.json <<'EOF'
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "cisco-umbrella",
     "Computer": "sim-device-01",
-    "RawData": "2026-10-07T12:00:00+00:00,labuser,labuser,198.51.100.20,192.0.2.10,Blocked,A,NOERROR,example.test,Malware,DNS,Identity,,"
+    "RawData": "2026-10-07 12:00:00,labuser,labuser,198.51.100.20,192.0.2.10,Blocked,A,NOERROR,example.test,Malware,DNS,Identity,,"
   }
 ]
 EOF
@@ -193,7 +193,7 @@ Architecture: Cisco Umbrella → Logic App → the configured receiver/collector
 The following source fixture is generated from this profile's first scenario at a fixed UTC time. Select the required event family in Generate raw log for a fresh timestamp. Stored fixtures are readable and contain no receiver credentials.
 
 ```text
-2026-10-07T12:00:00+00:00,labuser,labuser,198.51.100.20,192.0.2.10,Blocked,A,NOERROR,example.test,Malware,DNS,Identity,,
+2026-10-07 12:00:00,labuser,labuser,198.51.100.20,192.0.2.10,Blocked,A,NOERROR,example.test,Malware,DNS,Identity,,
 ```
 
 ## Documentation and deployment verification

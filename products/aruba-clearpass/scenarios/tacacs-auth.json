@@ -20,7 +20,7 @@
       "dpt": "{{ dpt }}",
       "action": "allowed",
       "cef_extensions": {
-        "cs1": "Lab-RADIUS",
+        "cs1": "Lab-TACACS",
         "cs1Label": "Service",
         "cs2": "Allow-Access",
         "cs2Label": "Enforcement Profile",

@@ -176,7 +176,7 @@ export function SimulationLivePage() {
     <div>
       <div className="page-header">
         <div>
-          <p className="eyebrow">Delivery monitoring</p><h1>{simulation.name}</h1>
+          <h1>{simulation.name}</h1>
           <p style={{ margin: 0, color: "var(--text-muted)" }}>
             {simulation.product_id} · {isPull ? "pull API" : "push webhook"} ·{" "}
             <StatusBadge status={simulation.status} />{" "}

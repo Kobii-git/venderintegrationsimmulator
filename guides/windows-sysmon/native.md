@@ -67,12 +67,13 @@ The following is a representative fixture for this profile, not a guarantee that
   "TimeGenerated": "2026-10-04T12:00:00+00:00",
   "Computer": "sim-device-01",
   "EventID": 22,
+  "Version": 5,
   "EventRecordId": "1",
   "Channel": "Microsoft-Windows-Sysmon/Operational",
   "Provider": "Microsoft-Windows-Sysmon",
   "EventData": {
     "RuleName": "-",
-    "UtcTime": "2026-10-04T12:00:00+00:00",
+    "UtcTime": "2026-10-04 12:00:00.000",
     "ProcessGuid": "11111111-2222-4333-8444-555555555555",
     "ProcessId": 1234,
     "QueryName": "example.test",
@@ -168,7 +169,7 @@ Architecture: Windows Sysmon → WEF → the configured receiver/collector → i
 The following source fixture is generated from this profile's first scenario at a fixed UTC time. Select the required event family in Generate raw log for a fresh timestamp. Stored fixtures are readable and contain no receiver credentials.
 
 ```text
-<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event"><System><Provider Name="Microsoft-Windows-Sysmon" /><EventID>1</EventID><Version>0</Version><Level>4</Level><TimeCreated SystemTime="2026-10-07T12:00:00+00:00" /><EventRecordID>1</EventRecordID><Channel>Microsoft-Windows-Sysmon/Operational</Channel><Computer>sim-device-01</Computer></System><EventData><Data Name="RuleName">-</Data><Data Name="UtcTime">2026-10-07T12:00:00+00:00</Data><Data Name="ProcessGuid">11111111-2222-4333-8444-555555555555</Data><Data Name="ProcessId">1234</Data><Data Name="Image">C:\Windows\System32\cmd.exe</Data><Data Name="CommandLine">cmd.exe /c whoami</Data><Data Name="User">labuser</Data><Data Name="ParentProcessId">1000</Data><Data Name="ParentImage">C:\Windows\explorer.exe</Data><Data Name="Hashes">SHA256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</Data></EventData></Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event"><System><Provider Name="Microsoft-Windows-Sysmon" /><EventID>1</EventID><Version>5</Version><Level>4</Level><TimeCreated SystemTime="2026-10-07T12:00:00+00:00" /><EventRecordID>1</EventRecordID><Channel>Microsoft-Windows-Sysmon/Operational</Channel><Computer>sim-device-01</Computer></System><EventData><Data Name="RuleName">-</Data><Data Name="UtcTime">2026-10-07 12:00:00.000</Data><Data Name="ProcessGuid">11111111-2222-4333-8444-555555555555</Data><Data Name="ProcessId">1234</Data><Data Name="Image">C:\Windows\System32\cmd.exe</Data><Data Name="CommandLine">cmd.exe /c whoami</Data><Data Name="User">labuser</Data><Data Name="ParentProcessId">1000</Data><Data Name="ParentImage">C:\Windows\explorer.exe</Data><Data Name="Hashes">SHA256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</Data></EventData></Event>
 ```
 
 ## Documentation and deployment verification

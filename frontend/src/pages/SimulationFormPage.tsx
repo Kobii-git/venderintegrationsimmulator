@@ -13,6 +13,7 @@ import { Icon } from "../components/Icon";
 import { endpointLabel } from "../utils/endpoint";
 import { LoadingState } from "../components/LoadingState";
 import { ScenarioOverridesSection } from "../components/ScenarioOverridesSection";
+import { AzureDestinationEditor } from "../components/AzureDestinationEditor";
 import { DestinationSection } from "../components/simulation-form/DestinationSection";
 import {
   FaultControlsSection,
@@ -149,7 +150,7 @@ const DEFAULT_FORM: FormState = {
   product_id: "",
   scenario_ids: [],
   simulation_mode: "push_webhook",
-  fidelity_mode: "troubleshooting",
+  fidelity_mode: "vendor_accurate",
   destination: {
     transport_id: "http_webhook",
     url: "",
@@ -326,6 +327,7 @@ function simulationToForm(sim: SimulationResponse): FormState {
     simulation_mode: (sim.simulation_mode as SimulationMode) ?? "push_webhook",
     fidelity_mode: sim.fidelity_mode as FidelityMode,
     destination: {
+      ...sim.destination,
       transport_id: (sim.destination.transport_id ?? "http_webhook") as TransportId,
       url: sim.destination.url ?? "",
       method: sim.destination.method ?? "POST",
@@ -497,6 +499,15 @@ export function SimulationFormPage() {
   );
 
   const isPull = form.simulation_mode === "pull_api";
+  const isDce = !isPull && form.destination.transport_id === "azure_logs_ingestion";
+  const isRelay = !isPull && form.destination.transport_id === "azure_function_app";
+  const isAzure = isDce || isRelay;
+  const azureAuth = useMemo<AuthConfigInput>(() => ({
+    auth_method_id: "none",
+    ...(isDce
+      ? { oauth_client_id: form.oauth_client_id, oauth_client_secret: form.oauth_client_secret || undefined }
+      : { token: form.token || undefined }),
+  }), [form.oauth_client_id, form.oauth_client_secret, form.token, isDce]);
   const isSyslog = !isPull && form.destination.transport_id === "syslog";
 
   useEffect(() => {
@@ -528,7 +539,13 @@ export function SimulationFormPage() {
       const selected = prev.scenario_ids.includes(scenarioId)
         ? prev.scenario_ids.filter((s) => s !== scenarioId)
         : [...prev.scenario_ids, scenarioId];
-      return { ...prev, scenario_ids: selected };
+      const transport = productDetail?.scenarios.find((s) => s.id === scenarioId)?.default_transport;
+      const useDefault = !isEdit && !isPull && !prev.scenario_ids.length && !prev.destination.url
+        && transport && supportedTransports.includes(transport);
+      return {
+        ...prev, scenario_ids: selected,
+        destination: useDefault ? { ...prev.destination, transport_id: transport as TransportId } : prev.destination,
+      };
     });
   };
 
@@ -622,7 +639,7 @@ export function SimulationFormPage() {
         headers: cleanConfiguredValues(form.destination.headers),
         query_params: cleanConfiguredValues(form.destination.query_params),
       },
-      auth_config: auth_config as AuthConfigInput,
+      auth_config: isAzure ? azureAuth : auth_config as AuthConfigInput,
       schedule,
       scenario_overrides: Object.fromEntries(
         form.scenario_ids.map((scenarioId) => [
@@ -634,7 +651,7 @@ export function SimulationFormPage() {
       fault_config: buildFaultConfig(form),
       inbound_config,
     };
-  }, [form, isPull]);
+  }, [form, isPull, isAzure, azureAuth]);
 
   const handleTest = async () => {
     setTesting(true);
@@ -767,8 +784,7 @@ export function SimulationFormPage() {
   return (
     <div>
       <div className="page-header">
-        <div><p className="eyebrow">Simulation setup</p><h1>{isEdit ? "Edit simulation" : "New simulation"}</h1>
-          <p className="page-description">{isEdit ? "Review and update your saved configuration." : "Build a test integration, one step at a time."}</p></div>
+        <h1>{isEdit ? "Edit simulation" : "New simulation"}</h1>
         <Link to="/" className="btn">
           Cancel
         </Link>
@@ -785,7 +801,7 @@ export function SimulationFormPage() {
       <nav className="setup-steps" aria-label="Simulation setup steps">
         <ol>{stepTitles.map((title, index) => <li key={title} className={index === step ? "current" : index < step ? "complete" : ""}>
           <button type="button" disabled={index > step || saving} aria-current={index === step ? "step" : undefined}
-            onClick={() => goBack(index)}><span className="step-number">{index < step ? <Icon name="check" /> : index + 1}</span><span>{title}</span></button>
+            onClick={() => goBack(index)}><span className="step-number">{index < step ? <Icon name="check" /> : index + 1}</span>{" "}<span>{title}</span></button>
         </li>)}</ol>
       </nav>
       <form ref={formRef} noValidate onSubmit={(e) => void handleSubmit(e)} className="setup-form">
@@ -802,49 +818,51 @@ export function SimulationFormPage() {
         <fieldset className="setup-fields" data-step="0" hidden={step !== 0} disabled={step !== 0 || saving}>
         <legend className="sr-only">Vendor and scenarios</legend>
         <div className="form-grid">
-          <div className="form-row">
-            <label htmlFor="name">Simulation name</label>
-            <input
-              id="name"
-              required
-              value={form.name}
-              onChange={(e) => update("name", e.target.value)}
-            />
-          </div>
-
-          <div>
+          <div className="grid-2">
             <div className="form-row">
-              <label htmlFor="product">Product</label>
-              <select
-                id="product"
+              <label htmlFor="name">Simulation name</label>
+              <input
+                id="name"
+                placeholder="e.g. Branch firewall test"
                 required
-                disabled={isEdit}
-                value={form.product_id}
-                onChange={(e) =>
-                  setForm((prev) => ({
-                    ...prev,
-                    product_id: e.target.value,
-                    scenario_ids: [],
-                    vendor_options: {},
-                    scenario_overrides: {},
-                    simulation_mode: products.find((p) => p.id === e.target.value)?.supported_modes[0] ?? "push_webhook",
-                    destination: { ...prev.destination, transport_id: (products.find((p) => p.id === e.target.value)?.supported_transports[0] ?? "http_webhook") as TransportId },
-                    auth_method_id: products.find((p) => p.id === e.target.value)?.supported_auth_methods[0] ?? "none",
-                    inbound_auth_method_id: products.find((p) => p.id === e.target.value)?.supported_inbound_auth_methods[0] ?? "none",
-                  }))
-                }
-              >
-                <option value="">Select product…</option>
-                {products.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.display_name}
-                  </option>
-                ))}
-              </select>
-              {isEdit && <span className="form-hint">The product is fixed for a saved simulation. Create a new simulation to use a different product.</span>}
+                value={form.name}
+                onChange={(e) => update("name", e.target.value)}
+              />
+            </div>
+
+            <div>
+              <div className="form-row">
+                <label htmlFor="product">Product</label>
+                <select
+                  id="product"
+                  required
+                  disabled={isEdit}
+                  value={form.product_id}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      product_id: e.target.value,
+                      scenario_ids: [],
+                      vendor_options: {},
+                      scenario_overrides: {},
+                      simulation_mode: products.find((p) => p.id === e.target.value)?.supported_modes[0] ?? "push_webhook",
+                      destination: { ...prev.destination, transport_id: (products.find((p) => p.id === e.target.value)?.supported_transports[0] ?? "http_webhook") as TransportId },
+                      auth_method_id: products.find((p) => p.id === e.target.value)?.supported_auth_methods[0] ?? "none",
+                      inbound_auth_method_id: products.find((p) => p.id === e.target.value)?.supported_inbound_auth_methods[0] ?? "none",
+                    }))
+                  }
+                >
+                  <option value="">Select product…</option>
+                  {products.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.display_name}
+                    </option>
+                  ))}
+                </select>
+                {isEdit && <span className="form-hint">The product is fixed for a saved simulation. Create a new simulation to use a different product.</span>}
+              </div>
             </div>
           </div>
-
           {supportedModes.length > 1 ? (
             <div className="form-row">
               <label htmlFor="simulation-mode">Simulation mode</label>
@@ -863,6 +881,8 @@ export function SimulationFormPage() {
             </div>
           ) : null}
 
+          {productDetail?.connection_profiles?.filter((profile) => profile.mode === form.simulation_mode)
+            .map((profile) => <span className="form-hint" key={profile.id}>{profile.display_name}</span>)}
           {productDetail ? (
             <ScenarioSelectionSection
               scenarios={productDetail.scenarios.filter((scenario) => !scenario.supported_modes?.length || scenario.supported_modes.includes(form.simulation_mode))}
@@ -883,7 +903,7 @@ export function SimulationFormPage() {
                 onChange={(e) => update("fidelity_mode", e.target.value as FidelityMode)}
               >
                 <option value="troubleshooting">Troubleshooting (with diagnostics)</option>
-                <option value="vendor_accurate">Vendor accurate</option>
+                <option value="vendor_accurate">Vendor payload (no diagnostics)</option>
               </select>
             </div>
           {productDetail ? (
@@ -913,7 +933,7 @@ export function SimulationFormPage() {
 
             </div>
           </details>
-          {productDetail && <p><Link to={`/guides?vendor=${productDetail.id}`}>Deployment guides for {productDetail.display_name}</Link>{productDetail.connection_profiles?.map(profile => <span key={profile.id} className="form-hint"> · {profile.display_name}</span>)}</p>}
+          {productDetail && <Link className="guide-shortcut" to={`/guides?vendor=${productDetail.id}`}><Icon name="book" />Deployment guides for {productDetail.display_name}</Link>}
         </div>
         </fieldset>
         <fieldset className="setup-fields" data-step="1" hidden={step !== 1} disabled={step !== 1 || saving}>
@@ -937,7 +957,18 @@ export function SimulationFormPage() {
                 hasToken,
               }}
               testing={testing}
-              onDestinationChange={(destination) => update("destination", destination)}
+              onDestinationChange={(destination) => {
+                if (destination.transport_id !== form.destination.transport_id) {
+                  setTestResult(null);
+                  setForm((previous) => ({
+                    ...previous,
+                    destination: { ...DEFAULT_FORM.destination, transport_id: destination.transport_id },
+                    auth_method_id: "none", token: "", username: "", password: "",
+                    oauth_client_id: "", oauth_client_secret: "",
+                    clear_token: false, clear_password: false, clear_oauth_secret: false,
+                  }));
+                } else update("destination", destination);
+              }}
               onAuthChange={(changes) =>
                 setForm((previous) => ({
                   ...previous,
@@ -952,7 +983,16 @@ export function SimulationFormPage() {
                 }))
               }
               onTest={() => void handleTest()}
-            />
+            >
+              {isAzure ? (
+                <AzureDestinationEditor destination={form.destination} auth={azureAuth}
+                  onChange={(destination, auth) => setForm((previous) => ({
+                    ...previous, destination,
+                    token: auth.token ?? "", oauth_client_id: auth.oauth_client_id ?? "",
+                    oauth_client_secret: auth.oauth_client_secret ?? "",
+                  }))} />
+              ) : null}
+            </DestinationSection>
           ) : null}
 
           {isPull ? (
@@ -1194,9 +1234,10 @@ export function SimulationFormPage() {
             </section>
             <section className="review-section">
               <div className="review-heading"><h3>Connection</h3><button className="btn btn-sm" type="button" onClick={() => goBack(1)} disabled={saving}>Edit connection</button></div>
-              <dl className="review-values"><dt>{isPull ? "Endpoint" : "Destination"}</dt><dd>{isPull ? "Mock API endpoints are available after saving." : isSyslog ? `${form.destination.protocol?.toUpperCase()} · ${form.destination.host}:${form.destination.port}` : endpointLabel(form.destination.url)}</dd>
-                <dt>Authentication</dt><dd>{isPull ? form.inbound_auth_method_id : isSyslog ? "Transport settings" : form.auth_method_id}</dd>
-                {!isPull && !isSyslog && <><dt>Custom values</dt><dd>{form.destination.headers?.length ?? 0} headers · {form.destination.query_params?.length ?? 0} query entries. URL query values and credentials are hidden here.</dd></>}
+              <dl className="review-values"><dt>{isPull ? "Endpoint" : "Destination"}</dt><dd>{isPull ? "Mock API endpoints are available after saving." : isSyslog ? `${form.destination.protocol?.toUpperCase()} · ${form.destination.host}:${form.destination.port}` : endpointLabel(isDce ? form.destination.endpoint : form.destination.url)}</dd>
+                <dt>Authentication</dt><dd>{isPull ? form.inbound_auth_method_id : isSyslog ? "Transport settings" : isDce ? "Azure service principal" : isRelay ? "Function key" : form.auth_method_id}</dd>
+                {isDce && <><dt>Stream</dt><dd>{form.destination.stream}</dd></>}
+                {!isPull && !isSyslog && !isAzure && <><dt>Custom values</dt><dd>{form.destination.headers?.length ?? 0} headers · {form.destination.query_params?.length ?? 0} query entries. URL query values and credentials are hidden here.</dd></>}
               </dl>
             </section>
             <section className="review-section">
@@ -1212,7 +1253,7 @@ export function SimulationFormPage() {
         </div>
         <div className="setup-footer">
           <div>{step > 0 && <button type="button" className="btn" disabled={saving} onClick={() => goBack(step - 1)}>Back</button>}</div>
-          <div className="setup-footer-next"><span className="form-hint">{step === 3 ? "Saves configuration only. Nothing is sent." : "Your entries stay in this form as you move between steps."}</span>
+          <div className="setup-footer-next">{step === 3 && <span className="form-hint">Saves configuration only. Nothing is sent.</span>}
             <button type="submit" className="btn btn-primary" disabled={saving || (step === 0 && Boolean(form.product_id) && !productDetail && !catalogError)}>
               {saving ? "Saving…" : step < 3 ? "Continue" : isEdit ? "Save changes" : "Create simulation"}
               {step < 3 && <Icon name="arrow" />}

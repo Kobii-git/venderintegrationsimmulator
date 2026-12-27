@@ -4,9 +4,10 @@
   "InternalIp": "198.51.100.20",
   "ExternalIp": "192.0.2.10",
   "Action": "Blocked",
-  "QueryType": "A",
-  "ResponseCode": "NOERROR",
-  "Domain": "example.test",
+  "Protocol": "TCP",
+  "SourcePort": "49152",
+  "DestinationIp": "203.0.113.10",
+  "DestinationPort": "443",
   "Categories": [
     "Malware"
   ],

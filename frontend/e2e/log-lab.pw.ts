@@ -23,6 +23,7 @@ test("build and edit a multi-collector lab with devices and uploaded replay", as
   await page.getByLabel("Collector 2 transport").selectOption("http_webhook");
   await page.locator('input[type="url"]').fill("http://127.0.0.1:9000/lab");
   await page.getByLabel("Collector 2 payload format").selectOption("json");
+  await page.getByText("Uploaded log replay", { exact: false }).first().click();
   await page.getByLabel("Upload log dataset").setInputFiles({ name: datasetName, mimeType: "application/x-ndjson", buffer: Buffer.from('{"TimeGenerated":"2020-01-01T00:00:00Z","customDate":"2020-01-01T00:00:00Z","msg":"browser lab"}\n') });
   await expect(page.getByRole("option", { name: `${datasetName} (1 records)` })).toBeAttached();
   await page.getByLabel("Loop dataset").check();

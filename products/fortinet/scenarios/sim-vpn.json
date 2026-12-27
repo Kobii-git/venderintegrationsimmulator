@@ -7,7 +7,7 @@
       "version": "FortiOS 7.4",
       "family": "vpn",
       "name": "Vpn",
-      "signature": "1001",
+      "signature": "0101037127",
       "severity": 5,
       "default_format": "native",
       "time": "{{ generated_at_iso }}",
@@ -18,7 +18,7 @@
       "user": "{{ user }}",
       "spt": "{{ spt }}",
       "dpt": "{{ dpt }}",
-      "action": "allowed"
+      "action": "tunnel-up"
     },
     "record": {
       "TimeGenerated": "{{ generated_at_iso }}",
@@ -29,6 +29,6 @@
       "EventFamily": "vpn",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "devname=\"{{ hostname }}\" logid=\"0101037127\" type=\"event\" subtype=\"vpn\" action=\"tunnel-up\" remip={{ src }} locip={{ device_ip }} vpntunnel=\"Lab-IPSec\" status=\"success\""
+    "native": "date={{ generated_at_iso[:10] }} time={{ generated_at_iso[11:19] }} eventtime={{ generated_at_epoch_ns }} tz=\"+0000\" devid=\"FGTSIM00000001\" devname=\"{{ hostname }}\" logid=\"0101037127\" type=\"event\" subtype=\"vpn\" action=\"tunnel-up\" remip={{ src }} locip={{ device_ip }} vpntunnel=\"Lab-IPSec\" status=\"success\""
   }
 }

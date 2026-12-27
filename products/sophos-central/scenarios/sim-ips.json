@@ -23,15 +23,19 @@
     "record": {
       "id": "{{ correlation_id }}",
       "created_at": "{{ generated_at_iso }}",
+      "customer_id": "11111111-2222-4333-8444-666666666666",
       "when": "{{ generated_at_iso }}",
-      "type": "Event::Endpoint::Network::Blocked",
+      "type": "Event::Endpoint::Threat::IpsInboundDetection",
       "name": "ips",
-      "severity": "high",
-      "source": "{{ src }}",
+      "severity": "HIGH",
+      "source": "{{ user }}",
+      "source_info": {
+        "ip": "{{ src }}"
+      },
       "location": "{{ hostname }}",
       "endpoint_id": "11111111-2222-4333-8444-555555555555",
       "endpoint_type": "computer",
-      "group": "Lab",
+      "group": "SECURITY",
       "user_id": "{{ user }}"
     }
   }

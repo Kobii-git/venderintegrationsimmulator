@@ -18,7 +18,7 @@
       "user": "{{ user }}",
       "spt": "{{ spt }}",
       "dpt": "{{ dpt }}",
-      "action": "allowed",
+      "action": "modify",
       "cef_extensions": {
         "request": "http://example.test/lab",
         "requestMethod": "GET",

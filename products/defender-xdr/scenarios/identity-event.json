@@ -22,7 +22,7 @@
     },
     "record": {
       "Timestamp": "{{ generated_at_iso }}",
-      "ReportId": 1,
+      "ReportId": "{{ correlation_id }}",
       "ActionType": "LogonSuccess",
       "AccountName": "{{ user }}",
       "AccountDomain": "LAB",

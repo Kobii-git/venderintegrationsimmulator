@@ -1,7 +1,7 @@
 {
   "name": "integration-simulator-frontend",
   "private": true,
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -33,10 +33,10 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
-    "jsdom": "^25.0.1",
+    "jsdom": "^31.3.0",
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.18.2",
-    "vite": "8.2.4",
+    "vite": "8.4.6",
     "vitest": "^4.1.11"
   }
 }

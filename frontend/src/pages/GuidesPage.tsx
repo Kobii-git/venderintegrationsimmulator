@@ -102,7 +102,7 @@ export function GuidesPage() {
 
   return <div className="guides-page">
     {!productId ? <>
-      <div className="page-header"><div><p className="eyebrow">Learn & deploy</p><h1>Deployment Guides</h1><p className="page-description">Find a connection path, follow the setup, and verify each step.</p></div><Link className="btn" to="/">Open simulations<Icon name="arrow" /></Link></div>
+      <div className="page-header"><div><h1>Deployment Guides</h1><p className="page-description">Find a connection path, follow the setup, and verify each step.</p></div><Link className="btn" to="/">Open simulations<Icon name="arrow" /></Link></div>
       <div className="tool-notice"><Icon name="book" /><span>Guides are bundled for offline reading. Official reference links need internet access.</span></div>
       <section className="card guide-search-panel" aria-label="Guide filters"><div className="guide-filters">
         <div className="form-row"><label htmlFor="guide-query">Search guides</label><input id="guide-query" type="search" value={query} onChange={(event) => update("q", event.target.value)} placeholder="Vendor, connection or topic" /></div>

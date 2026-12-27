@@ -3,7 +3,7 @@
     "customerIDString": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "offset": 1,
     "eventType": "DetectionSummaryEvent",
-    "eventCreationTime": "1785822412",
+    "eventCreationTime": 1791115200000,
     "version": "1.0"
   },
   "event": {

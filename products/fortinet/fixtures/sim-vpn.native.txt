@@ -1,1 +1,1 @@
-devname="sim-device-01" logid="0101037127" type="event" subtype="vpn" action="tunnel-up" remip=198.51.100.20 locip=192.0.2.10 vpntunnel="Lab-IPSec" status="success"
+date=2026-10-04 time=12:00:00 eventtime=1791115200000000000 tz="+0000" devid="FGTSIM00000001" devname="sim-device-01" logid="0101037127" type="event" subtype="vpn" action="tunnel-up" remip=198.51.100.20 locip=192.0.2.10 vpntunnel="Lab-IPSec" status="success"

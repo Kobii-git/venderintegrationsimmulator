@@ -118,3 +118,17 @@ it("shows errors and removes outdated output when configuration changes", async 
   await user.click(button);
   expect(await screen.findByText("Generation failed")).toBeInTheDocument();
 });
+
+it("shows the selected profile and handles searches with no matches", async () => {
+  const user = userEvent.setup();
+  vi.mocked(getProduct).mockResolvedValue({
+    ...product, schema_version: "Example profile", formats: ["json"], field_references: ["https://example.test/schema"],
+  });
+  render(<MemoryRouter><RawLogPage /></MemoryRouter>);
+  expect(await screen.findByText("Example profile · JSON")).toBeVisible();
+  expect(screen.getByRole("link", { name: /Field reference/ })).toHaveAttribute("href", "https://example.test/schema");
+  await user.type(screen.getByRole("searchbox"), "no such vendor");
+  expect(screen.getByRole("status")).toHaveTextContent("No matching products");
+  expect(screen.getByLabelText("Product")).toHaveValue("upguard");
+  expect(generateRawLog).not.toHaveBeenCalled();
+});

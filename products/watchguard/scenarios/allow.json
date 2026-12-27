@@ -29,6 +29,6 @@
       "EventFamily": "allow",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "{{ hostname }} Allow {{ src }} {{ dst }} https/tcp {{ spt }} {{ dpt }} Trusted External (LabPolicy) proc_id=\"firewall\" rc=\"100\" msg_id=\"3000-0148\""
+    "native": "{{ hostname }} Allow {{ src }} {{ dst }} https/tcp {{ spt }} {{ dpt }} Trusted External Allowed 60 63 (LabPolicy) proc_id=\"firewall\" rc=\"100\" msg_id=\"3000-0148\""
   }
 }

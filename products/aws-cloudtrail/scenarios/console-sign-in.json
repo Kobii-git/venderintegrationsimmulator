@@ -4,7 +4,7 @@
     "_source_event": {
       "vendor": "Amazon",
       "product": "CloudTrail",
-      "version": "CloudTrail eventVersion 1.09",
+      "version": "CloudTrail eventVersion 1.11",
       "family": "console-sign-in",
       "name": "Console Sign In",
       "signature": "1000",
@@ -21,7 +21,7 @@
       "action": "allowed"
     },
     "record": {
-      "eventVersion": "1.09",
+      "eventVersion": "1.11",
       "userIdentity": {
         "type": "IAMUser",
         "principalId": "AIDALAB",
@@ -29,15 +29,20 @@
         "accountId": "123456789012",
         "userName": "{{ user }}"
       },
-      "eventTime": "{{ generated_at_iso }}",
+      "eventTime": "{{ generated_at_iso[:19] }}Z",
       "eventSource": "signin.amazonaws.com",
       "eventName": "ConsoleLogin",
       "awsRegion": "us-east-1",
       "sourceIPAddress": "{{ src }}",
       "userAgent": "Lab Simulator",
+      "readOnly": false,
       "requestParameters": null,
       "responseElements": {
         "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MFAUsed": "Yes",
+        "MobileVersion": "No"
       },
       "eventID": "{{ correlation_id }}",
       "eventType": "AwsConsoleSignIn",

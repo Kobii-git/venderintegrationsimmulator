@@ -7,7 +7,7 @@
       "version": "FortiOS 7.4",
       "family": "ips",
       "name": "Ips",
-      "signature": "1003",
+      "signature": "0419016384",
       "severity": 5,
       "default_format": "native",
       "time": "{{ generated_at_iso }}",
@@ -18,7 +18,7 @@
       "user": "{{ user }}",
       "spt": "{{ spt }}",
       "dpt": "{{ dpt }}",
-      "action": "blocked"
+      "action": "dropped"
     },
     "record": {
       "TimeGenerated": "{{ generated_at_iso }}",
@@ -29,6 +29,6 @@
       "EventFamily": "ips",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "devname=\"{{ hostname }}\" logid=\"0419016384\" type=\"utm\" subtype=\"ips\" eventtype=\"signature\" srcip={{ src }} dstip={{ dst }} attack=\"Lab signature\" action=\"dropped\""
+    "native": "date={{ generated_at_iso[:10] }} time={{ generated_at_iso[11:19] }} eventtime={{ generated_at_epoch_ns }} tz=\"+0000\" devid=\"FGTSIM00000001\" devname=\"{{ hostname }}\" logid=\"0419016384\" type=\"utm\" subtype=\"ips\" eventtype=\"signature\" srcip={{ src }} dstip={{ dst }} attack=\"Lab signature\" action=\"dropped\""
   }
 }

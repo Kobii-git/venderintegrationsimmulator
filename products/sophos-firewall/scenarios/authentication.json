@@ -29,6 +29,6 @@
       "EventFamily": "authentication",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "device_name=\"{{ hostname }}\" log_type=\"Event\" log_component=\"Authentication\" user_name=\"{{ user }}\" src_ip={{ src }} status=\"Success\""
+    "native": "device_name=\"{{ hostname }}\" log_id=\"062910617701\" log_type=\"Event\" log_component=\"Firewall Authentication\" log_subtype=\"Authentication\" user_name=\"{{ user }}\" src_ip={{ src }} status=\"Successful\""
   }
 }

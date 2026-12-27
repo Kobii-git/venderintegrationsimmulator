@@ -60,7 +60,7 @@ This complete synthetic ingestion fixture preserves the source record as text in
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "microsoft-365",
     "Computer": "sim-device-01",
-    "RawData": "{\"CreationTime\":\"2026-10-07T12:00:00+00:00\",\"Id\":\"11111111-2222-4333-8444-555555555555\",\"Operation\":\"MailItemsAccessed\",\"RecordType\":50,\"Workload\":\"Exchange\",\"UserId\":\"labuser@example.test\",\"UserType\":0,\"OrganizationId\":\"11111111-2222-4333-8444-555555555555\",\"ClientIP\":\"198.51.100.20\",\"ResultStatus\":\"Succeeded\",\"ObjectId\":\"https://example.test/lab/sample.txt\",\"Version\":1}"
+    "RawData": "{\"CreationTime\":\"2026-10-07T12:00:00+00:00\",\"Id\":\"11111111-2222-4333-8444-555555555555\",\"Operation\":\"MailItemsAccessed\",\"RecordType\":50,\"Workload\":\"Exchange\",\"UserId\":\"labuser@example.test\",\"UserType\":0,\"UserKey\":\"1003200000000123\",\"OrganizationId\":\"11111111-2222-4333-8444-555555555555\",\"ClientIP\":\"198.51.100.20\",\"ResultStatus\":\"Succeeded\",\"ObjectId\":\"https://example.test/lab/sample.txt\",\"Version\":1}"
   }
 ]
 ```
@@ -92,7 +92,7 @@ cat > /tmp/simulator-envelope.json <<'EOF'
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "microsoft-365",
     "Computer": "sim-device-01",
-    "RawData": "{\"CreationTime\":\"2026-10-07T12:00:00+00:00\",\"Id\":\"11111111-2222-4333-8444-555555555555\",\"Operation\":\"MailItemsAccessed\",\"RecordType\":50,\"Workload\":\"Exchange\",\"UserId\":\"labuser@example.test\",\"UserType\":0,\"OrganizationId\":\"11111111-2222-4333-8444-555555555555\",\"ClientIP\":\"198.51.100.20\",\"ResultStatus\":\"Succeeded\",\"ObjectId\":\"https://example.test/lab/sample.txt\",\"Version\":1}"
+    "RawData": "{\"CreationTime\":\"2026-10-07T12:00:00+00:00\",\"Id\":\"11111111-2222-4333-8444-555555555555\",\"Operation\":\"MailItemsAccessed\",\"RecordType\":50,\"Workload\":\"Exchange\",\"UserId\":\"labuser@example.test\",\"UserType\":0,\"UserKey\":\"1003200000000123\",\"OrganizationId\":\"11111111-2222-4333-8444-555555555555\",\"ClientIP\":\"198.51.100.20\",\"ResultStatus\":\"Succeeded\",\"ObjectId\":\"https://example.test/lab/sample.txt\",\"Version\":1}"
   }
 ]
 EOF
@@ -201,6 +201,7 @@ The following source fixture is generated from this profile's first scenario at 
   "Workload": "Exchange",
   "UserId": "labuser@example.test",
   "UserType": 0,
+  "UserKey": "1003200000000123",
   "OrganizationId": "11111111-2222-4333-8444-555555555555",
   "ClientIP": "198.51.100.20",
   "ResultStatus": "Succeeded",

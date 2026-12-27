@@ -2,6 +2,7 @@
   "TimeGenerated": "2026-10-04T12:00:00+00:00",
   "Computer": "sim-device-01",
   "EventID": 4624,
+  "Version": 2,
   "EventRecordId": "1",
   "Channel": "Security",
   "Provider": "Microsoft-Windows-Security-Auditing",
@@ -14,6 +15,11 @@
     "IpAddress": "198.51.100.20",
     "IpPort": "49152",
     "AuthenticationPackageName": "Kerberos",
-    "WorkstationName": "sim-device-01"
+    "WorkstationName": "sim-device-01",
+    "LogonGuid": "11111111-2222-4333-8444-555555555555",
+    "RestrictedAdminMode": "-",
+    "VirtualAccount": "%%1843",
+    "TargetLinkedLogonId": "0x0",
+    "ElevatedToken": "%%1843"
   }
 }

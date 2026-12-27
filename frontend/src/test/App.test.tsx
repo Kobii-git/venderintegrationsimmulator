@@ -747,3 +747,13 @@ describe("API error handling", () => {
     expect(await screen.findByText("Invalid configuration")).toBeInTheDocument();
   });
 });
+
+it("offers one creation action and direct routes to tools in an empty workspace", async () => {
+  vi.mocked(simulationsApi.listSimulations).mockResolvedValue([]);
+  render(<MemoryRouter><DashboardPage /></MemoryRouter>);
+  expect(await screen.findByRole("link", { name: "New simulation" })).toHaveAttribute("href", "/simulations/new");
+  expect(screen.getByRole("link", { name: /Generate a sample log/ })).toHaveAttribute("href", "/raw-logs");
+  expect(screen.getByRole("link", { name: /Build a log lab/ })).toHaveAttribute("href", "/lab");
+  expect(screen.getByRole("link", { name: /Upload logs to Azure/ })).toHaveAttribute("href", "/uploads");
+  expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+});

@@ -29,6 +29,6 @@
       "EventFamily": "web-filter",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "device_name=\"{{ hostname }}\" device_id=\"C01001LAB\" log_id=\"010101600001\" log_type=\"Content Filtering\" log_component=\"HTTP\" log_subtype=\"Allowed\" priority=\"Information\" src_ip={{ src }} dst_ip={{ dst }} src_port={{ spt }} dst_port={{ dpt }} protocol=\"TCP\" user_name=\"{{ user }}\" status=\"Allow\" url=\"http://example.test/lab\""
+    "native": "device_name=\"{{ hostname }}\" device_id=\"C01001LAB\" log_id=\"050901616001\" log_type=\"Content Filtering\" log_component=\"HTTP\" log_subtype=\"Allowed\" priority=\"Information\" src_ip={{ src }} dst_ip={{ dst }} src_port={{ spt }} dst_port={{ dpt }} protocol=\"TCP\" user_name=\"{{ user }}\" status=\"Allow\" url=\"http://example.test/lab\""
   }
 }

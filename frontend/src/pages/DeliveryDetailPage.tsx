@@ -91,7 +91,7 @@ export function DeliveryDetailPage() {
     <div>
       <div className="page-header">
         <div>
-          <p className="eyebrow">Delivery inspection</p><h1>Delivery Detail</h1>
+          <h1>Delivery Detail</h1>
           <p style={{ margin: 0, color: "var(--text-muted)" }}>
             {formatDateTime(event.generated_at)} · <DeliveryBadge success={attempt?.success ?? null} />
           </p>

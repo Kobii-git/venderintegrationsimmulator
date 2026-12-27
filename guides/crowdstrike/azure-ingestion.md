@@ -60,7 +60,7 @@ This complete synthetic ingestion fixture preserves the source record as text in
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "crowdstrike",
     "Computer": "sim-device-01",
-    "RawData": "CEF:0|CrowdStrike|FalconHost|SIEM connector 2|DetectionSummaryEvent|Detection|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=allowed suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Detection fileName=eicar.com cs1=Execution cs1Label=Tactic cs2=User Execution cs2Label=Technique"
+    "RawData": "CEF:0|CrowdStrike|FalconHost|SIEM connector 2|DetectionSummaryEvent|Detection|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=detected suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Detection fileName=eicar.com cs1=Execution cs1Label=Tactic cs2=User Execution cs2Label=Technique"
   }
 ]
 ```
@@ -92,7 +92,7 @@ cat > /tmp/simulator-envelope.json <<'EOF'
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "crowdstrike",
     "Computer": "sim-device-01",
-    "RawData": "CEF:0|CrowdStrike|FalconHost|SIEM connector 2|DetectionSummaryEvent|Detection|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=allowed suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Detection fileName=eicar.com cs1=Execution cs1Label=Tactic cs2=User Execution cs2Label=Technique"
+    "RawData": "CEF:0|CrowdStrike|FalconHost|SIEM connector 2|DetectionSummaryEvent|Detection|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=detected suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Detection fileName=eicar.com cs1=Execution cs1Label=Tactic cs2=User Execution cs2Label=Technique"
   }
 ]
 EOF
@@ -193,7 +193,7 @@ Architecture: CrowdStrike Falcon → Logic App → the configured receiver/colle
 The following source fixture is generated from this profile's first scenario at a fixed UTC time. Select the required event family in Generate raw log for a fresh timestamp. Stored fixtures are readable and contain no receiver credentials.
 
 ```text
-CEF:0|CrowdStrike|FalconHost|SIEM connector 2|DetectionSummaryEvent|Detection|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=allowed suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Detection fileName=eicar.com cs1=Execution cs1Label=Tactic cs2=User Execution cs2Label=Technique
+CEF:0|CrowdStrike|FalconHost|SIEM connector 2|DetectionSummaryEvent|Detection|5|src=198.51.100.20 dst=203.0.113.10 spt=49152 dpt=443 proto=TCP act=detected suser=labuser dvchost=sim-device-01 dvc=192.0.2.10 msg=Detection fileName=eicar.com cs1=Execution cs1Label=Tactic cs2=User Execution cs2Label=Technique
 ```
 
 ## Documentation and deployment verification

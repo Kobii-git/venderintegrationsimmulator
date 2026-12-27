@@ -2,6 +2,7 @@
   "TimeGenerated": "2026-10-04T12:00:00+00:00",
   "Computer": "sim-device-01",
   "EventID": 4769,
+  "Version": 2,
   "EventRecordId": "1",
   "Channel": "Security",
   "Provider": "Microsoft-Windows-Security-Auditing",
@@ -15,6 +16,17 @@
     "IpAddress": "198.51.100.20",
     "IpPort": "49152",
     "Status": "0x0",
-    "LogonGuid": "11111111-2222-4333-8444-555555555555"
+    "LogonGuid": "11111111-2222-4333-8444-555555555555",
+    "TransmittedServices": "-",
+    "RequestTicketHash": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+    "ResponseTicketHash": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI=",
+    "AccountSupportedEncryptionTypes": "N/A",
+    "AccountAvailableKeys": "N/A",
+    "ServiceSupportedEncryptionTypes": "0x18 (AES128-SHA96, AES256-SHA96)",
+    "ServiceAvailableKeys": "AES-SHA1",
+    "DCSupportedEncryptionTypes": "0x18 (AES128-SHA96, AES256-SHA96)",
+    "DCAvailableKeys": "AES-SHA1",
+    "ClientAdvertizedEncryptionTypes": "AES256-CTS-HMAC-SHA1-96 AES128-CTS-HMAC-SHA1-96",
+    "SessionKeyEncryptionType": "0x12"
   }
 }

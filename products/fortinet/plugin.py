@@ -27,7 +27,7 @@ class FortinetPlugin:
         enriched: dict[str, Any] = {
             "fortigate_date": now.strftime("%Y-%m-%d"),
             "fortigate_time": now.strftime("%H:%M:%S"),
-            "eventtime": int(now.timestamp()),
+            "eventtime": int(now.timestamp()) * 10**9 + now.microsecond * 1000,
             "sessionid": overrides.get("sessionid", rng.randint(10_000, 9_999_999)),
             "poluuid": overrides.get("poluuid", str(uuid.uuid4())),
         }

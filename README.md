@@ -1,8 +1,8 @@
 # Integration Simulator
 
-Self-hosted `0.7.0` tool for security engineers to **simulate**, **test**, and **troubleshoot** push, Syslog, and pull-based vendor integrations.
+Self-hosted `0.8.0` tool for security engineers to **simulate**, **test**, and **troubleshoot** push, Syslog, and pull-based vendor integrations.
 
-Generate realistic vendor payloads, deliver them to your webhook endpoint, inspect request/response details, replay events, inject faults, and validate ingestion pipelines — without needing the real UpGuard product.
+Generate realistic vendor payloads, deliver them to your webhook endpoint, inspect request/response details, replay events, inject faults, and validate ingestion pipelines — using synthetic events across 33 vendor products.
 
 ## Install
 
@@ -52,10 +52,10 @@ No source checkout or file edits are required. Use the same installation method
 for future updates; see [installation and updates](docs/INSTALLATION.md) for details.
 `latest` follows tested `main` builds; version and commit tags are also published.
 
-Release 0.7.0 modernizes deployment guides, event preview and inbound request
-inspection. Find and read guides with preserved filters, review and edit the
-exact payload before sending, and trace collector calls through named filters
-and focused evidence tabs. [Release notes](docs/UPGRADE_0.7.0.md).
+Release 0.8.0 simplifies setup, previews and lab configuration. New guided
+simulations default to vendor payloads. See the [release notes](docs/UPGRADE_0.8.0.md)
+and the [vendor log review](docs/VENDOR_LOG_REVIEW.md) for the 33 products,
+updated formats and compatibility limits.
 
 ## What it does
 

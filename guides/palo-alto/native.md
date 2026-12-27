@@ -285,7 +285,7 @@ Architecture: Palo Alto PAN-OS → TLS → the configured receiver/collector →
 The following source fixture is generated from this profile's first scenario at a fixed UTC time. Select the required event family in Generate raw log for a fresh timestamp. Stored fixtures are readable and contain no receiver credentials.
 
 ```text
-1,2026-10-07T12:00:00+00:00,012345678901,TRAFFIC,end,1,2026-10-07T12:00:00+00:00,198.51.100.20,203.0.113.10,0.0.0.0,0.0.0.0,LabPolicy,labuser,,ssl,vsys1,trust,untrust,ethernet1/1,ethernet1/2,LabLog,2026-10-07T12:00:00+00:00,1234,1,49152,443,0,0,0x19,tcp,allow,1024,512,512,10,2026-10-07T12:00:00+00:00,1,any,0,1,0x0,US,US,0,5,5,tcp-fin,0,0,0,0,sim-device-01
+1,2026/10/07 12:00:00,012345678901,TRAFFIC,end,1,2026/10/07 12:00:00,198.51.100.20,203.0.113.10,0.0.0.0,0.0.0.0,LabPolicy,labuser,,ssl,vsys1,trust,untrust,ethernet1/1,ethernet1/2,LabLog,2026/10/07 12:00:00,1234,1,49152,443,0,0,0x19,tcp,allow,1024,512,512,10,2026/10/07 12:00:00,1,any,0,1,0x0,US,US,0,5,5,tcp-fin,0,0,0,0,sim-device-01
 ```
 
 ## Documentation and deployment verification

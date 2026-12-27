@@ -26,16 +26,17 @@
       "InternalIp": "{{ src }}",
       "ExternalIp": "{{ device_ip }}",
       "Action": "Blocked",
-      "QueryType": "A",
-      "ResponseCode": "NOERROR",
-      "Domain": "example.test",
+      "Url": "http://example.test/lab",
+      "Method": "GET",
+      "StatusCode": 403,
+      "DestinationIp": "{{ dst }}",
       "Categories": [
         "Malware"
       ],
       "LogType": "proxy"
     },
     "csv": [
-      "{{ generated_at_iso }}",
+      "{{ generated_at_iso[:10] }} {{ generated_at_iso[11:19] }}",
       "{{ user }}",
       "{{ src }}",
       "{{ device_ip }}",

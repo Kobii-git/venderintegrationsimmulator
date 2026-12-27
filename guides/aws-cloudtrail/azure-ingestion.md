@@ -8,7 +8,7 @@ AWS CloudTrail raw record → JSON envelope → Logs Ingestion API/DCR → Integ
 
 ## Prerequisites and licensing
 
-A Sentinel-enabled workspace and Azure resource/DCR deployment permissions; ability to assign Monitoring Metrics Publisher at the DCR scope; a source with the chosen logging entitlement. Azure compute/ingestion charges apply. The synthetic path uses a dedicated custom table and does not claim native connector acceptance for CloudTrail eventVersion 1.09.
+A Sentinel-enabled workspace and Azure resource/DCR deployment permissions; ability to assign Monitoring Metrics Publisher at the DCR scope; a source with the chosen logging entitlement. Azure compute/ingestion charges apply. The synthetic path uses a dedicated custom table and does not claim native connector acceptance for CloudTrail eventVersion 1.11.
 
 ## Production deployment
 
@@ -60,7 +60,7 @@ This complete synthetic ingestion fixture preserves the source record as text in
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "aws-cloudtrail",
     "Computer": "sim-device-01",
-    "RawData": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDALAB\",\"arn\":\"arn:aws:iam::123456789012:user/labuser\",\"accountId\":\"123456789012\",\"userName\":\"labuser\"},\"eventTime\":\"2026-10-07T12:00:00+00:00\",\"eventSource\":\"signin.amazonaws.com\",\"eventName\":\"ConsoleLogin\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.20\",\"userAgent\":\"Lab Simulator\",\"requestParameters\":null,\"responseElements\":{\"ConsoleLogin\":\"Success\"},\"eventID\":\"11111111-2222-4333-8444-555555555555\",\"eventType\":\"AwsConsoleSignIn\",\"managementEvent\":true,\"recipientAccountId\":\"123456789012\",\"eventCategory\":\"Management\"}"
+    "RawData": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDALAB\",\"arn\":\"arn:aws:iam::123456789012:user/labuser\",\"accountId\":\"123456789012\",\"userName\":\"labuser\"},\"eventTime\":\"2026-10-07T12:00:00Z\",\"eventSource\":\"signin.amazonaws.com\",\"eventName\":\"ConsoleLogin\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.20\",\"userAgent\":\"Lab Simulator\",\"readOnly\":false,\"requestParameters\":null,\"responseElements\":{\"ConsoleLogin\":\"Success\"},\"additionalEventData\":{\"MFAUsed\":\"Yes\",\"MobileVersion\":\"No\"},\"eventID\":\"11111111-2222-4333-8444-555555555555\",\"eventType\":\"AwsConsoleSignIn\",\"managementEvent\":true,\"recipientAccountId\":\"123456789012\",\"eventCategory\":\"Management\"}"
   }
 ]
 ```
@@ -92,7 +92,7 @@ cat > /tmp/simulator-envelope.json <<'EOF'
     "TimeGenerated": "2026-10-07T12:00:00+00:00",
     "SourceProfile": "aws-cloudtrail",
     "Computer": "sim-device-01",
-    "RawData": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDALAB\",\"arn\":\"arn:aws:iam::123456789012:user/labuser\",\"accountId\":\"123456789012\",\"userName\":\"labuser\"},\"eventTime\":\"2026-10-07T12:00:00+00:00\",\"eventSource\":\"signin.amazonaws.com\",\"eventName\":\"ConsoleLogin\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.20\",\"userAgent\":\"Lab Simulator\",\"requestParameters\":null,\"responseElements\":{\"ConsoleLogin\":\"Success\"},\"eventID\":\"11111111-2222-4333-8444-555555555555\",\"eventType\":\"AwsConsoleSignIn\",\"managementEvent\":true,\"recipientAccountId\":\"123456789012\",\"eventCategory\":\"Management\"}"
+    "RawData": "{\"eventVersion\":\"1.11\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDALAB\",\"arn\":\"arn:aws:iam::123456789012:user/labuser\",\"accountId\":\"123456789012\",\"userName\":\"labuser\"},\"eventTime\":\"2026-10-07T12:00:00Z\",\"eventSource\":\"signin.amazonaws.com\",\"eventName\":\"ConsoleLogin\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.20\",\"userAgent\":\"Lab Simulator\",\"readOnly\":false,\"requestParameters\":null,\"responseElements\":{\"ConsoleLogin\":\"Success\"},\"additionalEventData\":{\"MFAUsed\":\"Yes\",\"MobileVersion\":\"No\"},\"eventID\":\"11111111-2222-4333-8444-555555555555\",\"eventType\":\"AwsConsoleSignIn\",\"managementEvent\":true,\"recipientAccountId\":\"123456789012\",\"eventCategory\":\"Management\"}"
   }
 ]
 EOF
@@ -194,7 +194,7 @@ The following source fixture is generated from this profile's first scenario at 
 
 ```json
 {
-  "eventVersion": "1.09",
+  "eventVersion": "1.11",
   "userIdentity": {
     "type": "IAMUser",
     "principalId": "AIDALAB",
@@ -202,15 +202,20 @@ The following source fixture is generated from this profile's first scenario at 
     "accountId": "123456789012",
     "userName": "labuser"
   },
-  "eventTime": "2026-10-07T12:00:00+00:00",
+  "eventTime": "2026-10-07T12:00:00Z",
   "eventSource": "signin.amazonaws.com",
   "eventName": "ConsoleLogin",
   "awsRegion": "us-east-1",
   "sourceIPAddress": "198.51.100.20",
   "userAgent": "Lab Simulator",
+  "readOnly": false,
   "requestParameters": null,
   "responseElements": {
     "ConsoleLogin": "Success"
+  },
+  "additionalEventData": {
+    "MFAUsed": "Yes",
+    "MobileVersion": "No"
   },
   "eventID": "11111111-2222-4333-8444-555555555555",
   "eventType": "AwsConsoleSignIn",

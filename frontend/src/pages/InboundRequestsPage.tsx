@@ -56,7 +56,7 @@ export function InboundRequestsPage() {
   const suffix = params.size ? `?${params.toString()}` : "";
 
   return <div>
-    <div className="page-header"><div><p className="eyebrow">Request monitoring</p><h1>Inbound Requests</h1><p className="page-description">Trace collector polling, authentication and unmatched calls across your workspace.</p></div>
+    <div className="page-header"><div><h1>Inbound Requests</h1><p className="page-description">Trace collector polling, authentication and unmatched calls across your workspace.</p></div>
       <div className="page-actions"><Link className="btn" to="/">Open simulations</Link><button type="button" className="btn" disabled={refreshing || !validStatus} onClick={() => void load()}>{refreshing ? "Refreshing…" : "Refresh requests"}</button></div></div>
     <div className="tool-notice"><Icon name="activity" /><span>History updates on refresh. Open a request to inspect its authentication and response evidence.</span></div>
     <form className="card request-filters" aria-label="Request filters" onSubmit={(event) => {

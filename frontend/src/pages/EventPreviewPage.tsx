@@ -92,7 +92,7 @@ export function EventPreviewPage() {
     ?? [{ name: "Primary", destination: simulation.destination }];
 
   return <div>
-    <div className="page-header"><div><p className="eyebrow">Test workspace</p><h1>Event Preview</h1>
+    <div className="page-header"><div><h1>Event Preview</h1>
       <p className="page-description">Inspect one event, make optional edits, and send it when you are ready.</p></div>
       <Link to={`/simulations/${id}`} className="btn">Back to live view</Link></div>
     <div className="tool-notice"><Icon name="code" /><span>Generating a preview sends nothing. Send event delivers the displayed payload using the saved configuration.</span></div>

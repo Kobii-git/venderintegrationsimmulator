@@ -18,7 +18,7 @@
       "user": "{{ user }}",
       "spt": "{{ spt }}",
       "dpt": "{{ dpt }}",
-      "action": "allowed",
+      "action": "blocked",
       "cef_extensions": {
         "fileName": "eicar.com",
         "cs1": "Execution",
@@ -32,7 +32,7 @@
         "customerIDString": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "offset": 1,
         "eventType": "DetectionSummaryEvent",
-        "eventCreationTime": "{{ random_int(1700000000, 1799999999) }}",
+        "eventCreationTime": "{{ generated_at_epoch_ms }}",
         "version": "1.0"
       },
       "event": {

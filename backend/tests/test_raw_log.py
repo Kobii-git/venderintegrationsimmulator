@@ -92,3 +92,25 @@ def test_raw_okta_source_uses_log_body_without_event_hook_envelope(client) -> No
     body = json.loads(response.json()["raw_log"])
     assert "_source_event" not in body
     assert body["eventType"] != "com.okta.event_hook"
+
+
+def test_all_installed_scenarios_have_parseable_raw_output(client):
+    """Exercise the user-facing generator, including plugin-only and demo scenarios."""
+    catalog = client.get("/api/v1/products").json()
+    for item in catalog:
+        product = item["id"]
+        scenarios = client.get(f"/api/v1/products/{product}/scenarios").json()
+        assert len(scenarios) == item["scenario_count"] > 0
+        for scenario in scenarios:
+            path = f"/api/v1/products/{product}/scenarios/{scenario['id']}/raw"
+            response = client.post(path, json={})
+            assert response.status_code == 200, path
+            result = response.json()
+            raw = result["raw_log"]
+            assert raw.strip() and "_source_event" not in raw and "_syslog_message" not in raw, path
+            if result["content_type"] == "application/json":
+                assert json.loads(raw), path
+            elif result["content_type"] == "application/xml":
+                assert ElementTree.fromstring(raw).tag.endswith("}Event"), path
+            else:
+                assert result["content_type"] == "text/plain", path

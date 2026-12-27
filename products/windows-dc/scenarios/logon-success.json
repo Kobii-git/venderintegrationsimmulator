@@ -4,7 +4,7 @@
     "_source_event": {
       "vendor": "Microsoft",
       "product": "Windows Security",
-      "version": "Windows Server 2022 event schema",
+      "version": "Windows Security events (2025 update)",
       "family": "logon-success",
       "name": "Logon Success",
       "signature": "4624",
@@ -24,6 +24,7 @@
       "TimeGenerated": "{{ generated_at_iso }}",
       "Computer": "{{ hostname }}",
       "EventID": 4624,
+      "Version": 2,
       "EventRecordId": "{{ event_sequence + 1 }}",
       "Channel": "Security",
       "Provider": "Microsoft-Windows-Security-Auditing",
@@ -36,7 +37,12 @@
         "IpAddress": "{{ src }}",
         "IpPort": "{{ spt }}",
         "AuthenticationPackageName": "Kerberos",
-        "WorkstationName": "{{ hostname }}"
+        "WorkstationName": "{{ hostname }}",
+        "LogonGuid": "{{ correlation_id }}",
+        "RestrictedAdminMode": "-",
+        "VirtualAccount": "%%1843",
+        "TargetLinkedLogonId": "0x0",
+        "ElevatedToken": "%%1843"
       }
     }
   }

@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
+import { get } from "../api/client";
 import { Icon } from "./Icon";
 import { LoadingState } from "./LoadingState";
 
@@ -8,11 +9,11 @@ const groups = [
     { to: "/", label: "Simulations", icon: "layers" as const },
     { to: "/lab", label: "Log Lab", icon: "lab" as const },
   ] },
-  { label: "Tools", links: [
+  { label: "Log tools", links: [
     { to: "/raw-logs", label: "Generate raw log", icon: "code" as const },
     { to: "/uploads", label: "Upload logs", icon: "upload" as const },
   ] },
-  { label: "Inspect & learn", links: [
+  { label: "Activity & help", links: [
     { to: "/inbound-requests", label: "Inbound Requests", icon: "activity" as const },
     { to: "/guides", label: "Deployment Guides", icon: "book" as const },
   ] },
@@ -21,9 +22,18 @@ const groups = [
 export function Layout() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [version, setVersion] = useState("");
+  useEffect(() => {
+    void get<{ version: string }>("/version").then((data) => setVersion(data.version)).catch(() => setVersion(""));
+  }, []);
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => { setMenuOpen(false); }, [location.pathname, location.search]);
+  useEffect(() => {
+    setMenuOpen(false);
+    const page = location.pathname === "/simulations/new" ? "New simulation"
+      : groups.flatMap<{ to: string; label: string }>((group) => group.links).find(({ to }) => to !== "/" && location.pathname.startsWith(to))?.label ?? "Simulations";
+    document.title = page + " · Integration Simulator";
+  }, [location.pathname, location.search]);
 
   return (
     <div className="layout" onKeyDown={(event) => {
@@ -65,10 +75,9 @@ export function Layout() {
             </div>
           ))}
         </nav>
-        <div className="sidebar-footer"><span className="brand-dot" />Your integration workspace</div>
+        {version && <div className="sidebar-footer">Integration Simulator · v{version}</div>}
       </aside>
       <div className="workspace">
-        <div className="workspace-bar"><span>Integration workspace</span><span className="workspace-context">Configure · Test · Inspect</span></div>
         <main className="main" id="main-content" tabIndex={-1}><Suspense fallback={<LoadingState label="Loading workspace…" />}><Outlet /></Suspense></main>
       </div>
     </div>

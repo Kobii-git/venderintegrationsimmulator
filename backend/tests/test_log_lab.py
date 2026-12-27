@@ -102,6 +102,14 @@ def test_catalog_families_and_wire_fixtures(profile, products_directory):
                 assert root.find("w:System/w:EventID", ns).text == str(payload["record"]["EventID"])
                 assert root.find("w:System/w:Computer", ns).text == "sim-device-01"
                 assert root.find("w:EventData", ns) is not None
+                if payload["record"]["EventID"] in {4624, 4769}:
+                    assert root.find("w:System/w:Version", ns).text == "2"
+                if ref.id == "kerberos-ticket":
+                    assert {
+                        "RequestTicketHash",
+                        "ResponseTicketHash",
+                        "SessionKeyEncryptionType",
+                    } <= {item.get("Name") for item in root.findall("w:EventData/w:Data", ns)}
             elif fmt == "cef":
                 assert body.startswith("CEF:0|" + payload["_source_event"]["vendor"] + "|")
                 assert "src=198.51.100.20" in body and " dst=203.0.113.10" in body
@@ -111,11 +119,33 @@ def test_catalog_families_and_wire_fixtures(profile, products_directory):
             elif fmt == "json":
                 assert isinstance(body, dict)
                 if profile["id"] == "aws-cloudtrail":
-                    assert body["eventVersion"] == "1.09" and body["eventName"]
+                    assert body["eventVersion"] == "1.11" and body["eventName"]
+                    assert body["eventTime"] == "2026-10-04T12:00:00Z"
+                    assert body["readOnly"] is False
+                    if ref.id == "console-sign-in":
+                        assert body["additionalEventData"]["MFAUsed"] in {"Yes", "No"}
+                    else:
+                        assert body["requestParameters"] and body["responseElements"]
+                if profile["id"] == "crowdstrike":
+                    assert body["metadata"]["eventCreationTime"] == 1791115200000
+                if profile["id"] == "sophos-central":
+                    assert body["severity"] in {"HIGH", "CRITICAL", "MEDIUM"}
+                    assert body["group"] in {"MALWARE", "PUA", "SECURITY", "RUNTIME_DETECTIONS"}
+                if profile["id"] == "entra-id" and ref.id == "provisioning":
+                    assert body["ProvisioningAction"] == "Create"
+                    assert json.loads(body["SourceIdentity"])["displayName"] == "labuser"
+                    assert json.loads(body["ProvisioningStatusInfo"])["status"] == "success"
+                if profile["id"] == "microsoft-365":
+                    assert body["UserKey"] and body["UserId"]
                 if profile["id"] == "windows-dc":
                     assert body["EventID"] in {4624, 4625, 4769, 4776, 4740, 4720, 4728}
             else:
                 assert isinstance(body, str) and body
+                if profile["id"] == "watchguard" and ref.id == "deny":
+                    assert 'rc="101" msg_id="3000-0148"' in body
+                if profile["id"] == "fortinet":
+                    assert "eventtime=1791115200000000000" in body
+                    assert f'logid="{payload["_source_event"]["signature"]}"' in body
     assert families == set(profile["families"])
 
 

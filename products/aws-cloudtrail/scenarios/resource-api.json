@@ -4,7 +4,7 @@
     "_source_event": {
       "vendor": "Amazon",
       "product": "CloudTrail",
-      "version": "CloudTrail eventVersion 1.09",
+      "version": "CloudTrail eventVersion 1.11",
       "family": "resource-api",
       "name": "Resource Api",
       "signature": "1002",
@@ -21,7 +21,7 @@
       "action": "allowed"
     },
     "record": {
-      "eventVersion": "1.09",
+      "eventVersion": "1.11",
       "userIdentity": {
         "type": "IAMUser",
         "principalId": "AIDALAB",
@@ -29,14 +29,26 @@
         "accountId": "123456789012",
         "userName": "{{ user }}"
       },
-      "eventTime": "{{ generated_at_iso }}",
+      "eventTime": "{{ generated_at_iso[:19] }}Z",
       "eventSource": "ec2.amazonaws.com",
       "eventName": "RunInstances",
       "awsRegion": "us-east-1",
       "sourceIPAddress": "{{ src }}",
       "userAgent": "Lab Simulator",
-      "requestParameters": null,
-      "responseElements": {},
+      "readOnly": false,
+      "requestParameters": {
+        "instanceType": "t3.micro"
+      },
+      "responseElements": {
+        "instancesSet": {
+          "items": [
+            {
+              "instanceId": "i-0123456789abcdef0"
+            }
+          ]
+        }
+      },
+      "requestID": "22222222-2222-4333-8444-555555555555",
       "eventID": "{{ correlation_id }}",
       "eventType": "AwsApiCall",
       "managementEvent": true,

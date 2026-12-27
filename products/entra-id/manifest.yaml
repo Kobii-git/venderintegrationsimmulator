@@ -11,8 +11,8 @@ supported_auth_methods:
 scenarios:
 - id: sign-in
   display_name: Sign In
-  description: Synthetic SigninLogs / AuditLogs schema sign-in event. See source field
-    reference.
+  description: Synthetic SigninLogs / AuditLogs / AADProvisioningLogs sign-in event.
+    See source field reference.
   default_transport: http_webhook
   template: scenarios/sign-in.json
   config_schema: &id001
@@ -44,8 +44,8 @@ scenarios:
   - push_webhook
 - id: directory-audit
   display_name: Directory Audit
-  description: Synthetic SigninLogs / AuditLogs schema directory-audit event. See
-    source field reference.
+  description: Synthetic SigninLogs / AuditLogs / AADProvisioningLogs directory-audit
+    event. See source field reference.
   default_transport: http_webhook
   template: scenarios/directory-audit.json
   config_schema: *id001
@@ -53,8 +53,8 @@ scenarios:
   - push_webhook
 - id: provisioning
   display_name: Provisioning
-  description: Synthetic SigninLogs / AuditLogs schema provisioning event. See source
-    field reference.
+  description: Synthetic SigninLogs / AuditLogs / AADProvisioningLogs provisioning
+    event. See source field reference.
   default_transport: http_webhook
   template: scenarios/provisioning.json
   config_schema: *id001
@@ -69,5 +69,7 @@ formats:
 - json
 field_references:
 - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs
-schema_version: SigninLogs / AuditLogs schema
+- https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+- https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadprovisioninglogs
+schema_version: SigninLogs / AuditLogs / AADProvisioningLogs
 compatibility: Synthetic ingestion; native service connector not reproduced

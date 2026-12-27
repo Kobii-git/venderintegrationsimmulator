@@ -22,9 +22,14 @@
   },
   "target": [
     {
-      "id": "0oaLab",
-      "type": "AppInstance",
-      "displayName": "Lab Application"
+      "id": "00uLab",
+      "type": "User",
+      "displayName": "labuser"
+    },
+    {
+      "id": "00gLab",
+      "type": "UserGroup",
+      "displayName": "Lab"
     }
   ]
 }

@@ -87,7 +87,7 @@ Record the source product/version, device/tenant/account identifier, selected ca
 The following is a representative fixture for this profile, not a guarantee that every firmware/tenant field is present. Generate the selected scenario for a fresh event time.
 
 ```text
-device_name="sim-device-01" log_type="Event" log_component="Authentication" user_name="labuser" src_ip=198.51.100.20 status="Success"
+device_name="sim-device-01" log_id="062910617701" log_type="Event" log_component="Firewall Authentication" log_subtype="Authentication" user_name="labuser" src_ip=198.51.100.20 status="Successful"
 ```
 
 Expect the original hostname/tenant context, event time, event family and action to survive forwarding. Compare the installed vendor parser's required fields and data types before declaring compatibility.

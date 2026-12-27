@@ -68,4 +68,5 @@ formats:
 field_references:
 - https://docs.umbrella.com/deployment-umbrella/docs/log-formats-and-versioning
 schema_version: Umbrella S3 log schema
-compatibility: Synthetic ingestion; native service connector not reproduced
+compatibility: Abbreviated CSV and simulator JSON. Check fields against the selected
+  S3 log version.

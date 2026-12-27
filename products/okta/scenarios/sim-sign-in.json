@@ -42,13 +42,7 @@
       "outcome": {
         "result": "SUCCESS"
       },
-      "target": [
-        {
-          "id": "0oaLab",
-          "type": "AppInstance",
-          "displayName": "Lab Application"
-        }
-      ]
+      "target": []
     }
   }
 }

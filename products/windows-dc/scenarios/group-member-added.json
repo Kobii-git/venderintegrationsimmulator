@@ -4,7 +4,7 @@
     "_source_event": {
       "vendor": "Microsoft",
       "product": "Windows Security",
-      "version": "Windows Server 2022 event schema",
+      "version": "Windows Security events (2025 update)",
       "family": "group-member-added",
       "name": "Group Member Added",
       "signature": "4728",
@@ -24,6 +24,7 @@
       "TimeGenerated": "{{ generated_at_iso }}",
       "Computer": "{{ hostname }}",
       "EventID": 4728,
+      "Version": 0,
       "EventRecordId": "{{ event_sequence + 1 }}",
       "Channel": "Security",
       "Provider": "Microsoft-Windows-Security-Auditing",

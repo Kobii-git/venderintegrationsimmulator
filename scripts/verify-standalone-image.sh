@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 set -eu
-image=${1:-integration-simulator:0.7.0}
+image=${1:-integration-simulator:0.8.0}
 root_dir=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 container="simulator-standalone-$$"
 volume="$container-data"

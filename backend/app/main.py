@@ -25,6 +25,7 @@ from app.core.config import get_settings
 from app.core.database import get_session_factory
 from app.core.logging import setup_logging
 from app.core.migrations import run_migrations
+from app.core.response_headers import ResponseHeaders
 from app.core.security import get_secret_encryptor
 from app.core.spa_static import SPAStaticFiles
 from app.models import Simulation
@@ -146,6 +147,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    app.add_middleware(ResponseHeaders)
     register_exception_handlers(app)
 
     api_v1 = APIRouter(prefix="/api/v1")

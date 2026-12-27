@@ -7,7 +7,7 @@
       "version": "FortiOS 7.4",
       "family": "nat",
       "name": "Nat",
-      "signature": "1000",
+      "signature": "0000000013",
       "severity": 5,
       "default_format": "native",
       "time": "{{ generated_at_iso }}",
@@ -18,7 +18,7 @@
       "user": "{{ user }}",
       "spt": "{{ spt }}",
       "dpt": "{{ dpt }}",
-      "action": "allowed"
+      "action": "accept"
     },
     "record": {
       "TimeGenerated": "{{ generated_at_iso }}",
@@ -29,6 +29,6 @@
       "EventFamily": "nat",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "date={{ generated_at_iso[:10] }} time=12:00:00 devname=\"{{ hostname }}\" devid=\"FGTSIM00000001\" logid=\"0000000013\" type=\"traffic\" subtype=\"forward\" level=\"notice\" srcip={{ src }} dstip={{ dst }} srcport={{ spt }} dstport={{ dpt }} action=\"accept\" trandisp=\"snat\" transip={{ device_ip }} transport=60000"
+    "native": "date={{ generated_at_iso[:10] }} time={{ generated_at_iso[11:19] }} eventtime={{ generated_at_epoch_ns }} tz=\"+0000\" devname=\"{{ hostname }}\" devid=\"FGTSIM00000001\" logid=\"0000000013\" type=\"traffic\" subtype=\"forward\" level=\"notice\" srcip={{ src }} dstip={{ dst }} srcport={{ spt }} dstport={{ dpt }} action=\"accept\" trandisp=\"snat\" transip={{ device_ip }} transport=60000"
   }
 }

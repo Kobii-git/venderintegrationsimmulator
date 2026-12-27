@@ -31,6 +31,7 @@ docker compose -p "$project_name" \
   -f "$root_dir/docker-compose.yml" \
   -f "$root_dir/docker-compose.test.yml" \
   up -d
+python3 "$root_dir/tests/blackbox/catalog.py"
 python3 "$root_dir/tests/blackbox/workflow.py"
 
 docker compose -p "$project_name" \

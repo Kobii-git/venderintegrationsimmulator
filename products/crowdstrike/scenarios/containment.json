@@ -18,7 +18,7 @@
       "user": "{{ user }}",
       "spt": "{{ spt }}",
       "dpt": "{{ dpt }}",
-      "action": "allowed",
+      "action": "contained",
       "cef_extensions": {
         "fileName": "eicar.com",
         "cs1": "Execution",
@@ -32,20 +32,15 @@
         "customerIDString": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "offset": 1,
         "eventType": "UserActivityAuditEvent",
-        "eventCreationTime": "{{ random_int(1700000000, 1799999999) }}",
+        "eventCreationTime": "{{ generated_at_epoch_ms }}",
         "version": "1.0"
       },
       "event": {
-        "DetectId": "{{ correlation_id }}",
-        "ComputerName": "{{ hostname }}",
-        "UserName": "{{ user }}",
-        "LocalIP": "{{ device_ip }}",
-        "FileName": "eicar.com",
-        "Severity": 4,
-        "SeverityName": "High",
-        "Tactic": "Execution",
-        "Technique": "User Execution",
-        "PatternDispositionDescription": "containment"
+        "UserId": "{{ user }}",
+        "OperationName": "contain_host",
+        "ServiceName": "devices",
+        "Success": true,
+        "UserIp": "{{ src }}"
       }
     }
   }

@@ -2,7 +2,7 @@
 
 Schema: Umbrella S3 log schema. These scenarios represent documented event families with synthetic lab identities.
 
-Formats: csv, json. Synthetic ingestion; native service connector not reproduced.
+Formats: csv, json. Abbreviated CSV and simulator JSON. Check fields against the selected S3 log version..
 
 Field reference: [Umbrella S3 log schema](https://docs.umbrella.com/deployment-umbrella/docs/log-formats-and-versioning).
 

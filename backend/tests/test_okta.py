@@ -410,3 +410,19 @@ def test_okta_export_2_1_round_trip_preserves_additive_inbound_fields(
     restored = client.get(f"/api/v1/simulations/{imported.json()['simulation_id']}").json()
     assert restored["inbound_config"]["api_key_prefix"] == "SSWS "
     assert restored["inbound_config"]["vendor_options"] == {"org_url": "https://example.okta.com"}
+
+
+def test_generated_hook_wraps_only_the_system_log_event(client):
+    product = client.get("/api/v1/products/okta").json()
+    for scenario in product["scenarios"]:
+        if scenario["id"].startswith("sim-"):
+            result = client.post(
+                f"/api/v1/products/okta/scenarios/{scenario['id']}/preview", json={}
+            )
+            assert result.status_code == 200
+            hook = result.json()["payload"]
+            assert hook["eventType"] == "com.okta.event_hook"
+            (event,) = hook["data"]["events"]
+            assert event["published"] == hook["eventTime"]
+            assert event["uuid"] == hook["eventId"]
+            assert "_source_event" not in event

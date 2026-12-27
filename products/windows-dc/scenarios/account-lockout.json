@@ -4,7 +4,7 @@
     "_source_event": {
       "vendor": "Microsoft",
       "product": "Windows Security",
-      "version": "Windows Server 2022 event schema",
+      "version": "Windows Security events (2025 update)",
       "family": "account-lockout",
       "name": "Account Lockout",
       "signature": "4740",
@@ -24,17 +24,18 @@
       "TimeGenerated": "{{ generated_at_iso }}",
       "Computer": "{{ hostname }}",
       "EventID": 4740,
+      "Version": 0,
       "EventRecordId": "{{ event_sequence + 1 }}",
       "Channel": "Security",
       "Provider": "Microsoft-Windows-Security-Auditing",
       "EventData": {
         "TargetUserName": "{{ user }}",
-        "TargetDomainName": "LAB",
+        "TargetDomainName": "{{ hostname }}",
         "TargetSid": "S-1-5-21-1000-1000-1000-1101",
+        "SubjectUserSid": "S-1-5-18",
         "SubjectUserName": "DC01$",
         "SubjectDomainName": "LAB",
-        "SubjectLogonId": "0x3e7",
-        "CallerComputerName": "{{ hostname }}"
+        "SubjectLogonId": "0x3e7"
       }
     }
   }

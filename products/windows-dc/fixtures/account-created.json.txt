@@ -2,6 +2,7 @@
   "TimeGenerated": "2026-10-04T12:00:00+00:00",
   "Computer": "sim-device-01",
   "EventID": 4720,
+  "Version": 0,
   "EventRecordId": "1",
   "Channel": "Security",
   "Provider": "Microsoft-Windows-Security-Auditing",

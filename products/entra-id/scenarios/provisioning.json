@@ -4,7 +4,7 @@
     "_source_event": {
       "vendor": "Microsoft",
       "product": "Entra ID",
-      "version": "SigninLogs / AuditLogs schema",
+      "version": "SigninLogs / AuditLogs / AADProvisioningLogs",
       "family": "provisioning",
       "name": "Provisioning",
       "signature": "1002",
@@ -23,19 +23,12 @@
     "record": {
       "TimeGenerated": "{{ generated_at_iso }}",
       "Id": "{{ correlation_id }}",
-      "Action": "Create",
-      "SourceSystem": {
-        "displayName": "Entra ID"
-      },
-      "TargetSystem": {
-        "displayName": "Lab SCIM application"
-      },
-      "StatusInfo": {
-        "status": "success"
-      },
-      "SourceIdentity": {
-        "displayName": "{{ user }}"
-      }
+      "ProvisioningAction": "Create",
+      "SourceSystem": "Azure AD",
+      "TargetSystem": "Lab SCIM application",
+      "ProvisioningStatusInfo": "{\"status\":\"success\"}",
+      "SourceIdentity": "{{ {\"displayName\": user} | tojson }}",
+      "ResultType": "Success"
     }
   }
 }

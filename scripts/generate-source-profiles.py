@@ -15,7 +15,7 @@ SOURCES = [
         "Windows Server / AD Domain Controller",
         "Microsoft",
         "Windows Security",
-        "Windows Server 2022 event schema",
+        "Windows Security events (2025 update)",
         ["xml", "json"],
         "logon-success logon-failure kerberos-ticket ntlm-auth account-lockout account-created group-member-added",
         "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings",
@@ -265,7 +265,7 @@ SOURCES = [
         "Microsoft Entra ID",
         "Microsoft",
         "Entra ID",
-        "SigninLogs / AuditLogs schema",
+        "SigninLogs / AuditLogs / AADProvisioningLogs",
         ["json"],
         "sign-in directory-audit provisioning",
         "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs",
@@ -305,7 +305,7 @@ SOURCES = [
         "AWS CloudTrail",
         "Amazon",
         "CloudTrail",
-        "CloudTrail eventVersion 1.09",
+        "CloudTrail eventVersion 1.11",
         ["json"],
         "console-sign-in iam-api resource-api",
         "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
@@ -351,6 +351,11 @@ DC_DATA = {
         "IpPort": V("spt"),
         "AuthenticationPackageName": "Kerberos",
         "WorkstationName": V("hostname"),
+        "LogonGuid": "{{ correlation_id }}",
+        "RestrictedAdminMode": "-",
+        "VirtualAccount": "%%1843",
+        "TargetLinkedLogonId": "0x0",
+        "ElevatedToken": "%%1843",
     },
     "logon-failure": {
         "TargetUserName": V("user"),
@@ -374,6 +379,17 @@ DC_DATA = {
         "IpPort": V("spt"),
         "Status": "0x0",
         "LogonGuid": "{{ correlation_id }}",
+        "TransmittedServices": "-",
+        "RequestTicketHash": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+        "ResponseTicketHash": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI=",
+        "AccountSupportedEncryptionTypes": "N/A",
+        "AccountAvailableKeys": "N/A",
+        "ServiceSupportedEncryptionTypes": "0x18 (AES128-SHA96, AES256-SHA96)",
+        "ServiceAvailableKeys": "AES-SHA1",
+        "DCSupportedEncryptionTypes": "0x18 (AES128-SHA96, AES256-SHA96)",
+        "DCAvailableKeys": "AES-SHA1",
+        "ClientAdvertizedEncryptionTypes": "AES256-CTS-HMAC-SHA1-96 AES128-CTS-HMAC-SHA1-96",
+        "SessionKeyEncryptionType": "0x12",
     },
     "ntlm-auth": {
         "PackageName": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
@@ -383,12 +399,12 @@ DC_DATA = {
     },
     "account-lockout": {
         "TargetUserName": V("user"),
-        "TargetDomainName": "LAB",
+        "TargetDomainName": V("hostname"),
         "TargetSid": "S-1-5-21-1000-1000-1000-1101",
+        "SubjectUserSid": "S-1-5-18",
         "SubjectUserName": "DC01$",
         "SubjectDomainName": "LAB",
         "SubjectLogonId": "0x3e7",
-        "CallerComputerName": V("hostname"),
     },
     "account-created": {
         "TargetUserName": V("user"),
@@ -413,7 +429,7 @@ DC_DATA = {
 SYSMON_DATA = {
     "process-create": {
         "RuleName": "-",
-        "UtcTime": TIME,
+        "UtcTime": "{{ generated_at_sysmon }}",
         "ProcessGuid": "{{ correlation_id }}",
         "ProcessId": 1234,
         "Image": "C:\\Windows\\System32\\cmd.exe",
@@ -425,7 +441,7 @@ SYSMON_DATA = {
     },
     "network-connect": {
         "RuleName": "-",
-        "UtcTime": TIME,
+        "UtcTime": "{{ generated_at_sysmon }}",
         "ProcessGuid": "{{ correlation_id }}",
         "ProcessId": 1234,
         "Image": "C:\\Windows\\System32\\curl.exe",
@@ -439,17 +455,17 @@ SYSMON_DATA = {
     },
     "file-create": {
         "RuleName": "-",
-        "UtcTime": TIME,
+        "UtcTime": "{{ generated_at_sysmon }}",
         "ProcessGuid": "{{ correlation_id }}",
         "ProcessId": 1234,
         "Image": "C:\\Windows\\System32\\cmd.exe",
         "TargetFilename": "C:\\Lab\\sample.txt",
-        "CreationUtcTime": TIME,
+        "CreationUtcTime": "{{ generated_at_sysmon }}",
         "User": V("user"),
     },
     "dns-query": {
         "RuleName": "-",
-        "UtcTime": TIME,
+        "UtcTime": "{{ generated_at_sysmon }}",
         "ProcessGuid": "{{ correlation_id }}",
         "ProcessId": 1234,
         "QueryName": "example.test",
@@ -463,6 +479,23 @@ SYSMON_DATA = {
 
 def cloud_record(pid, family):
     if pid == "okta":
+        user = {"id": "00uLab", "type": "User", "displayName": V("user")}
+        targets = {
+            "sign-in": [],
+            "denied-authentication": [user],
+            "user-change": [user],
+            "group-change": [
+                user,
+                {"id": "00gLab", "type": "UserGroup", "displayName": "Lab"},
+            ],
+            "application-change": [
+                {
+                    "id": "0oaLab",
+                    "type": "AppInstance",
+                    "displayName": "Lab Application",
+                }
+            ],
+        }
         event = {
             "sign-in": "user.session.start",
             "denied-authentication": "user.authentication.auth_via_mfa",
@@ -490,32 +523,33 @@ def cloud_record(pid, family):
             "outcome": {
                 "result": "FAILURE" if family == "denied-authentication" else "SUCCESS"
             },
-            "target": [
-                {
-                    "id": "0oaLab",
-                    "type": "AppInstance",
-                    "displayName": "Lab Application",
-                }
-            ],
+            "target": targets[family],
         }
     if pid == "sophos-central":
         return {
             "id": "{{ correlation_id }}",
             "created_at": TIME,
+            "customer_id": "11111111-2222-4333-8444-666666666666",
             "when": TIME,
             "type": {
-                "malware": "Event::Endpoint::Threat::Detected",
-                "behavioral": "Event::Endpoint::Threat::Detected",
-                "pua": "Event::Endpoint::Threat::Detected",
-                "ips": "Event::Endpoint::Network::Blocked",
+                "malware": "Event::Endpoint::CoreDetection",
+                "behavioral": "Event::Endpoint::CoreBehavioralDetection",
+                "pua": "Event::Endpoint::CorePuaDetection",
+                "ips": "Event::Endpoint::Threat::IpsInboundDetection",
             }[family],
             "name": family,
-            "severity": "high",
-            "source": V("src"),
+            "severity": {"behavioral": "CRITICAL", "pua": "MEDIUM"}.get(family, "HIGH"),
+            "source": V("user"),
+            "source_info": {"ip": V("src")},
             "location": V("hostname"),
             "endpoint_id": "11111111-2222-4333-8444-555555555555",
             "endpoint_type": "computer",
-            "group": "Lab",
+            "group": {
+                "malware": "MALWARE",
+                "behavioral": "RUNTIME_DETECTIONS",
+                "pua": "PUA",
+                "ips": "SECURITY",
+            }[family],
             "user_id": V("user"),
         }
     if pid == "cisco-umbrella":
@@ -525,9 +559,25 @@ def cloud_record(pid, family):
             "InternalIp": V("src"),
             "ExternalIp": V("device_ip"),
             "Action": "Blocked",
-            "QueryType": "A",
-            "ResponseCode": "NOERROR",
-            "Domain": "example.test",
+            **{
+                "dns": {
+                    "QueryType": "A",
+                    "ResponseCode": "NOERROR",
+                    "Domain": "example.test",
+                },
+                "proxy": {
+                    "Url": "http://example.test/lab",
+                    "Method": "GET",
+                    "StatusCode": 403,
+                    "DestinationIp": V("dst"),
+                },
+                "firewall": {
+                    "Protocol": "TCP",
+                    "SourcePort": V("spt"),
+                    "DestinationIp": V("dst"),
+                    "DestinationPort": V("dpt"),
+                },
+            }[family],
             "Categories": ["Malware"],
             "LogType": family,
         }
@@ -541,10 +591,18 @@ def cloud_record(pid, family):
                     "prevention": "DetectionSummaryEvent",
                     "containment": "UserActivityAuditEvent",
                 }[family],
-                "eventCreationTime": "{{ random_int(1700000000, 1799999999) }}",
+                "eventCreationTime": "{{ generated_at_epoch_ms }}",
                 "version": "1.0",
             },
             "event": {
+                "UserId": V("user"),
+                "OperationName": "contain_host",
+                "ServiceName": "devices",
+                "Success": True,
+                "UserIp": V("src"),
+            }
+            if family == "containment"
+            else {
                 "DetectId": "{{ correlation_id }}",
                 "ComputerName": V("hostname"),
                 "UserName": V("user"),
@@ -597,11 +655,12 @@ def cloud_record(pid, family):
             return {
                 "TimeGenerated": TIME,
                 "Id": "{{ correlation_id }}",
-                "Action": "Create",
-                "SourceSystem": {"displayName": "Entra ID"},
-                "TargetSystem": {"displayName": "Lab SCIM application"},
-                "StatusInfo": {"status": "success"},
-                "SourceIdentity": {"displayName": V("user")},
+                "ProvisioningAction": "Create",
+                "SourceSystem": "Azure AD",
+                "TargetSystem": "Lab SCIM application",
+                "ProvisioningStatusInfo": '{"status":"success"}',
+                "SourceIdentity": '{{ {"displayName": user} | tojson }}',
+                "ResultType": "Success",
             }
         return {
             "TimeGenerated": TIME,
@@ -638,6 +697,7 @@ def cloud_record(pid, family):
             }[family],
             "UserId": V("user") + "@example.test",
             "UserType": 0,
+            "UserKey": "1003200000000123",
             "OrganizationId": "11111111-2222-4333-8444-555555555555",
             "ClientIP": V("src"),
             "ResultStatus": "Succeeded",
@@ -684,7 +744,7 @@ def cloud_record(pid, family):
             }
         return {
             "Timestamp": TIME,
-            "ReportId": 1,
+            "ReportId": "{{ correlation_id }}",
             "ActionType": "LogonSuccess",
             "AccountName": V("user"),
             "AccountDomain": "LAB",
@@ -700,7 +760,12 @@ def cloud_record(pid, family):
         }[family]
         return {
             "time": TIME,
-            "resourceId": "/subscriptions/11111111-2222-4333-8444-555555555555/resourceGroups/lab/providers/Microsoft.Compute/virtualMachines/vm01",
+            "resourceId": "/subscriptions/11111111-2222-4333-8444-555555555555/resourceGroups/lab/providers/"
+            + (
+                "Microsoft.Authorization/roleAssignments/{{ correlation_id }}"
+                if family == "role-change"
+                else "Microsoft.Compute/virtualMachines/vm01"
+            ),
             "operationName": op,
             "category": "Administrative" if family != "policy-event" else "Policy",
             "resultType": "Success",
@@ -712,7 +777,7 @@ def cloud_record(pid, family):
         }
     if pid == "aws-cloudtrail":
         return {
-            "eventVersion": "1.09",
+            "eventVersion": "1.11",
             "userIdentity": {
                 "type": "IAMUser",
                 "principalId": "AIDALAB",
@@ -720,7 +785,7 @@ def cloud_record(pid, family):
                 "accountId": "123456789012",
                 "userName": V("user"),
             },
-            "eventTime": TIME,
+            "eventTime": "{{ generated_at_iso[:19] }}Z",
             "eventSource": {
                 "console-sign-in": "signin.amazonaws.com",
                 "iam-api": "iam.amazonaws.com",
@@ -734,10 +799,24 @@ def cloud_record(pid, family):
             "awsRegion": "us-east-1",
             "sourceIPAddress": V("src"),
             "userAgent": "Lab Simulator",
-            "requestParameters": None,
-            "responseElements": {"ConsoleLogin": "Success"}
-            if family == "console-sign-in"
-            else {},
+            "readOnly": False,
+            "requestParameters": {
+                "console-sign-in": None,
+                "iam-api": {"userName": "lab-new-user"},
+                "resource-api": {"instanceType": "t3.micro"},
+            }[family],
+            "responseElements": {
+                "console-sign-in": {"ConsoleLogin": "Success"},
+                "iam-api": {"user": {"userName": "lab-new-user", "path": "/"}},
+                "resource-api": {
+                    "instancesSet": {"items": [{"instanceId": "i-0123456789abcdef0"}]}
+                },
+            }[family],
+            **(
+                {"additionalEventData": {"MFAUsed": "Yes", "MobileVersion": "No"}}
+                if family == "console-sign-in"
+                else {"requestID": "22222222-2222-4333-8444-555555555555"}
+            ),
             "eventID": "{{ correlation_id }}",
             "eventType": "AwsConsoleSignIn"
             if family == "console-sign-in"
@@ -759,7 +838,7 @@ NATIVE = {
         "system": "systemd[1]: Started Lab Service.",
     },
     "fortinet": {
-        "nat": 'date={{ generated_at_iso[:10] }} time=12:00:00 devname="{{ hostname }}" devid="FGTSIM00000001" logid="0000000013" type="traffic" subtype="forward" level="notice" srcip={{ src }} dstip={{ dst }} srcport={{ spt }} dstport={{ dpt }} action="accept" trandisp="snat" transip={{ device_ip }} transport=60000',
+        "nat": 'date={{ generated_at_iso[:10] }} time={{ generated_at_iso[11:19] }} eventtime={{ generated_at_epoch_ns }} tz="+0000" devname="{{ hostname }}" devid="FGTSIM00000001" logid="0000000013" type="traffic" subtype="forward" level="notice" srcip={{ src }} dstip={{ dst }} srcport={{ spt }} dstport={{ dpt }} action="accept" trandisp="snat" transip={{ device_ip }} transport=60000',
         "vpn": 'devname="{{ hostname }}" logid="0101037127" type="event" subtype="vpn" action="tunnel-up" remip={{ src }} locip={{ device_ip }} vpntunnel="Lab-IPSec" status="success"',
         "authentication": 'devname="{{ hostname }}" logid="0102043008" type="event" subtype="user" action="authentication" user="{{ user }}" srcip={{ src }} status="success"',
         "ips": 'devname="{{ hostname }}" logid="0419016384" type="utm" subtype="ips" eventtype="signature" srcip={{ src }} dstip={{ dst }} attack="Lab signature" action="dropped"',
@@ -800,7 +879,7 @@ NATIVE = {
         "*": 'id=firewall sn=LAB000001 time="{{ generated_at_iso }}" fw={{ device_ip }} pri=6 c=1024 m=97 msg="Connection Opened" src={{ src }}:{{ spt }}:X0 dst={{ dst }}:{{ dpt }}:X1 proto=tcp/https user="{{ user }}"'
     },
     "watchguard": {
-        "*": '{{ hostname }} Allow {{ src }} {{ dst }} https/tcp {{ spt }} {{ dpt }} Trusted External (LabPolicy) proc_id="firewall" rc="100" msg_id="3000-0148"'
+        "*": '{{ hostname }} Allow {{ src }} {{ dst }} https/tcp {{ spt }} {{ dpt }} Trusted External Allowed 60 63 (LabPolicy) proc_id="firewall" rc="100" msg_id="3000-0148"'
     },
     "f5-bigip": {
         "*": 'ASM: unit_hostname="{{ hostname }}",management_ip_address="{{ device_ip }}",http_class_name="/Common/Lab",policy_name="/Common/Lab",violations="Illegal URL",support_id="123456789",request_status="blocked",ip_client="{{ src }}",method="GET",uri="/lab"'
@@ -826,15 +905,19 @@ NATIVE = {
 NATIVE["sophos-firewall"].update(
     {
         "ips": NATIVE["sophos-firewall"]["*"]
-        .replace('log_type="Firewall"', 'log_type="IPS"')
+        .replace('log_id="010101600001"', 'log_id="020804407002"')
+        .replace('log_type="Firewall"', 'log_type="IDP"')
+        .replace('priority="Information"', 'priority="Warning"')
+        .replace('status="Allow"', 'signature_id=1151 signature_msg="Lab signature"')
         .replace('log_component="Firewall Rule"', 'log_component="Signatures"')
         .replace('log_subtype="Allowed"', 'log_subtype="Drop"'),
         "web-filter": NATIVE["sophos-firewall"]["*"]
+        .replace('log_id="010101600001"', 'log_id="050901616001"')
         .replace('log_type="Firewall"', 'log_type="Content Filtering"')
         .replace('log_component="Firewall Rule"', 'log_component="HTTP"')
         + ' url="http://example.test/lab"',
-        "vpn": 'device_name="{{ hostname }}" log_type="Event" log_component="SSL VPN" log_subtype="Authentication" user_name="{{ user }}" src_ip={{ src }} status="Success"',
-        "authentication": 'device_name="{{ hostname }}" log_type="Event" log_component="Authentication" user_name="{{ user }}" src_ip={{ src }} status="Success"',
+        "vpn": 'device_name="{{ hostname }}" log_id="063110617710" log_type="Event" log_component="SSL VPN Authentication" log_subtype="Authentication" user_name="{{ user }}" src_ip={{ src }} status="Successful"',
+        "authentication": 'device_name="{{ hostname }}" log_id="062910617701" log_type="Event" log_component="Firewall Authentication" log_subtype="Authentication" user_name="{{ user }}" src_ip={{ src }} status="Successful"',
     }
 )
 NATIVE["sonicwall"].update(
@@ -853,8 +936,9 @@ NATIVE["sonicwall"].update(
 NATIVE["watchguard"].update(
     {
         "deny": NATIVE["watchguard"]["*"]
-        .replace("Allow", "Deny")
-        .replace("3000-0148", "3000-0149"),
+        .replace(" Allow ", " Deny ")
+        .replace("Allowed", "Denied")
+        .replace('rc="100"', 'rc="101"'),
         "proxy": NATIVE["watchguard"]["*"]
         + ' proxy_act="HTTP-Lab" op="GET" dstname="example.test"',
         "vpn": "iked[1234]: IKEv2 SA established to {{ src }} for peer LabVPN",
@@ -921,6 +1005,26 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
         if "json" in formats and pid not in ("windows-dc", "windows-sysmon")
         else "Representative synthetic wire format; live vendor parser validation required",
     )
+    if pid == "windows-dc":
+        manifest["field_references"].extend(
+            "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-"
+            + str(eid)
+            for eid in (4624, 4769)
+        )
+    if pid == "entra-id":
+        manifest["field_references"].extend(
+            "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/"
+            + table
+            for table in ("auditlogs", "aadprovisioninglogs")
+        )
+    if pid == "sophos-firewall":
+        manifest["field_references"].append(
+            "https://docs.sophos.com/nsg/sophos-firewall/22.0/syslog/index.html"
+        )
+    if pid == "cisco-umbrella":
+        manifest["compatibility"] = (
+            "Abbreviated CSV and simulator JSON. Check fields against the selected S3 log version."
+        )
     catalog.append(
         {
             "id": pid,
@@ -928,7 +1032,7 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
             "formats": formats,
             "schema_version": version,
             "families": families.split(),
-            "references": [reference],
+            "references": manifest["field_references"],
             "compatibility": manifest["compatibility"],
         }
     )
@@ -969,7 +1073,15 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
             )
             else "allowed",
         }
-        if pid == "trend-micro":
+        if pid == "fortinet":
+            logical["signature"] = {
+                "nat": "0000000013",
+                "vpn": "0101037127",
+                "authentication": "0102043008",
+                "ips": "0419016384",
+                "malware": "0211008192",
+            }[family]
+        elif pid == "trend-micro":
             logical["signature"] = {
                 "malware": "4000000",
                 "ips": "1001111",
@@ -1021,7 +1133,7 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
         elif pid == "aruba-clearpass":
             logical["signature"] = family
             logical["cef_extensions"] = {
-                "cs1": "Lab-RADIUS",
+                "cs1": "Lab-TACACS" if family == "tacacs-auth" else "Lab-RADIUS",
                 "cs1Label": "Service",
                 "cs2": "Allow-Access",
                 "cs2Label": "Enforcement Profile",
@@ -1045,6 +1157,30 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
                 "cn1": "1234",
                 "cn1Label": "Session ID",
             }
+        actions = {
+            "crowdstrike": {
+                "detection": "detected",
+                "prevention": "blocked",
+                "containment": "contained",
+            },
+            "netscaler": {"waf": "blocked"},
+            "zscaler": {
+                "web": "blocked",
+                "firewall": "blocked",
+                "dns": "blocked",
+                "administrator-audit": "success",
+            },
+            "palo-alto": {"threat": "reset-both", "url-filtering": "reset-both"},
+            "fortinet": {
+                "nat": "accept",
+                "vpn": "tunnel-up",
+                "authentication": "authentication",
+                "ips": "dropped",
+            },
+        }
+        logical["action"] = logical.get("cef_extensions", {}).get(
+            "act", actions.get(pid, {}).get(family, logical["action"])
+        )
         record = cloud_record(pid, family) or {
             "TimeGenerated": TIME,
             "Computer": V("hostname"),
@@ -1060,6 +1196,7 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
                 "TimeGenerated": TIME,
                 "Computer": V("hostname"),
                 "EventID": DC_IDS[family],
+                "Version": 2 if DC_IDS[family] in (4624, 4769) else 0,
                 "EventRecordId": "{{ event_sequence + 1 }}",
                 "Channel": "Security",
                 "Provider": "Microsoft-Windows-Security-Auditing",
@@ -1077,6 +1214,7 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
                 "TimeGenerated": TIME,
                 "Computer": V("hostname"),
                 "EventID": ids[family],
+                "Version": {1: 5, 3: 5, 11: 2, 22: 5}[ids[family]],
                 "EventRecordId": "{{ event_sequence + 1 }}",
                 "Channel": "Microsoft-Windows-Sysmon/Operational",
                 "Provider": "Microsoft-Windows-Sysmon",
@@ -1085,6 +1223,12 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
         body = {"_source_event": logical, "record": record}
         if pid in NATIVE:
             body["native"] = NATIVE[pid].get(family, NATIVE[pid].get("*", ""))
+            if pid == "fortinet" and family != "nat":
+                body["native"] = (
+                    "date={{ generated_at_iso[:10] }} time={{ generated_at_iso[11:19] }} "
+                    'eventtime={{ generated_at_epoch_ns }} tz="+0000" devid="FGTSIM00000001" '
+                    + body["native"]
+                )
         if pid == "palo-alto":
             kind = {
                 "traffic": "TRAFFIC",
@@ -1291,6 +1435,13 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
                     "BLOCK",
                     "LabPolicy",
                 ]
+        if pid == "palo-alto":
+            body["csv"] = [
+                "{{ generated_at_pan }}" if item == TIME else item
+                for item in body["csv"]
+            ]
+        if pid == "cisco-umbrella":
+            body["csv"][0] = "{{ generated_at_iso[:10] }} {{ generated_at_iso[11:19] }}"
         (root / "scenarios" / f"{sid}.json").write_text(
             json.dumps({"content_type": "application/json", "body": body}, indent=2)
             + "\n"
@@ -1309,11 +1460,23 @@ for pid, name, vendor, product, version, formats, families, reference in SOURCES
                     "supported_modes": ["push_webhook"],
                 }
             )
+        else:
+            ref = next(s for s in manifest["scenarios"] if s["id"] == sid)
+            ref["description"] = (
+                f"Synthetic {version} {family} event. See source field reference."
+            )
     manifest_path.write_text(
         yaml.safe_dump(manifest, sort_keys=False, allow_unicode=True)
     )
     (root / "SOURCE.md").write_text(
         f'# {name}\n\nSchema: {version}. These scenarios represent documented event families with synthetic lab identities.\n\nFormats: {", ".join(formats)}. {manifest["compatibility"]}.\n\nField reference: [{version}]({reference}).\n\nCatalog coverage: {families}. Existing scenarios and polling mocks are retained. CSV rows omit file headers. Optional/trailing vendor fields are omitted; fixtures are structural examples, not a guarantee for every firmware/parser version. CEF uses standard src/dst/spt/dpt/act/suser/dvc/dvchost fields. XML uses the Windows Event namespace.\n'
     )
-(P / "catalog.json").write_text(json.dumps(catalog, indent=2) + "\n")
+# Keep independently maintained Cloudflare, Mimecast and future plugin profiles.
+catalog_path = P / "catalog.json"
+if catalog_path.exists():
+    generated_ids = {p["id"] for p in catalog}
+    catalog.extend(
+        p for p in json.loads(catalog_path.read_text()) if p["id"] not in generated_ids
+    )
+catalog_path.write_text(json.dumps(catalog, indent=2) + "\n")
 print(f"{len(catalog)} source profiles generated")

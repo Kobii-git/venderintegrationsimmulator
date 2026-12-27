@@ -116,7 +116,7 @@ export function UploadLogsPage() {
   };
 
   return <div>
-    <div className="page-header"><div><p className="eyebrow">Log tools</p><h1>Upload logs</h1>
+    <div className="page-header"><div><h1>Upload logs</h1>
       <p className="page-description">Validate a dataset, review its destination, and send it once to Azure.</p></div>
       <Link className="btn" to="/lab">Timed and looping replay<Icon name="arrow" /></Link></div>
     <WorkflowSteps steps={steps} current={step} onBack={back} disabled={busy} />

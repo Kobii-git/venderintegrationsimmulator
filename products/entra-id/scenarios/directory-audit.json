@@ -4,7 +4,7 @@
     "_source_event": {
       "vendor": "Microsoft",
       "product": "Entra ID",
-      "version": "SigninLogs / AuditLogs schema",
+      "version": "SigninLogs / AuditLogs / AADProvisioningLogs",
       "family": "directory-audit",
       "name": "Directory Audit",
       "signature": "1001",

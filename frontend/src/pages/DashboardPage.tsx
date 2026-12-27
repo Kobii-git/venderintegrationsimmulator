@@ -7,6 +7,7 @@ import {
 } from "../api/simulations";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { ErrorAlert } from "../components/ErrorAlert";
+import { GettingStarted } from "../components/GettingStarted";
 import { Icon } from "../components/Icon";
 import { LoadingState } from "../components/LoadingState";
 import { StatusBadge } from "../components/StatusBadge";
@@ -19,7 +20,7 @@ function destinationLabel(sim: SimulationResponse): string {
   if (sim.destination?.transport_id === "syslog") {
     return `Syslog ${sim.destination.protocol?.toUpperCase() ?? "UDP"} · ${sim.destination.host ?? "—"}:${sim.destination.port ?? 514}`;
   }
-  return endpointLabel(sim.destination?.url);
+  return endpointLabel(sim.destination?.endpoint || sim.destination?.url);
 }
 
 export function DashboardPage() {
@@ -36,16 +37,35 @@ export function DashboardPage() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
 
+  const latestLoad = useRef(0);
   const load = useCallback(async () => {
+    const loadId = ++latestLoad.current;
     setRefreshing(true);
     try {
-      setSimulations(await listSimulations());
+      const items = await listSimulations();
+      if (loadId !== latestLoad.current) return;
+      setSimulations(items);
       setError(null);
-    } catch (err) { setError(formatApiError(err)); }
-    finally { setLoading(false); setRefreshing(false); }
+    } catch (err) { if (loadId === latestLoad.current) setError(formatApiError(err)); }
+    finally { if (loadId === latestLoad.current) { setLoading(false); setRefreshing(false); } }
   }, []);
 
   useEffect(() => { void load(); }, [load]);
+
+  useEffect(() => {
+    const dismiss = (event: Event) => {
+      if (!(event.target instanceof Node)) return;
+      for (const menu of document.querySelectorAll<HTMLDetailsElement>(".action-menu[open]")) {
+        if (!menu.contains(event.target)) menu.open = false;
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
 
   const runAction = async (id: string, action: () => Promise<unknown>) => {
     setBusyId(id);
@@ -91,27 +111,21 @@ export function DashboardPage() {
   return (
     <div>
       <div className="page-header">
-        <div><p className="eyebrow">Workspace</p><h1>Simulations</h1>
-          <p className="page-description">Configure integrations, send events, and see what happened.</p></div>
+        <div><h1>Simulations</h1>
+          {simulations.length > 0 && <p className="page-description">Manage saved integrations and track deliveries.</p>}</div>
         <div className="page-actions">
           <input ref={importInputRef} type="file" accept="application/json,.json" hidden
             onChange={(event) => void handleImportFile(event)} />
           <button type="button" className="btn" disabled={importing}
-            onClick={() => importInputRef.current?.click()}>{importing ? "Importing…" : "Import config"}</button>
-          <Link to="/simulations/new" className="btn btn-primary"><Icon name="plus" />New simulation</Link>
+            onClick={() => importInputRef.current?.click()}><Icon name="upload" />{importing ? "Importing…" : "Import config"}</button>
+          {simulations.length > 0 && <Link to="/simulations/new" className="btn btn-primary"><Icon name="plus" />New simulation</Link>}
         </div>
       </div>
       {error ? <ErrorAlert message={error} /> : null}
       {actionError ? <ErrorAlert message={actionError} /> : null}
 
       {simulations.length === 0 && !error ? (
-        <section className="empty-state card" aria-labelledby="empty-heading">
-          <span className="empty-mark"><Icon name="layers" /></span>
-          <h2 id="empty-heading">Your first integration starts here</h2>
-          <p>Create a simulation to send vendor events or let a collector poll a mock API.</p>
-          <Link className="btn btn-primary" to="/simulations/new">Create a simulation<Icon name="arrow" /></Link>
-          <div className="empty-alternatives"><Link to="/raw-logs">Generate a sample log</Link><span>or</span><Link to="/guides">Explore deployment guides</Link></div>
-        </section>
+        <GettingStarted />
       ) : (
         <>
           <div className="dashboard-toolbar">
@@ -149,10 +163,10 @@ export function DashboardPage() {
                       {blocked && <span className="field-error" id={`blocked-${sim.id}`}>Add missing credentials in Edit before sending.</span>}
                     </div>
                     <div className="simulation-delivery"><span><strong>{sim.runtime_stats.events_successful.toLocaleString()}</strong> accepted <span className={sim.runtime_stats.events_failed ? "failed-count" : ""}>· {sim.runtime_stats.events_failed.toLocaleString()} failed</span></span>
-                      <small>Last delivery: {formatDateTime(sim.runtime_stats.last_delivery_at)}</small>
+                      <small>{sim.runtime_stats.last_delivery_at ? `Last delivery ${formatDateTime(sim.runtime_stats.last_delivery_at)}` : "No deliveries yet"}</small>
                     </div>
                     <div className="simulation-actions">
-                      <button type="button" className={`btn ${running ? "" : "btn-primary"}`} disabled={busyId !== null || blocked}
+                      <button type="button" className="btn btn-sm" disabled={busyId !== null || blocked}
                         aria-describedby={blocked ? `blocked-${sim.id}` : undefined}
                         onClick={() => void runAction(sim.id, () => running ? stopSimulation(sim.id) : manual ? sendSimulationEvent(sim.id) : startSimulation(sim.id))}>
                         {busyId === sim.id ? "Working…" : action}

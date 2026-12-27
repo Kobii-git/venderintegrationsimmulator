@@ -8,7 +8,7 @@ Microsoft Entra ID raw record → JSON envelope → Logs Ingestion API/DCR → I
 
 ## Prerequisites and licensing
 
-A Sentinel-enabled workspace and Azure resource/DCR deployment permissions; ability to assign Monitoring Metrics Publisher at the DCR scope; a source with the chosen logging entitlement. Azure compute/ingestion charges apply. The synthetic path uses a dedicated custom table and does not claim native connector acceptance for SigninLogs / AuditLogs schema.
+A Sentinel-enabled workspace and Azure resource/DCR deployment permissions; ability to assign Monitoring Metrics Publisher at the DCR scope; a source with the chosen logging entitlement. Azure compute/ingestion charges apply. The synthetic path uses a dedicated custom table and does not claim native connector acceptance for SigninLogs / AuditLogs / AADProvisioningLogs.
 
 ## Production deployment
 

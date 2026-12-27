@@ -22,7 +22,7 @@
     },
     "record": {
       "time": "{{ generated_at_iso }}",
-      "resourceId": "/subscriptions/11111111-2222-4333-8444-555555555555/resourceGroups/lab/providers/Microsoft.Compute/virtualMachines/vm01",
+      "resourceId": "/subscriptions/11111111-2222-4333-8444-555555555555/resourceGroups/lab/providers/Microsoft.Authorization/roleAssignments/{{ correlation_id }}",
       "operationName": "Microsoft.Authorization/roleAssignments/write",
       "category": "Administrative",
       "resultType": "Success",

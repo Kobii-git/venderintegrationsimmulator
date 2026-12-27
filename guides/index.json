@@ -29,7 +29,7 @@
         "simulator_section": "udp-simulator-testing",
         "configuration": "Set config log syslogd setting: status enable, server collector address, mode udp, port 514, facility local0, format cef; enable policy logtraffic.",
         "sample_file": "fixtures/fortinet.txt",
-        "sample_sha256": "12f2a75008bf04f25ad20ccba00eae64acf749d25ec45623b3714ec818a0a5d8",
+        "sample_sha256": "36dcc26716c01a910af716ca366ba72e3120f6c6d35c4419a8fce7d3b0fb19d2",
         "references": [
           "https://docs.fortinet.com/document/fortigate/7.4.0/fortios-log-message-reference",
           "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
@@ -54,7 +54,7 @@
         "simulator_section": "tcp-simulator-testing",
         "configuration": "Set syslogd mode reliable, port 514, enc-algorithm disable. Use RFC6587 octet counting; policy logtraffic and syslog filters remain required.",
         "sample_file": "fixtures/fortinet.txt",
-        "sample_sha256": "12f2a75008bf04f25ad20ccba00eae64acf749d25ec45623b3714ec818a0a5d8",
+        "sample_sha256": "36dcc26716c01a910af716ca366ba72e3120f6c6d35c4419a8fce7d3b0fb19d2",
         "references": [
           "https://docs.fortinet.com/document/fortigate/7.4.0/fortios-log-message-reference",
           "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
@@ -79,7 +79,7 @@
         "simulator_section": "tls-simulator-testing",
         "configuration": "Import the issuing CA and a FortiGate local certificate under System > Certificates. Set syslogd mode reliable, port 6514, enc-algorithm high, certificate to the imported local certificate name and ssl-min-proto-version TLSv1-2. Retain the selected facility/CEF filter and verify the collector's trusted identity.",
         "sample_file": "fixtures/fortinet.txt",
-        "sample_sha256": "12f2a75008bf04f25ad20ccba00eae64acf749d25ec45623b3714ec818a0a5d8",
+        "sample_sha256": "36dcc26716c01a910af716ca366ba72e3120f6c6d35c4419a8fce7d3b0fb19d2",
         "references": [
           "https://docs.fortinet.com/document/fortigate/7.4.0/fortios-log-message-reference",
           "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
@@ -126,7 +126,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/fortinet.txt",
-        "sample_sha256": "12f2a75008bf04f25ad20ccba00eae64acf749d25ec45623b3714ec818a0a5d8",
+        "sample_sha256": "36dcc26716c01a910af716ca366ba72e3120f6c6d35c4419a8fce7d3b0fb19d2",
         "references": [
           "https://docs.fortinet.com/document/fortigate/7.4.0/fortios-log-message-reference",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -151,7 +151,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/fortinet.txt",
-        "sample_sha256": "12f2a75008bf04f25ad20ccba00eae64acf749d25ec45623b3714ec818a0a5d8",
+        "sample_sha256": "36dcc26716c01a910af716ca366ba72e3120f6c6d35c4419a8fce7d3b0fb19d2",
         "references": [
           "https://docs.fortinet.com/document/fortigate/7.4.0/fortios-log-message-reference",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -176,7 +176,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/fortinet.txt",
-        "sample_sha256": "12f2a75008bf04f25ad20ccba00eae64acf749d25ec45623b3714ec818a0a5d8",
+        "sample_sha256": "36dcc26716c01a910af716ca366ba72e3120f6c6d35c4419a8fce7d3b0fb19d2",
         "references": [
           "https://docs.fortinet.com/document/fortigate/7.4.0/fortios-log-message-reference",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -226,7 +226,7 @@
         "simulator_section": "udp-simulator-testing",
         "configuration": "Device > Server Profiles > Syslog: UDP, collector address, port 514, LOG_LOCAL0, BSD/IETF matching the receiver; attach the profile to Objects > Log Forwarding and security policy Log at Session End.",
         "sample_file": "fixtures/palo-alto.txt",
-        "sample_sha256": "8eafa95160629a8114defe705b87b7b66bd687d3a66f6aecf105efa225feab51",
+        "sample_sha256": "7948ca792de0e1abc753521bf621147dd720fff865be3a805ece11912ca487d2",
         "references": [
           "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions",
           "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
@@ -251,7 +251,7 @@
         "simulator_section": "tcp-simulator-testing",
         "configuration": "In the attached Syslog server profile select TCP and port 514. Retain PAN-OS native CSV field order, log-forwarding match lists and Device > Log Settings System/Config selections; commit.",
         "sample_file": "fixtures/palo-alto.txt",
-        "sample_sha256": "8eafa95160629a8114defe705b87b7b66bd687d3a66f6aecf105efa225feab51",
+        "sample_sha256": "7948ca792de0e1abc753521bf621147dd720fff865be3a805ece11912ca487d2",
         "references": [
           "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions",
           "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
@@ -276,7 +276,7 @@
         "simulator_section": "tls-simulator-testing",
         "configuration": "Device > Certificate Management > Certificates: import the collector CA; create a Certificate Profile referencing that CA. In the attached Syslog server profile choose SSL, certificate profile and the certificate FQDN on 6514. Commit the server and log-forwarding policy together; test Traffic and System separately.",
         "sample_file": "fixtures/palo-alto.txt",
-        "sample_sha256": "8eafa95160629a8114defe705b87b7b66bd687d3a66f6aecf105efa225feab51",
+        "sample_sha256": "7948ca792de0e1abc753521bf621147dd720fff865be3a805ece11912ca487d2",
         "references": [
           "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions",
           "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
@@ -323,7 +323,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/palo-alto.txt",
-        "sample_sha256": "8eafa95160629a8114defe705b87b7b66bd687d3a66f6aecf105efa225feab51",
+        "sample_sha256": "7948ca792de0e1abc753521bf621147dd720fff865be3a805ece11912ca487d2",
         "references": [
           "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -348,7 +348,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/palo-alto.txt",
-        "sample_sha256": "8eafa95160629a8114defe705b87b7b66bd687d3a66f6aecf105efa225feab51",
+        "sample_sha256": "7948ca792de0e1abc753521bf621147dd720fff865be3a805ece11912ca487d2",
         "references": [
           "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -373,7 +373,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/palo-alto.txt",
-        "sample_sha256": "8eafa95160629a8114defe705b87b7b66bd687d3a66f6aecf105efa225feab51",
+        "sample_sha256": "7948ca792de0e1abc753521bf621147dd720fff865be3a805ece11912ca487d2",
         "references": [
           "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/use-syslog-for-monitoring/syslog-field-descriptions",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -1686,7 +1686,7 @@
         "simulator_section": "udp-simulator-testing",
         "configuration": "Fireware Web UI > System > Logging: enable Syslog, enter collector/514 and facility; select the required categories and enable allowed/denied packet logging in the test policy; save to Firebox.",
         "sample_file": "fixtures/watchguard.txt",
-        "sample_sha256": "0d2d4bd99452f6ece58fa555d4ae1a6d43bbc3631c5815f8852cb072f37ded7b",
+        "sample_sha256": "8f7e56e55e3064989d3e28b2ec02f016d53e147854f32dda9c964aa5e1c70900",
         "references": [
           "https://www.watchguard.com/help/docs/help-center/en-US/Content/en-US/Fireware/logging/read_log-msg.html",
           "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
@@ -1731,7 +1731,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/watchguard.txt",
-        "sample_sha256": "0d2d4bd99452f6ece58fa555d4ae1a6d43bbc3631c5815f8852cb072f37ded7b",
+        "sample_sha256": "8f7e56e55e3064989d3e28b2ec02f016d53e147854f32dda9c964aa5e1c70900",
         "references": [
           "https://www.watchguard.com/help/docs/help-center/en-US/Content/en-US/Fireware/logging/read_log-msg.html",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -1756,7 +1756,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/watchguard.txt",
-        "sample_sha256": "0d2d4bd99452f6ece58fa555d4ae1a6d43bbc3631c5815f8852cb072f37ded7b",
+        "sample_sha256": "8f7e56e55e3064989d3e28b2ec02f016d53e147854f32dda9c964aa5e1c70900",
         "references": [
           "https://www.watchguard.com/help/docs/help-center/en-US/Content/en-US/Fireware/logging/read_log-msg.html",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -1781,7 +1781,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/watchguard.txt",
-        "sample_sha256": "0d2d4bd99452f6ece58fa555d4ae1a6d43bbc3631c5815f8852cb072f37ded7b",
+        "sample_sha256": "8f7e56e55e3064989d3e28b2ec02f016d53e147854f32dda9c964aa5e1c70900",
         "references": [
           "https://www.watchguard.com/help/docs/help-center/en-US/Content/en-US/Fireware/logging/read_log-msg.html",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -2952,7 +2952,7 @@
         "simulator_section": "tcp-simulator-testing",
         "configuration": "Administration > Nanolog Streaming Service: provision/register NSS, create Web/Firewall/DNS feeds separately, collector TCP/514, the version-specific Sentinel CEF or CSV field template and deliberate filters; enable the feed and verify node health.",
         "sample_file": "fixtures/zscaler.txt",
-        "sample_sha256": "9c8072e0cd0286025507372f3f3b0dd0737120ecc74d37dd60efff79b3bb9dd2",
+        "sample_sha256": "173db7f7d6f783f5403ee5a52d144dbb035e6842cff8eb0bc67263a85ea18e12",
         "references": [
           "https://help.zscaler.com/zia/nss-feed-output-format",
           "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
@@ -2975,7 +2975,7 @@
         "simulator_section": "cloud-nss-https-simulator-testing",
         "configuration": "Administration > Cloud NSS: create a feed for its licensed Web/Firewall/DNS dataset, choose the supported HTTPS integration, receiver URL, authentication headers and exact log template. Enable and inspect feed diagnostics. A custom Function/Logic App must parse that feed's CSV/JSON batch before DCR ingestion; the included relay accepts envelope arrays only.",
         "sample_file": "fixtures/zscaler.txt",
-        "sample_sha256": "9c8072e0cd0286025507372f3f3b0dd0737120ecc74d37dd60efff79b3bb9dd2",
+        "sample_sha256": "173db7f7d6f783f5403ee5a52d144dbb035e6842cff8eb0bc67263a85ea18e12",
         "references": [
           "https://help.zscaler.com/zia/nss-feed-output-format",
           "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
@@ -3020,7 +3020,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/zscaler.txt",
-        "sample_sha256": "9c8072e0cd0286025507372f3f3b0dd0737120ecc74d37dd60efff79b3bb9dd2",
+        "sample_sha256": "173db7f7d6f783f5403ee5a52d144dbb035e6842cff8eb0bc67263a85ea18e12",
         "references": [
           "https://help.zscaler.com/zia/nss-feed-output-format",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3045,7 +3045,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/zscaler.txt",
-        "sample_sha256": "9c8072e0cd0286025507372f3f3b0dd0737120ecc74d37dd60efff79b3bb9dd2",
+        "sample_sha256": "173db7f7d6f783f5403ee5a52d144dbb035e6842cff8eb0bc67263a85ea18e12",
         "references": [
           "https://help.zscaler.com/zia/nss-feed-output-format",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3070,7 +3070,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/zscaler.txt",
-        "sample_sha256": "9c8072e0cd0286025507372f3f3b0dd0737120ecc74d37dd60efff79b3bb9dd2",
+        "sample_sha256": "173db7f7d6f783f5403ee5a52d144dbb035e6842cff8eb0bc67263a85ea18e12",
         "references": [
           "https://help.zscaler.com/zia/nss-feed-output-format",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3095,7 +3095,7 @@
     "product_name": "Windows Server / AD Domain Controller",
     "method_id": "native",
     "title": "Windows Server / AD Domain Controller: native collection",
-    "summary": "Windows Server 2022 event schema: AMA, WEF, production setup and a separate simulator walkthrough.",
+    "summary": "Windows Security events (2025 update): AMA, WEF, production setup and a separate simulator walkthrough.",
     "connection_methods": [
       "AMA",
       "WEF"
@@ -3117,7 +3117,7 @@
         "simulator_section": "ama-simulator-testing",
         "configuration": "Enable the required Advanced Audit Policy subcategories in a scoped domain GPO. Sentinel > Windows Security Events via AMA: create a DCR with the required Security XPath/event set and associate the Azure/Arc DCs; query SecurityEvent.",
         "sample_file": "fixtures/windows-dc.txt",
-        "sample_sha256": "47ac1b7d5e6f1dfcd70aadfbeba945368f3eec68b06e2198431fb46b5038fa2d",
+        "sample_sha256": "81d4b133f59d040f6ba62868b556c94edfc46d933ea2d458f6aeeae146612008",
         "references": [
           "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -3140,7 +3140,7 @@
         "simulator_section": "wef-simulator-testing",
         "configuration": "On a domain-member collector run wecutil qc. Event Viewer > Subscriptions > Create: Source computer initiated, ForwardedEvents, select an explicitly allowed domain computer group, Events Security 4624/4625/4740/4768/4769, Minimize Latency. Set source GPO Configure target Subscription Manager to Server=http://collector.example.test:5985/wsman/SubscriptionManager/WEC,Refresh=60. Permit Kerberos/WinRM from approved sources and collect ForwardedEvents through its separate AMA DCR into WindowsEvent.",
         "sample_file": "fixtures/windows-dc.txt",
-        "sample_sha256": "47ac1b7d5e6f1dfcd70aadfbeba945368f3eec68b06e2198431fb46b5038fa2d",
+        "sample_sha256": "81d4b133f59d040f6ba62868b556c94edfc46d933ea2d458f6aeeae146612008",
         "references": [
           "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -3185,7 +3185,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/windows-dc.txt",
-        "sample_sha256": "47ac1b7d5e6f1dfcd70aadfbeba945368f3eec68b06e2198431fb46b5038fa2d",
+        "sample_sha256": "81d4b133f59d040f6ba62868b556c94edfc46d933ea2d458f6aeeae146612008",
         "references": [
           "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3209,7 +3209,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/windows-dc.txt",
-        "sample_sha256": "47ac1b7d5e6f1dfcd70aadfbeba945368f3eec68b06e2198431fb46b5038fa2d",
+        "sample_sha256": "81d4b133f59d040f6ba62868b556c94edfc46d933ea2d458f6aeeae146612008",
         "references": [
           "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3233,7 +3233,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/windows-dc.txt",
-        "sample_sha256": "47ac1b7d5e6f1dfcd70aadfbeba945368f3eec68b06e2198431fb46b5038fa2d",
+        "sample_sha256": "81d4b133f59d040f6ba62868b556c94edfc46d933ea2d458f6aeeae146612008",
         "references": [
           "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3279,7 +3279,7 @@
         "simulator_section": "ama-simulator-testing",
         "configuration": "Install Sysmon with a reviewed config enabling events 1/3/11/22. Create an AMA Windows event DCR for Microsoft-Windows-Sysmon/Operational!*[System[(EventID=1 or EventID=3 or EventID=11 or EventID=22)]], associate machines and query WindowsEvent; SecurityEvent collection alone does not collect this channel.",
         "sample_file": "fixtures/windows-sysmon.txt",
-        "sample_sha256": "a5bb287f0a4005abc04228e1b8d08c11d1a68da996d63c0a9ce7e49927f9a8db",
+        "sample_sha256": "c390c2260a5f723e980bb2d0b06d20c5c612052a15813e19a408f3cac3d9566f",
         "references": [
           "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -3302,7 +3302,7 @@
         "simulator_section": "wef-simulator-testing",
         "configuration": "Run wecutil qc on the domain collector; create a Source computer initiated subscription to Microsoft-Windows-Sysmon/Operational events 1/3/11/22, authorized source computer group, ForwardedEvents destination. Configure the SubscriptionManager GPO with Server=http://collector.example.test:5985/wsman/SubscriptionManager/WEC,Refresh=60. Collect ForwardedEvents with a WindowsEvent DCR, preserving original Computer/ProcessGuid/EventID.",
         "sample_file": "fixtures/windows-sysmon.txt",
-        "sample_sha256": "a5bb287f0a4005abc04228e1b8d08c11d1a68da996d63c0a9ce7e49927f9a8db",
+        "sample_sha256": "c390c2260a5f723e980bb2d0b06d20c5c612052a15813e19a408f3cac3d9566f",
         "references": [
           "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -3347,7 +3347,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/windows-sysmon.txt",
-        "sample_sha256": "a5bb287f0a4005abc04228e1b8d08c11d1a68da996d63c0a9ce7e49927f9a8db",
+        "sample_sha256": "c390c2260a5f723e980bb2d0b06d20c5c612052a15813e19a408f3cac3d9566f",
         "references": [
           "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3371,7 +3371,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/windows-sysmon.txt",
-        "sample_sha256": "a5bb287f0a4005abc04228e1b8d08c11d1a68da996d63c0a9ce7e49927f9a8db",
+        "sample_sha256": "c390c2260a5f723e980bb2d0b06d20c5c612052a15813e19a408f3cac3d9566f",
         "references": [
           "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3395,7 +3395,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/windows-sysmon.txt",
-        "sample_sha256": "a5bb287f0a4005abc04228e1b8d08c11d1a68da996d63c0a9ce7e49927f9a8db",
+        "sample_sha256": "c390c2260a5f723e980bb2d0b06d20c5c612052a15813e19a408f3cac3d9566f",
         "references": [
           "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3816,7 +3816,7 @@
         "simulator_section": "event-streams-simulator-testing",
         "configuration": "Falcon API Clients and Keys: create a dedicated client with Event streams Read. Configure the Falcon cloud region and application ID in the supported stream SDK; discover the stream and persist its session/offset. Event Streams uses continuous offset semantics and does not support the simulator's REST page cursor.",
         "sample_file": "fixtures/crowdstrike.txt",
-        "sample_sha256": "804e9903998179ee76a5053f6387a9d04c4caf0e2cb98618bf319696a9243090",
+        "sample_sha256": "081700a13d95cf31154ff1def945dcd0b474743142ab3b52af27c2e582994b40",
         "references": [
           "https://www.crowdstrike.com/wp-content/brochures/falcon-connector/falcon-SIEM-connector-datasheet.pdf",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -3840,7 +3840,7 @@
         "simulator_section": "vendor-collector-simulator-testing",
         "configuration": "Install the licensed Falcon SIEM Connector using the vendor's Linux package and config example; set cloud region, OAuth client credentials with Event streams Read, a durable state directory and CEF output to the AMA forwarder. Monitor reconnection offsets and connector service health.",
         "sample_file": "fixtures/crowdstrike.txt",
-        "sample_sha256": "804e9903998179ee76a5053f6387a9d04c4caf0e2cb98618bf319696a9243090",
+        "sample_sha256": "081700a13d95cf31154ff1def945dcd0b474743142ab3b52af27c2e582994b40",
         "references": [
           "https://www.crowdstrike.com/wp-content/brochures/falcon-connector/falcon-SIEM-connector-datasheet.pdf",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -3864,7 +3864,7 @@
         "simulator_section": "s3-simulator-testing",
         "configuration": "Enable the separate Falcon Data Replicator entitlement; record vendor-provided S3 bucket/region/prefix and notification queue/read credentials. Configure the FDR connector's S3/SQS fields, selected event schemas and durable processed-object checkpoint; FDR is broader than detection-only Event Streams.",
         "sample_file": "fixtures/crowdstrike.txt",
-        "sample_sha256": "804e9903998179ee76a5053f6387a9d04c4caf0e2cb98618bf319696a9243090",
+        "sample_sha256": "081700a13d95cf31154ff1def945dcd0b474743142ab3b52af27c2e582994b40",
         "references": [
           "https://www.crowdstrike.com/wp-content/brochures/falcon-connector/falcon-SIEM-connector-datasheet.pdf",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -3888,7 +3888,7 @@
         "simulator_section": "rest-api-connector-simulator-testing",
         "configuration": "In Falcon Support and resources > API clients and keys create a client with Read access to Alerts, Cases, Detections, Hosts and Spotlight Vulnerabilities for the current Sentinel connector. Record the Falcon API cloud region; this credential differs from FDR AWS keys.",
         "sample_file": "fixtures/crowdstrike.txt",
-        "sample_sha256": "804e9903998179ee76a5053f6387a9d04c4caf0e2cb98618bf319696a9243090",
+        "sample_sha256": "081700a13d95cf31154ff1def945dcd0b474743142ab3b52af27c2e582994b40",
         "references": [
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference"
         ],
@@ -3909,7 +3909,7 @@
         "simulator_section": "managed-fdr-s3-simulator-testing",
         "configuration": "Obtain the separate FDR entitlement and ask CrowdStrike support to enable managed storage. In Falcon API Clients and Keys record the supplied AWS key, secret, region and SQS queue URL. These AWS credentials do not authenticate to the Falcon REST API.",
         "sample_file": "fixtures/crowdstrike.txt",
-        "sample_sha256": "804e9903998179ee76a5053f6387a9d04c4caf0e2cb98618bf319696a9243090",
+        "sample_sha256": "081700a13d95cf31154ff1def945dcd0b474743142ab3b52af27c2e582994b40",
         "references": [
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference"
         ],
@@ -3952,7 +3952,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/crowdstrike.txt",
-        "sample_sha256": "804e9903998179ee76a5053f6387a9d04c4caf0e2cb98618bf319696a9243090",
+        "sample_sha256": "081700a13d95cf31154ff1def945dcd0b474743142ab3b52af27c2e582994b40",
         "references": [
           "https://www.crowdstrike.com/wp-content/brochures/falcon-connector/falcon-SIEM-connector-datasheet.pdf",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -3976,7 +3976,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/crowdstrike.txt",
-        "sample_sha256": "804e9903998179ee76a5053f6387a9d04c4caf0e2cb98618bf319696a9243090",
+        "sample_sha256": "081700a13d95cf31154ff1def945dcd0b474743142ab3b52af27c2e582994b40",
         "references": [
           "https://www.crowdstrike.com/wp-content/brochures/falcon-connector/falcon-SIEM-connector-datasheet.pdf",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -4000,7 +4000,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/crowdstrike.txt",
-        "sample_sha256": "804e9903998179ee76a5053f6387a9d04c4caf0e2cb98618bf319696a9243090",
+        "sample_sha256": "081700a13d95cf31154ff1def945dcd0b474743142ab3b52af27c2e582994b40",
         "references": [
           "https://www.crowdstrike.com/wp-content/brochures/falcon-connector/falcon-SIEM-connector-datasheet.pdf",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -4210,7 +4210,7 @@
         "simulator_section": "s3-simulator-testing",
         "configuration": "Umbrella > Log Management: choose Cisco-managed or customer-managed S3, enable DNS/proxy/firewall categories, region/prefix/output version and least-privilege reader credentials. For customer-managed storage apply the Umbrella writer policy shown by that tenant, then configure Sentinel's Umbrella S3 connector and any required object notification queue.",
         "sample_file": "fixtures/cisco-umbrella.txt",
-        "sample_sha256": "2a9b77be4af282b485e209d3faa9723f87c7ee0534823a96267f432b63a323d5",
+        "sample_sha256": "754b33200f161e1245c4887491dfc104dcdb918229626d639c8c042be3e687cb",
         "references": [
           "https://docs.umbrella.com/deployment-umbrella/docs/log-formats-and-versioning",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -4234,7 +4234,7 @@
         "simulator_section": "rest-api-simulator-testing",
         "configuration": "Umbrella API application: enable reporting read access for the intended organization and obtain its client credentials. Use the API region/base and reporting activity endpoint exposed by the current subscription; restrict time window/limit and persist pagination. A reporting API response differs from bulk log CSV; use a distinct normalizer and avoid overlap.",
         "sample_file": "fixtures/cisco-umbrella.txt",
-        "sample_sha256": "2a9b77be4af282b485e209d3faa9723f87c7ee0534823a96267f432b63a323d5",
+        "sample_sha256": "754b33200f161e1245c4887491dfc104dcdb918229626d639c8c042be3e687cb",
         "references": [
           "https://docs.umbrella.com/deployment-umbrella/docs/log-formats-and-versioning",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -4280,7 +4280,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/cisco-umbrella.txt",
-        "sample_sha256": "2a9b77be4af282b485e209d3faa9723f87c7ee0534823a96267f432b63a323d5",
+        "sample_sha256": "754b33200f161e1245c4887491dfc104dcdb918229626d639c8c042be3e687cb",
         "references": [
           "https://docs.umbrella.com/deployment-umbrella/docs/log-formats-and-versioning",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -4304,7 +4304,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/cisco-umbrella.txt",
-        "sample_sha256": "2a9b77be4af282b485e209d3faa9723f87c7ee0534823a96267f432b63a323d5",
+        "sample_sha256": "754b33200f161e1245c4887491dfc104dcdb918229626d639c8c042be3e687cb",
         "references": [
           "https://docs.umbrella.com/deployment-umbrella/docs/log-formats-and-versioning",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -4328,7 +4328,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/cisco-umbrella.txt",
-        "sample_sha256": "2a9b77be4af282b485e209d3faa9723f87c7ee0534823a96267f432b63a323d5",
+        "sample_sha256": "754b33200f161e1245c4887491dfc104dcdb918229626d639c8c042be3e687cb",
         "references": [
           "https://docs.umbrella.com/deployment-umbrella/docs/log-formats-and-versioning",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -4352,7 +4352,7 @@
     "product_name": "Microsoft Entra ID",
     "method_id": "native",
     "title": "Microsoft Entra ID: native collection",
-    "summary": "SigninLogs / AuditLogs schema: Native connector, Event Hubs, Azure Storage, REST API, production setup and a separate simulator walkthrough.",
+    "summary": "SigninLogs / AuditLogs / AADProvisioningLogs: Native connector, Event Hubs, Azure Storage, REST API, production setup and a separate simulator walkthrough.",
     "connection_methods": [
       "Native connector",
       "Event Hubs",
@@ -4584,7 +4584,7 @@
         "simulator_section": "native-connector-simulator-testing",
         "configuration": "Install Office 365/Microsoft 365 in Content Hub, connect the tenant with the connector's required admin consent and enable offered Exchange/SharePoint/Teams data types. Confirm Unified Audit is enabled and query OfficeActivity; a custom DCR does not populate this native table.",
         "sample_file": "fixtures/microsoft-365.txt",
-        "sample_sha256": "fc957b5e89b89995b6a693d291705ea2dbfddcb0701cc9ee15ded0139722a1d4",
+        "sample_sha256": "15803c8307c64a37b821a6f5be3b2bb99b4cbd8ae2be1816efcd9efa2ba352d2",
         "references": [
           "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -4607,7 +4607,7 @@
         "simulator_section": "rest-api-simulator-testing",
         "configuration": "Register an application for Office 365 Management APIs ActivityFeed.Read with admin consent, obtain a token for https://manage.office.com/.default and start Audit.Exchange/Audit.SharePoint/Audit.General subscriptions. List content in supported recent windows, follow NextPageUri, download every contentUri and checkpoint contentId after successful ingestion.",
         "sample_file": "fixtures/microsoft-365.txt",
-        "sample_sha256": "fc957b5e89b89995b6a693d291705ea2dbfddcb0701cc9ee15ded0139722a1d4",
+        "sample_sha256": "15803c8307c64a37b821a6f5be3b2bb99b4cbd8ae2be1816efcd9efa2ba352d2",
         "references": [
           "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -4652,7 +4652,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/microsoft-365.txt",
-        "sample_sha256": "fc957b5e89b89995b6a693d291705ea2dbfddcb0701cc9ee15ded0139722a1d4",
+        "sample_sha256": "15803c8307c64a37b821a6f5be3b2bb99b4cbd8ae2be1816efcd9efa2ba352d2",
         "references": [
           "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -4676,7 +4676,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/microsoft-365.txt",
-        "sample_sha256": "fc957b5e89b89995b6a693d291705ea2dbfddcb0701cc9ee15ded0139722a1d4",
+        "sample_sha256": "15803c8307c64a37b821a6f5be3b2bb99b4cbd8ae2be1816efcd9efa2ba352d2",
         "references": [
           "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -4700,7 +4700,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/microsoft-365.txt",
-        "sample_sha256": "fc957b5e89b89995b6a693d291705ea2dbfddcb0701cc9ee15ded0139722a1d4",
+        "sample_sha256": "15803c8307c64a37b821a6f5be3b2bb99b4cbd8ae2be1816efcd9efa2ba352d2",
         "references": [
           "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-schema",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -5120,7 +5120,7 @@
     "product_name": "AWS CloudTrail",
     "method_id": "native",
     "title": "AWS CloudTrail: native collection",
-    "summary": "CloudTrail eventVersion 1.09: S3/SQS, CloudWatch Logs, REST API, production setup and a separate simulator walkthrough.",
+    "summary": "CloudTrail eventVersion 1.11: S3/SQS, CloudWatch Logs, REST API, production setup and a separate simulator walkthrough.",
     "connection_methods": [
       "S3/SQS",
       "CloudWatch Logs",
@@ -5143,7 +5143,7 @@
         "simulator_section": "s3-sqs-simulator-testing",
         "configuration": "Enable a multi-region CloudTrail trail into the protected S3 bucket. Use the Sentinel AWS S3 connector's deployment template for its external-ID/assume-role trust. Scope reader s3:GetObject/ListBucket, sqs:ReceiveMessage/DeleteMessage/GetQueueAttributes and KMS decrypt where needed; configure ObjectCreated notifications on the intended AWSLogs prefix and enter role ARN/queue URL in Sentinel.",
         "sample_file": "fixtures/aws-cloudtrail.txt",
-        "sample_sha256": "d5ed51985078ca5b1ebba56a6e173a9720628a84f87c016ac7a78816c8ff01c2",
+        "sample_sha256": "dd49ca393d2ee79b0f33f8675fab97db0294a3c53e25a99d44847ca121f47fc5",
         "references": [
           "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -5166,7 +5166,7 @@
         "simulator_section": "cloudwatch-logs-simulator-testing",
         "configuration": "CloudTrail > Trail settings: enable delivery to the intended CloudWatch log group with its CloudTrail-to-CloudWatch IAM role. Add a subscription filter to the selected Kinesis/Firehose/Lambda receiver, decode the base64-gzip awslogs.data envelope, extract logEvents.message CloudTrail objects and maintain retries/deduplication before a custom DCR.",
         "sample_file": "fixtures/aws-cloudtrail.txt",
-        "sample_sha256": "d5ed51985078ca5b1ebba56a6e173a9720628a84f87c016ac7a78816c8ff01c2",
+        "sample_sha256": "dd49ca393d2ee79b0f33f8675fab97db0294a3c53e25a99d44847ca121f47fc5",
         "references": [
           "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -5189,7 +5189,7 @@
         "simulator_section": "rest-api-simulator-testing",
         "configuration": "Use an IAM role with cloudtrail:LookupEvents read access and aws cloudtrail lookup-events --lookup-attributes AttributeKey=EventSource,AttributeValue=iam.amazonaws.com --start-time YOUR_START_TIME --end-time YOUR_END_TIME. Follow NextToken and parse CloudTrailEvent JSON. LookupEvents is regional management-event history, not a replacement for full trail/data-event storage.",
         "sample_file": "fixtures/aws-cloudtrail.txt",
-        "sample_sha256": "d5ed51985078ca5b1ebba56a6e173a9720628a84f87c016ac7a78816c8ff01c2",
+        "sample_sha256": "dd49ca393d2ee79b0f33f8675fab97db0294a3c53e25a99d44847ca121f47fc5",
         "references": [
           "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
           "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
@@ -5234,7 +5234,7 @@
         "simulator_section": "logs-ingestion-api-simulator-testing",
         "configuration": "Create IntegrationLab_CL and its DCR using the schema below. Input stream Custom-SimulatorEvents: TimeGenerated datetime, Computer string, SourceProfile string, RawData string; transform source, output Custom-IntegrationLab_CL. Assign Monitoring Metrics Publisher at the DCR ARM scope to the ingestion service principal, then record its tenant/client ID/secret, DCR immutable ID and ingestion endpoint. Use Azure Monitor token audience and JSON arrays.",
         "sample_file": "fixtures/aws-cloudtrail.txt",
-        "sample_sha256": "d5ed51985078ca5b1ebba56a6e173a9720628a84f87c016ac7a78816c8ff01c2",
+        "sample_sha256": "dd49ca393d2ee79b0f33f8675fab97db0294a3c53e25a99d44847ca121f47fc5",
         "references": [
           "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -5258,7 +5258,7 @@
         "simulator_section": "azure-function-simulator-testing",
         "configuration": "Deploy the repository Function relay with an operator-owned parameters file and the numbered Bicep/package commands above. Configure DCE_ENDPOINT, DCR_IMMUTABLE_ID and DCR_STREAM; its system-assigned identity needs Monitoring Metrics Publisher on the DCR. Use the /api/ingest URL and x-functions-key, without code in the URL. The relay accepts normalized arrays, not raw vendor messages or gzip NDJSON.",
         "sample_file": "fixtures/aws-cloudtrail.txt",
-        "sample_sha256": "d5ed51985078ca5b1ebba56a6e173a9720628a84f87c016ac7a78816c8ff01c2",
+        "sample_sha256": "dd49ca393d2ee79b0f33f8675fab97db0294a3c53e25a99d44847ca121f47fc5",
         "references": [
           "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
@@ -5282,7 +5282,7 @@
         "simulator_section": "logic-app-simulator-testing",
         "configuration": "Create When an HTTP request is received (POST). Generate its schema from this vendor fixture, preserving each event family. Enable managed identity and assign DCR-scoped Monitoring Metrics Publisher. Compose the envelope array below, then HTTP POST to the Logs Ingestion API with managed identity audience https://monitor.azure.com; alternatively invoke the protected relay. Keep the signed callback query intact and secure secret-bearing run inputs/outputs.",
         "sample_file": "fixtures/aws-cloudtrail.txt",
-        "sample_sha256": "d5ed51985078ca5b1ebba56a6e173a9720628a84f87c016ac7a78816c8ff01c2",
+        "sample_sha256": "dd49ca393d2ee79b0f33f8675fab97db0294a3c53e25a99d44847ca121f47fc5",
         "references": [
           "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html",
           "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",

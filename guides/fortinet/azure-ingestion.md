@@ -60,7 +60,7 @@ This complete synthetic ingestion fixture preserves the source record as text in
     "TimeGenerated": "2026-10-07T11:17:10.356141+00:00",
     "SourceProfile": "fortinet",
     "Computer": "simulator",
-    "RawData": "{\"_syslog_message\":\"date=2026-10-07 time=11:17:10 devname=\\\"FGT-SIM-01\\\" devid=\\\"FGT60FTK21000000\\\" logid=\\\"0000000013\\\" type=\\\"traffic\\\" subtype=\\\"forward\\\" level=\\\"notice\\\" vd=\\\"root\\\" eventtime=1791371830 srcip=10.1.100.11 srcport=58012 srcintf=\\\"port12\\\" srcintfrole=\\\"undefined\\\" dstip=23.59.154.35 dstport=443 dstintf=\\\"port11\\\" dstintfrole=\\\"undefined\\\" poluuid=\\\"fdd06b6d-c7fe-49d3-907a-8fe70128a958\\\" sessionid=1877825 proto=6 action=\\\"close\\\" policyid=1 policytype=\\\"policy\\\" service=\\\"HTTPS\\\" dstcountry=\\\"Canada\\\" srccountry=\\\"Reserved\\\" trandisp=\\\"snat\\\" transip=172.16.200.2 transport=58012 duration=116 sentbyte=1188 rcvdbyte=1224 sentpkt=17 rcvdpkt=16 utmaction=\\\"allow\\\" countapp=1\"}"
+    "RawData": "{\"_syslog_message\":\"date=2026-10-07 time=11:17:10 devname=\\\"FGT-SIM-01\\\" devid=\\\"FGT60FTK21000000\\\" logid=\\\"0000000013\\\" type=\\\"traffic\\\" subtype=\\\"forward\\\" level=\\\"notice\\\" vd=\\\"root\\\" eventtime=1791371830356141000 srcip=10.1.100.11 srcport=58012 srcintf=\\\"port12\\\" srcintfrole=\\\"undefined\\\" dstip=23.59.154.35 dstport=443 dstintf=\\\"port11\\\" dstintfrole=\\\"undefined\\\" poluuid=\\\"fdd06b6d-c7fe-49d3-907a-8fe70128a958\\\" sessionid=1877825 proto=6 action=\\\"close\\\" policyid=1 policytype=\\\"policy\\\" service=\\\"HTTPS\\\" dstcountry=\\\"Canada\\\" srccountry=\\\"Reserved\\\" trandisp=\\\"snat\\\" transip=172.16.200.2 transport=58012 duration=116 sentbyte=1188 rcvdbyte=1224 sentpkt=17 rcvdpkt=16 utmaction=\\\"allow\\\" countapp=1\"}"
   }
 ]
 ```
@@ -92,7 +92,7 @@ cat > /tmp/simulator-envelope.json <<'EOF'
     "TimeGenerated": "2026-10-07T11:17:10.356141+00:00",
     "SourceProfile": "fortinet",
     "Computer": "simulator",
-    "RawData": "{\"_syslog_message\":\"date=2026-10-07 time=11:17:10 devname=\\\"FGT-SIM-01\\\" devid=\\\"FGT60FTK21000000\\\" logid=\\\"0000000013\\\" type=\\\"traffic\\\" subtype=\\\"forward\\\" level=\\\"notice\\\" vd=\\\"root\\\" eventtime=1791371830 srcip=10.1.100.11 srcport=58012 srcintf=\\\"port12\\\" srcintfrole=\\\"undefined\\\" dstip=23.59.154.35 dstport=443 dstintf=\\\"port11\\\" dstintfrole=\\\"undefined\\\" poluuid=\\\"fdd06b6d-c7fe-49d3-907a-8fe70128a958\\\" sessionid=1877825 proto=6 action=\\\"close\\\" policyid=1 policytype=\\\"policy\\\" service=\\\"HTTPS\\\" dstcountry=\\\"Canada\\\" srccountry=\\\"Reserved\\\" trandisp=\\\"snat\\\" transip=172.16.200.2 transport=58012 duration=116 sentbyte=1188 rcvdbyte=1224 sentpkt=17 rcvdpkt=16 utmaction=\\\"allow\\\" countapp=1\"}"
+    "RawData": "{\"_syslog_message\":\"date=2026-10-07 time=11:17:10 devname=\\\"FGT-SIM-01\\\" devid=\\\"FGT60FTK21000000\\\" logid=\\\"0000000013\\\" type=\\\"traffic\\\" subtype=\\\"forward\\\" level=\\\"notice\\\" vd=\\\"root\\\" eventtime=1791371830356141000 srcip=10.1.100.11 srcport=58012 srcintf=\\\"port12\\\" srcintfrole=\\\"undefined\\\" dstip=23.59.154.35 dstport=443 dstintf=\\\"port11\\\" dstintfrole=\\\"undefined\\\" poluuid=\\\"fdd06b6d-c7fe-49d3-907a-8fe70128a958\\\" sessionid=1877825 proto=6 action=\\\"close\\\" policyid=1 policytype=\\\"policy\\\" service=\\\"HTTPS\\\" dstcountry=\\\"Canada\\\" srccountry=\\\"Reserved\\\" trandisp=\\\"snat\\\" transip=172.16.200.2 transport=58012 duration=116 sentbyte=1188 rcvdbyte=1224 sentpkt=17 rcvdpkt=16 utmaction=\\\"allow\\\" countapp=1\"}"
   }
 ]
 EOF
@@ -194,7 +194,7 @@ Architecture: Fortinet FortiGate → Logic App → the configured receiver/colle
 The following source fixture is generated from this profile's first scenario at a fixed UTC time. Select the required event family in Generate raw log for a fresh timestamp. Stored fixtures are readable and contain no receiver credentials.
 
 ```text
-date=2026-10-07 time=11:17:10 devname="FGT-SIM-01" devid="FGT60FTK21000000" logid="0000000013" type="traffic" subtype="forward" level="notice" vd="root" eventtime=1791371830 srcip=10.1.100.11 srcport=58012 srcintf="port12" srcintfrole="undefined" dstip=23.59.154.35 dstport=443 dstintf="port11" dstintfrole="undefined" poluuid="fdd06b6d-c7fe-49d3-907a-8fe70128a958" sessionid=1877825 proto=6 action="close" policyid=1 policytype="policy" service="HTTPS" dstcountry="Canada" srccountry="Reserved" trandisp="snat" transip=172.16.200.2 transport=58012 duration=116 sentbyte=1188 rcvdbyte=1224 sentpkt=17 rcvdpkt=16 utmaction="allow" countapp=1
+date=2026-10-07 time=11:17:10 devname="FGT-SIM-01" devid="FGT60FTK21000000" logid="0000000013" type="traffic" subtype="forward" level="notice" vd="root" eventtime=1791371830356141000 srcip=10.1.100.11 srcport=58012 srcintf="port12" srcintfrole="undefined" dstip=23.59.154.35 dstport=443 dstintf="port11" dstintfrole="undefined" poluuid="fdd06b6d-c7fe-49d3-907a-8fe70128a958" sessionid=1877825 proto=6 action="close" policyid=1 policytype="policy" service="HTTPS" dstcountry="Canada" srccountry="Reserved" trandisp="snat" transip=172.16.200.2 transport=58012 duration=116 sentbyte=1188 rcvdbyte=1224 sentpkt=17 rcvdpkt=16 utmaction="allow" countapp=1
 ```
 
 ## Documentation and deployment verification

@@ -61,7 +61,7 @@ def windows_xml(record: dict[str, Any]) -> str:
     system = node(root, "System")
     node(system, "Provider", Name=record.get("Provider", "Microsoft-Windows-Security-Auditing"))
     node(system, "EventID", record["EventID"])
-    node(system, "Version", 0)
+    node(system, "Version", record.get("Version", 0))
     node(system, "Level", 0 if record.get("Channel", "Security") == "Security" else 4)
     node(system, "TimeCreated", SystemTime=record["TimeGenerated"])
     node(system, "EventRecordID", record.get("EventRecordId", 1))
@@ -206,9 +206,9 @@ def render_source(
         return windows_xml(record), "application/xml"
     if fmt == "csv":
         output = io.StringIO(newline="")
-        writer = csv.writer(output, lineterminator="")
+        writer = csv.writer(output, lineterminator="\r\n")
         writer.writerow(payload["csv"])
-        return output.getvalue(), "text/plain"
+        return output.getvalue().removesuffix("\r\n"), "text/plain"
     if fmt == "native":
         if "native" in payload:
             return payload["native"], "text/plain"

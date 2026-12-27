@@ -29,6 +29,6 @@
       "EventFamily": "ips",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "device_name=\"{{ hostname }}\" device_id=\"C01001LAB\" log_id=\"010101600001\" log_type=\"IPS\" log_component=\"Signatures\" log_subtype=\"Drop\" priority=\"Information\" src_ip={{ src }} dst_ip={{ dst }} src_port={{ spt }} dst_port={{ dpt }} protocol=\"TCP\" user_name=\"{{ user }}\" status=\"Allow\""
+    "native": "device_name=\"{{ hostname }}\" device_id=\"C01001LAB\" log_id=\"020804407002\" log_type=\"IDP\" log_component=\"Signatures\" log_subtype=\"Drop\" priority=\"Warning\" src_ip={{ src }} dst_ip={{ dst }} src_port={{ spt }} dst_port={{ dpt }} protocol=\"TCP\" user_name=\"{{ user }}\" signature_id=1151 signature_msg=\"Lab signature\""
   }
 }

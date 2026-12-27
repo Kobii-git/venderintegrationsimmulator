@@ -101,7 +101,7 @@ Record the source product/version, device/tenant/account identifier, selected ca
 The following is a representative fixture for this profile, not a guarantee that every firmware/tenant field is present. Generate the selected scenario for a fresh event time.
 
 ```text
-devname="sim-device-01" logid="0102043008" type="event" subtype="user" action="authentication" user="labuser" srcip=198.51.100.20 status="success"
+date=2026-10-04 time=12:00:00 eventtime=1791115200000000000 tz="+0000" devid="FGTSIM00000001" date=2026-10-04 time=12:00:00 eventtime=1791115200000000000 tz="+0000" devid="FGTSIM00000001" devname="sim-device-01" logid="0102043008" type="event" subtype="user" action="authentication" user="labuser" srcip=198.51.100.20 status="success"
 ```
 
 Expect the original hostname/tenant context, event time, event family and action to survive forwarding. Compare the installed vendor parser's required fields and data types before declaring compatibility.
@@ -297,7 +297,7 @@ Architecture: Fortinet FortiGate → TLS → the configured receiver/collector �
 The following source fixture is generated from this profile's first scenario at a fixed UTC time. Select the required event family in Generate raw log for a fresh timestamp. Stored fixtures are readable and contain no receiver credentials.
 
 ```text
-date=2026-10-07 time=11:17:10 devname="FGT-SIM-01" devid="FGT60FTK21000000" logid="0000000013" type="traffic" subtype="forward" level="notice" vd="root" eventtime=1791371830 srcip=10.1.100.11 srcport=58012 srcintf="port12" srcintfrole="undefined" dstip=23.59.154.35 dstport=443 dstintf="port11" dstintfrole="undefined" poluuid="fdd06b6d-c7fe-49d3-907a-8fe70128a958" sessionid=1877825 proto=6 action="close" policyid=1 policytype="policy" service="HTTPS" dstcountry="Canada" srccountry="Reserved" trandisp="snat" transip=172.16.200.2 transport=58012 duration=116 sentbyte=1188 rcvdbyte=1224 sentpkt=17 rcvdpkt=16 utmaction="allow" countapp=1
+date=2026-10-07 time=11:17:10 devname="FGT-SIM-01" devid="FGT60FTK21000000" logid="0000000013" type="traffic" subtype="forward" level="notice" vd="root" eventtime=1791371830356141000 srcip=10.1.100.11 srcport=58012 srcintf="port12" srcintfrole="undefined" dstip=23.59.154.35 dstport=443 dstintf="port11" dstintfrole="undefined" poluuid="fdd06b6d-c7fe-49d3-907a-8fe70128a958" sessionid=1877825 proto=6 action="close" policyid=1 policytype="policy" service="HTTPS" dstcountry="Canada" srccountry="Reserved" trandisp="snat" transip=172.16.200.2 transport=58012 duration=116 sentbyte=1188 rcvdbyte=1224 sentpkt=17 rcvdpkt=16 utmaction="allow" countapp=1
 ```
 
 ## Documentation and deployment verification

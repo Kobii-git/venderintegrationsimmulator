@@ -35,7 +35,7 @@
       "LogType": "dns"
     },
     "csv": [
-      "{{ generated_at_iso }}",
+      "{{ generated_at_iso[:10] }} {{ generated_at_iso[11:19] }}",
       "{{ user }}",
       "{{ user }}",
       "{{ src }}",

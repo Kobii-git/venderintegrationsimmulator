@@ -29,6 +29,6 @@
       "EventFamily": "deny",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "{{ hostname }} Deny {{ src }} {{ dst }} https/tcp {{ spt }} {{ dpt }} Trusted External (LabPolicy) proc_id=\"firewall\" rc=\"100\" msg_id=\"3000-0149\""
+    "native": "{{ hostname }} Deny {{ src }} {{ dst }} https/tcp {{ spt }} {{ dpt }} Trusted External Denied 60 63 (LabPolicy) proc_id=\"firewall\" rc=\"101\" msg_id=\"3000-0148\""
   }
 }

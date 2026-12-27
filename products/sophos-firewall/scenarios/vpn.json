@@ -29,6 +29,6 @@
       "EventFamily": "vpn",
       "CorrelationId": "{{ correlation_id }}"
     },
-    "native": "device_name=\"{{ hostname }}\" log_type=\"Event\" log_component=\"SSL VPN\" log_subtype=\"Authentication\" user_name=\"{{ user }}\" src_ip={{ src }} status=\"Success\""
+    "native": "device_name=\"{{ hostname }}\" log_id=\"063110617710\" log_type=\"Event\" log_component=\"SSL VPN Authentication\" log_subtype=\"Authentication\" user_name=\"{{ user }}\" src_ip={{ src }} status=\"Successful\""
   }
 }

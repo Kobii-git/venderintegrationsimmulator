@@ -18,7 +18,7 @@
       "user": "{{ user }}",
       "spt": "{{ spt }}",
       "dpt": "{{ dpt }}",
-      "action": "allowed",
+      "action": "updated",
       "cef_extensions": {
         "cn1": "1",
         "cn1Label": "Host ID",

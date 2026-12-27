@@ -1,6 +1,6 @@
 # Windows Server / AD Domain Controller: native collection and Sentinel deployment
 
-Reviewed **2026-10-07** · Profile schema **Windows Server 2022 event schema** · Guide version **1.1.0**
+Reviewed **2026-10-07** · Profile schema **Windows Security events (2025 update)** · Guide version **1.1.0**
 
 ## Architecture and connection methods
 
@@ -23,7 +23,7 @@ Native simulation refers to the emulated wire workflow; generic synthetic delive
 
 ## Prerequisites and licensing
 
-Windows Server 2022; domain audit-policy and Azure/Arc management privileges. Sentinel ingestion billing and Azure Monitor Agent prerequisites apply. The profile describes Windows Server 2022 event schema; check the installed product's release and solution template before using a different version. Budget for workspace ingestion, collector compute and any optional vendor service. No production account/resource is provisioned by the simulator.
+Windows Server 2022; domain audit-policy and Azure/Arc management privileges. Sentinel ingestion billing and Azure Monitor Agent prerequisites apply. The profile describes Windows Security events (2025 update); check the installed product's release and solution template before using a different version. Budget for workspace ingestion, collector compute and any optional vendor service. No production account/resource is provisioned by the simulator.
 
 ## Production deployment
 
@@ -67,6 +67,7 @@ The following is a representative fixture for this profile, not a guarantee that
   "TimeGenerated": "2026-10-04T12:00:00+00:00",
   "Computer": "sim-device-01",
   "EventID": 4720,
+  "Version": 0,
   "EventRecordId": "1",
   "Channel": "Security",
   "Provider": "Microsoft-Windows-Security-Auditing",
@@ -167,7 +168,7 @@ Architecture: Windows Server / AD Domain Controller → WEF → the configured r
 The following source fixture is generated from this profile's first scenario at a fixed UTC time. Select the required event family in Generate raw log for a fresh timestamp. Stored fixtures are readable and contain no receiver credentials.
 
 ```text
-<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event"><System><Provider Name="Microsoft-Windows-Security-Auditing" /><EventID>4624</EventID><Version>0</Version><Level>0</Level><TimeCreated SystemTime="2026-10-07T12:00:00+00:00" /><EventRecordID>1</EventRecordID><Channel>Security</Channel><Computer>sim-device-01</Computer></System><EventData><Data Name="TargetUserName">labuser</Data><Data Name="TargetDomainName">LAB</Data><Data Name="TargetUserSid">S-1-5-21-1000-1000-1000-1101</Data><Data Name="TargetLogonId">0x12345</Data><Data Name="LogonType">3</Data><Data Name="IpAddress">198.51.100.20</Data><Data Name="IpPort">49152</Data><Data Name="AuthenticationPackageName">Kerberos</Data><Data Name="WorkstationName">sim-device-01</Data></EventData></Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event"><System><Provider Name="Microsoft-Windows-Security-Auditing" /><EventID>4624</EventID><Version>2</Version><Level>0</Level><TimeCreated SystemTime="2026-10-07T12:00:00+00:00" /><EventRecordID>1</EventRecordID><Channel>Security</Channel><Computer>sim-device-01</Computer></System><EventData><Data Name="TargetUserName">labuser</Data><Data Name="TargetDomainName">LAB</Data><Data Name="TargetUserSid">S-1-5-21-1000-1000-1000-1101</Data><Data Name="TargetLogonId">0x12345</Data><Data Name="LogonType">3</Data><Data Name="IpAddress">198.51.100.20</Data><Data Name="IpPort">49152</Data><Data Name="AuthenticationPackageName">Kerberos</Data><Data Name="WorkstationName">sim-device-01</Data><Data Name="LogonGuid">11111111-2222-4333-8444-555555555555</Data><Data Name="RestrictedAdminMode">-</Data><Data Name="VirtualAccount">%%1843</Data><Data Name="TargetLinkedLogonId">0x0</Data><Data Name="ElevatedToken">%%1843</Data></EventData></Event>
 ```
 
 ## Documentation and deployment verification

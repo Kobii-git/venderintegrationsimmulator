@@ -139,3 +139,37 @@ test("responsive console navigation and key screens fit narrow viewports", async
     }
   }
 });
+
+test("guided setup uses the source default and keeps Azure credentials out of review", async ({ page, request }) => {
+  await page.goto("/simulations/new");
+  await page.getByLabel("Simulation name", { exact: true }).fill("CloudTrail via DCE");
+  await page.getByLabel("Product", { exact: true }).selectOption("aws-cloudtrail");
+  await page.getByRole("checkbox", { name: /Console Sign In/ }).check();
+  await next(page);
+  await expect(page.getByLabel("Transport", { exact: true })).toHaveValue("http_webhook");
+  await page.getByLabel("Transport", { exact: true }).selectOption("azure_logs_ingestion");
+  await page.getByLabel("DCE endpoint").fill("https://example.ingest.monitor.azure.com");
+  await page.getByLabel("Tenant ID", { exact: true }).fill("tenant");
+  await page.getByLabel("DCR immutable ID").fill("dcr-test");
+  await page.getByLabel("Stream name").fill("Custom-CloudTrail");
+  await page.getByLabel("Client ID", { exact: true }).fill("example-client");
+  await page.getByLabel("Client secret", { exact: true }).fill("temporary-test-value");
+  await next(page);
+  await next(page);
+  await expect(page.getByText("Custom-CloudTrail", { exact: true })).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("temporary-test-value");
+  await page.getByRole("button", { name: "Create simulation", exact: true }).click();
+  await expect(page).toHaveURL(/\/simulations\/[a-f0-9-]+$/);
+  const id = page.url().split("/").at(-1)!;
+  try {
+    const saved = await (await request.get(`/api/v1/simulations/${id}`)).json();
+    expect(saved.fidelity_mode).toBe("vendor_accurate");
+    expect(saved.destination.stream).toBe("Custom-CloudTrail");
+    expect(saved.auth_config.has_oauth_client_secret).toBe(true);
+    expect(saved.runtime_stats.events_attempted).toBe(0);
+    await page.goto(`/simulations/${id}/edit`);
+    await next(page);
+    await expect(page.getByLabel("Stream name")).toHaveValue("Custom-CloudTrail");
+    await expect(page.getByLabel("Client secret", { exact: true })).toHaveValue("");
+  } finally { await request.delete(`/api/v1/simulations/${id}`); }
+});
