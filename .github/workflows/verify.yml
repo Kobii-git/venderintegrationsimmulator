@@ -2,7 +2,12 @@ name: Verify simulator
 
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   backend:
@@ -71,18 +76,100 @@ jobs:
         working-directory: frontend
       - run: scripts/verify-browser.sh
 
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
+
   production-image:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      publish: ${{ steps.release.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the version and identify release merges
+        id: release
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import tomllib
+          from pathlib import Path
+
+          version_file = Path("backend/pyproject.toml")
+          version = tomllib.loads(version_file.read_text())["project"]["version"]
+          frontend = json.loads(Path("frontend/package.json").read_text())
+          if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version) or frontend["version"] != version:
+              raise SystemExit("Backend and frontend must use the same X.Y.Z version")
+
+          publish = False
+          if os.environ["GITHUB_EVENT_NAME"] == "push" and os.environ["GITHUB_REF"] == "refs/heads/main":
+              before = os.environ["BEFORE_SHA"]
+              previous = subprocess.check_output(["git", "show", f"{before}:{version_file}"], text=True)
+              previous_version = tomllib.loads(previous)["project"]["version"]
+              publish = version != previous_version
+              if publish:
+                  tag = subprocess.run(
+                      ["git", "rev-parse", "--verify", "--quiet", f"refs/tags/v{version}^{{commit}}"],
+                      capture_output=True, text=True, check=False,
+                  ).stdout.strip()
+                  if tag and tag != os.environ["GITHUB_SHA"]:
+                      raise SystemExit(f"Release tag v{version} already points to another commit")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"version={version}", file=output)
+              print(f"publish={str(publish).lower()}", file=output)
+          PY
+      - name: Install Trivy
+        run: scripts/install-ci-trivy.sh
+      - name: Scan source dependencies, secrets and configuration
+        run: |
+          trivy fs --skip-dirs .git --scanners vuln,secret,misconfig \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress .
       - uses: docker/setup-buildx-action@v3
       - run: scripts/verify-docker.sh
-      - run: docker build -f docker/Dockerfile -t integration-simulator:0.9.1 .
+      - name: Build the production image
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: docker build -f docker/Dockerfile -t "integration-simulator:$RELEASE_VERSION" .
+      - name: Scan the production image
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+            --exit-code 1 --no-progress "integration-simulator:$RELEASE_VERSION"
       - run: scripts/verify-standalone-image.sh
 
   native-images:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [backend, function-relay, frontend, migrations, browser-workflows, production-image]
+    if: needs.production-image.outputs.publish == 'true'
+    needs: [backend, function-relay, frontend, migrations, browser-workflows, codeql, production-image]
     strategy:
       fail-fast: false
       matrix:
@@ -120,29 +207,24 @@ jobs:
           labels: ${{ steps.metadata.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.arch }}
           cache-to: type=gha,mode=max,scope=${{ matrix.arch }}
-      - run: |
+      - name: Install Trivy
+        run: scripts/install-ci-trivy.sh
+      - name: Scan and verify the native image
+        run: |
           image=ghcr.io/kobii-git/venderintegrationsimmulator:sha-${{ github.sha }}-${{ matrix.arch }}
           docker pull "$image"
+          trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+            --exit-code 1 --no-progress "$image"
           scripts/verify-standalone-image.sh "$image"
 
   publish-image:
-    needs: native-images
+    needs: [native-images, production-image]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: write
     steps:
       - uses: actions/checkout@v4
-      - id: version
-        run: |
-          python3 - <<'PY'
-          import json, os, tomllib
-          from pathlib import Path
-          version = tomllib.loads(Path('backend/pyproject.toml').read_text())['project']['version']
-          assert json.loads(Path('frontend/package.json').read_text())['version'] == version
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              output.write(f'version={version}\n')
-          PY
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
@@ -150,10 +232,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Publish tested multi-platform manifest
+        env:
+          RELEASE_VERSION: ${{ needs.production-image.outputs.version }}
         run: |
           image=ghcr.io/kobii-git/venderintegrationsimmulator
           docker buildx imagetools create \
-            -t "$image:${{ steps.version.outputs.version }}" \
+            -t "$image:$RELEASE_VERSION" \
             -t "$image:latest" -t "$image:sha-${{ github.sha }}" \
             "$image:sha-${{ github.sha }}-amd64" "$image:sha-${{ github.sha }}-arm64"
           docker buildx imagetools inspect --raw "$image:sha-${{ github.sha }}" | python3 -c 'import json,sys; platforms={m.get("platform",{}).get("architecture") for m in json.load(sys.stdin)["manifests"]}; assert {"amd64","arm64"} <= platforms, platforms'
